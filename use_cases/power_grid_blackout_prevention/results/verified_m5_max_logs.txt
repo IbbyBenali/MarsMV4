@@ -1,0 +1,191 @@
+==========================================================================================================
+VERIFIED REFERENCE BENCHMARK LOGS — Apple M5 Max (18-core CPU, 128 GB Unified Memory, macOS / Clang 21)
+==========================================================================================================
+
+### 1. 5-Seed 14-Bus Equivariant Ablation + Zero-Shot Line-12 (n=153x5) [exp_close_gaps_14bus.py]
+[Harvest] Cached 14-bus dataset in 113.9s
+======================================================================================================
+CLOSING GAPS 1, 5 & 6: 5-SEED EQUIVARIANT 14-BUS ABLATION (Train=939 C0 | Val=212 C1)
+======================================================================================================
+  Mars-Grid-14-Equiv  : 22,848 params (44.6 KB Q1.15 / 22.3 KB INT8 / 11.2 KB INT4)
+  Std-GNN-14-Equiv    : 25,148 params (49.1 KB Q1.15 / 24.6 KB INT8 / 12.3 KB INT4)
+  Plain-MLP-14        : 26,552 params (51.9 KB Q1.15 / 25.9 KB INT8 / 13.0 KB INT4)
+
+[12-Ep Unseen C1 Baselines] DoNothing = 252.5 | Brute-Force AC (151 sims) = 377.3
+
+--- PART 1: 5-Seed Held-Out Accuracy & 60-Episode Live Survival (Mean +/- Std across 5 seeds) ---
+
+  Mars-Grid-14-Equiv:
+    Offline NearOpt : FP32 T1= 46.6 +/- 13.2% T5= 90.1 +/-  0.4% | INT8 T1= 46.9 +/- 12.9% | INT4 T1= 48.9 +/- 16.5% T5= 85.1 +/-  4.3%
+    Live 0-sim Pure : FP32=325.8 +/- 44.1 | INT8=319.3 +/- 65.0 | INT4=349.5 +/- 49.5
+    Live Top-5 Safe : FP32=414.7 +/- 15.8 | INT8=426.3 +/- 23.4
+
+  Std-GNN-14-Equiv:
+    Offline NearOpt : FP32 T1= 36.8 +/- 16.0% T5= 78.0 +/- 14.6% | INT8 T1= 37.0 +/- 15.6% | INT4 T1= 43.7 +/- 16.1% T5= 74.0 +/- 14.0%
+    Live 0-sim Pure : FP32=315.7 +/- 58.3 | INT8=295.1 +/- 38.2 | INT4=332.5 +/- 74.1
+    Live Top-5 Safe : FP32=423.9 +/- 35.7 | INT8=407.1 +/- 45.3
+
+  Plain-MLP-14:
+    Offline NearOpt : FP32 T1= 44.0 +/- 15.6% T5= 87.1 +/-  4.8% | INT8 T1= 44.9 +/- 17.4% | INT4 T1= 52.2 +/- 19.7% T5= 87.9 +/-  2.8%
+    Live 0-sim Pure : FP32=308.2 +/- 35.5 | INT8=298.1 +/- 54.1 | INT4=343.3 +/- 57.9
+    Live Top-5 Safe : FP32=398.5 +/- 19.2 | INT8=403.3 +/- 19.1
+
+--- PART 2 (Closing Gap 5): 5-Seed Zero-Shot Unseen Line-12 Outage ---
+  Train (Line 12 NEVER down): 743 states | Test (Line 12 DOWN): 153 states (x5 seeds!)
+  Mars-Grid-14-Equiv   | Zero-Shot L12: T1=  9.9 +/- 17.0% | T5= 91.8 +/-  6.7% | Save= 39.7 +/-  8.7% | Regret=0.1221+/-0.0154
+  Std-GNN-14-Equiv     | Zero-Shot L12: T1=  8.2 +/-  2.2% | T5= 76.7 +/- 14.6% | Save= 44.2 +/- 30.7% | Regret=0.4129+/-0.3135
+  Plain-MLP-14         | Zero-Shot L12: T1= 13.3 +/- 25.4% | T5= 55.9 +/- 23.9% | Save= 36.7 +/- 22.9% | Regret=0.2690+/-0.3400
+======================================================================================================
+
+
+### 2. 2x2 Factorial Ablation (S^2 vs LN) x (Live Green's vs 1-Hop) on 14-Bus [exp_close_w1_2x2_14bus.py]
+============================================================================================================
+CLOSING WEAKNESS #1 (2x2 FACTORIAL ON 14-BUS): Val=212 C1 | Zero-Shot L12=153 x 5 seeds
+  Mars-Grid (S^2 + Live Green's)    : 22,848 params (22.3 KB INT8 / 11.2 KB INT4)
+  Mars-Grid (S^2 + 1-Hop Only)      : 22,752 params (22.2 KB INT8 / 11.1 KB INT4)
+  Std-GNN   (LN  + Live Green's)    : 24,288 params (23.7 KB INT8 / 11.9 KB INT4)
+  Std-GNN   (LN  + 1-Hop Only)      : 25,148 params (24.6 KB INT8 / 12.3 KB INT4)
+============================================================================================================
+  Mars-Grid (S^2 + Live Green's)     | Val T5: FP32= 90.6 +/-  2.2% INT4= 89.6 +/-  0.8% | Zero-Shot L12 T5: FP32= 91.0 +/-  4.0% INT4= 88.9 +/-  5.2% | Regret=0.1593+/-0.0566
+  Mars-Grid (S^2 + 1-Hop Only)       | Val T5: FP32= 90.9 +/-  0.8% INT4= 88.3 +/-  5.5% | Zero-Shot L12 T5: FP32= 77.3 +/- 18.1% INT4= 91.2 +/-  4.6% | Regret=0.1240+/-0.0156
+  Std-GNN   (LN  + Live Green's)     | Val T5: FP32= 77.1 +/- 18.2% INT4= 84.9 +/-  4.8% | Zero-Shot L12 T5: FP32= 88.9 +/-  6.2% INT4= 89.4 +/-  7.2% | Regret=0.3283+/-0.2866
+  Std-GNN   (LN  + 1-Hop Only)       | Val T5: FP32= 83.9 +/-  5.2% INT4= 82.1 +/-  7.3% | Zero-Shot L12 T5: FP32= 88.4 +/-  6.9% INT4= 89.3 +/-  5.5% | Regret=0.1502+/-0.1080
+  Done in 1714.4s
+============================================================================================================
+
+
+### 3. Single-Season 36-Bus 5-Seed Baseline (234 August states) [exp_close_gap1_36bus.py]
+======================================================================================================
+CLOSING GAP 1 ON 36-BUS: 5 SEEDS x 12 UNSEEN WINTER EPISODES (= 60 ROLLOUTS / MODEL)
+  Harvested 234 SUMMER states in 28.8s | Action bank = 147/66,810
+======================================================================================================
+  Mars-Grid-36-Equiv  : 24,796 params (48.4 KB Q1.15 / 24.2 KB INT8 / 12.1 KB INT4)
+  Std-GNN-36-Equiv    : 24,646 params (48.1 KB Q1.15 / 24.1 KB INT8 / 12.0 KB INT4)
+  Plain-MLP-36        : 31,300 params (61.1 KB Q1.15 / 30.6 KB INT8 / 15.3 KB INT4)
+
+[12-Ep Winter Baselines] DoNothing = 144.8/864 | Curated AC BF (147 sims, 121.0 ms) = 334.2/864
+
+--- 5-Seed Zero-Shot Winter Results (Mean +/- Std across 5 seeds, each avg over 12 Winter episodes) ---
+  Mars-Grid-36-Equiv   | Top-8 Safe ( 9.9 ms): FP32 = 144.3 +/-  3.6 | INT8 = 144.1 +/-  3.7 | INT4 = 147.6 +/-  8.1
+    per-seed FP32=[151.4, 142.0, 143.4, 143.5, 141.4] | INT8=[151.2, 140.7, 142.7, 143.5, 142.3] | INT4=[162.8, 140.2, 141.8, 148.4, 144.8]
+  Std-GNN-36-Equiv     | Top-8 Safe ( 8.0 ms): FP32 = 146.1 +/-  8.5 | INT8 = 146.0 +/-  8.6 | INT4 = 154.2 +/- 10.7
+    per-seed FP32=[142.1, 144.2, 139.2, 162.8, 142.2] | INT8=[138.7, 144.8, 141.8, 162.8, 142.2] | INT4=[171.2, 153.3, 142.4, 160.0, 143.8]
+  Plain-MLP-36         | Top-8 Safe ( 7.1 ms): FP32 = 158.8 +/- 26.5 | INT8 = 153.3 +/- 18.0 | INT4 = 161.9 +/- 29.0
+    per-seed FP32=[147.9, 211.7, 143.2, 144.0, 147.3] | INT8=[149.8, 188.8, 144.2, 142.2, 141.5] | INT4=[160.2, 217.7, 151.8, 136.5, 143.5]
+======================================================================================================
+
+
+### 4. Multi-Season 36-Bus >4.5-Sigma Breakout (525 Spring+Summer states) [exp_close_w2_36bus_multiseason.py]
+[Harvest] Building multi-season Spring (April) + Summer (August) 36-bus dataset (ZERO February data)...
+  track1 August : 247 states (30.3s)
+  icaps Apr+Aug : 190 states (54.1s)
+  wcci April    : 88 states (65.7s)
+[Harvest] Cached 525 Spring+Summer train | 260 Winter val in 94.7s
+==============================================================================================================
+CLOSING WEAKNESS #2: MULTI-SEASON 36-BUS SCALING (525 Spring+Summer Train -> Zero-Shot Winter Test)
+  Mars-Grid-36 (S^2 + Green's)    : 24,796 params (24.2 KB INT8 / 12.1 KB INT4)
+  Std-GNN-36   (LN  + Green's)    : 25,516 params (24.9 KB INT8 / 12.5 KB INT4)
+  Std-GNN-36   (LN  + 1-Hop)      : 22,828 params (22.3 KB INT8 / 11.1 KB INT4)
+  Plain-MLP-36 (LN, No Graph)     : 31,300 params (30.6 KB INT8 / 15.3 KB INT4)
+==============================================================================================================
+[12-Ep Unseen Winter Baselines] DoNothing = 144.8/864 | Curated AC BF (147 sims, 104.9 ms) = 334.2/864
+
+  Mars-Grid-36 (S^2 + Green's)     (Top-8 Safe, 11.3 ms):
+    Offline Zero-Shot Winter: T1= 34.5 +/-  6.8% | T5= 83.3 +/-  4.1% | Regret=0.1532+/-0.0265
+    Live 60-Ep Winter       : FP32=227.6 +/- 17.1 | INT8=227.2 +/- 17.7 | INT4=193.8 +/- 32.1
+  Std-GNN-36   (LN  + Green's)     (Top-8 Safe,  7.7 ms):
+    Offline Zero-Shot Winter: T1= 28.8 +/- 15.9% | T5= 72.6 +/- 12.0% | Regret=0.3554+/-0.0968
+    Live 60-Ep Winter       : FP32=150.7 +/- 11.2 | INT8=151.9 +/- 10.6 | INT4=155.3 +/- 17.9
+  Std-GNN-36   (LN  + 1-Hop)       (Top-8 Safe,  7.4 ms):
+    Offline Zero-Shot Winter: T1= 25.1 +/- 14.6% | T5= 67.0 +/- 12.0% | Regret=0.3756+/-0.1030
+    Live 60-Ep Winter       : FP32=152.7 +/-  6.2 | INT8=151.7 +/-  6.5 | INT4=158.3 +/- 10.3
+  Plain-MLP-36 (LN, No Graph)      (Top-8 Safe,  6.3 ms):
+    Offline Zero-Shot Winter: T1= 48.6 +/- 13.3% | T5= 77.8 +/-  3.2% | Regret=0.2488+/-0.0844
+    Live 60-Ep Winter       : FP32=146.8 +/-  2.2 | INT8=146.1 +/-  2.4 | INT4=151.1 +/- 10.7
+
+  Done in 1136.7s
+==============================================================================================================
+
+
+### 5. Sub-Second IEEE-14 Swing-Equation Transient Stability (400 HV faults) [exp_close_gap3_swing.py]
+====================================================================================================
+CLOSING GAP 3: SUB-SECOND IEEE-14 SWING-EQUATION TRANSIENT STABILITY (Zero-Shot Held-Out HV Lines)
+  Mars-Swing (S^2 LLG + Live Green's): 4,713 params (9.2 KB Q1.15 / 4.6 KB INT8 / 2.3 KB INT4)
+  Plain-MLP-Swing (LayerNorm)        : 10,718 params (20.9 KB Q1.15 / 10.5 KB INT8 / 5.2 KB INT4)
+  Test: 80 severe 1.8s electromechanical faults cutting 4 HELD-OUT HV lines never cut in training!
+====================================================================================================
+  No Control (Natural Damping)       : Sync Survival =  10.0% | Median Peak |dw| = 2.31 rad/s
+  Classical Local Droop Control      : Sync Survival =  56.2% | Median Peak |dw| = 1.83 rad/s
+  Full-Physics Teacher (Oracle)      : Sync Survival =  77.5% | Median Peak |dw| = 1.80 rad/s
+  Mars-Swing (S^2 + Live Green's)    : FP32 =  74.2+/- 0.6% | INT8 =  74.2+/- 0.6% | INT4 =  68.5+/- 2.9%
+  Plain-MLP-Swing (LayerNorm)        : FP32 =  73.5+/- 0.9% | INT8 =  73.2+/- 1.0% | INT4 =  59.8+/- 8.9%
+====================================================================================================
+
+
+### 6. G5 Solar / Geomagnetic Storm Zero-Shot Cascade (400 events) [exp_geomagnetic_storm.py]
+========================================================================================================
+SOLAR / GEOMAGNETIC STORM (G5 GIC PROXY): ZERO-SHOT N-2/N-3 CORRIDOR + VOLTAGE-SAG CASCADE
+  Mars-Swing (S^2 LLG + Live Green's): 4,713 params (4.6 KB INT8 / 2.3 KB INT4)
+  Plain-MLP-Swing (LayerNorm)        : 10,718 params (10.5 KB INT8 / 5.2 KB INT4)
+  Test: 80 zero-shot G5 storm cascades (correlated N-2/N-3 HV corridor trips + 15-25% B_ij voltage sag)
+========================================================================================================
+  No Control (Natural Damping)       : Sync Survival =   3.8% | Median Peak |dw| = 2.65 rad/s
+  Classical Local Droop Control      : Sync Survival =  33.8% | Median Peak |dw| = 2.00 rad/s
+  Full-Physics Teacher (Oracle)      : Sync Survival =  53.8% | Median Peak |dw| = 2.00 rad/s
+  Mars-Swing (S^2 + Live Green's)    : FP32 =  43.5+/- 0.9% | INT8 =  43.8+/- 1.1% | INT4 =  38.8+/-11.4%
+  Plain-MLP-Swing (LayerNorm)        : FP32 =  32.5+/- 1.4% | INT8 =  31.8+/- 1.9% | INT4 =  28.0+/- 6.2%
+  Done in 316.1s
+========================================================================================================
+
+
+### 7. 2x2 Swing Factorial + Realistic 5-Bus/25ms/Noisy G5 Solar Storm [exp_close_w1_w3a_swing.py]
+================================================================================================================
+CLOSING WEAKNESSES #1 & #3A: 2x2 (S^2 vs LN) x (Green's vs 1-Hop) + REALISTIC SPARSE/NOISY/DELAYED G5 STORM
+  Mars-Swing (S^2 + Green's)        :  4,713 params ( 4.6 KB INT8 /  2.3 KB INT4)
+  Mars-Swing (S^2 + 1-Hop Only)     :  4,677 params ( 4.6 KB INT8 /  2.3 KB INT4)
+  Std-GNN-Swing (LN + Green's)      :  4,209 params ( 4.1 KB INT8 /  2.1 KB INT4)
+  Std-GNN-Swing (LN + 1-Hop Only)   :  4,137 params ( 4.0 KB INT8 /  2.0 KB INT4)
+  Plain-MLP-Swing (LN, No Graph)    : 10,718 params (10.5 KB INT8 /  5.2 KB INT4)
+================================================================================================================
+  [Ideal Full-Bus G5 Storm]     NoCtrl= 3.8% | Droop=33.8% | Oracle=53.8%
+  [Realistic Sparse+25ms+Noise] NoCtrl= 3.8% | Droop= 7.5% | Oracle=22.5% (5/14 buses actuated)
+----------------------------------------------------------------------------------------------------------------
+  Mars-Swing (S^2 + Green's)        
+    Ideal G5 Storm     : FP32= 43.5+/- 0.9% | INT8= 43.8+/- 1.1% | INT4= 38.8+/-11.4%
+    Realistic 5-Bus+25m: FP32= 20.0+/- 0.0% | INT8= 20.0+/- 0.0% | INT4= 15.8+/- 5.6%
+  Mars-Swing (S^2 + 1-Hop Only)     
+    Ideal G5 Storm     : FP32= 44.5+/- 1.0% | INT8= 44.8+/- 1.7% | INT4= 39.2+/- 8.2%
+    Realistic 5-Bus+25m: FP32= 20.0+/- 0.8% | INT8= 19.8+/- 0.9% | INT4= 15.0+/- 4.3%
+  Std-GNN-Swing (LN + Green's)      
+    Ideal G5 Storm     : FP32= 44.5+/- 0.6% | INT8= 44.5+/- 1.3% | INT4= 43.8+/- 9.1%
+    Realistic 5-Bus+25m: FP32= 18.5+/- 0.9% | INT8= 18.8+/- 0.8% | INT4= 20.0+/- 3.6%
+  Std-GNN-Swing (LN + 1-Hop Only)   
+    Ideal G5 Storm     : FP32= 44.0+/- 0.9% | INT8= 43.8+/- 1.1% | INT4= 39.5+/- 5.4%
+    Realistic 5-Bus+25m: FP32= 18.8+/- 0.8% | INT8= 18.8+/- 0.8% | INT4= 16.5+/- 1.8%
+  Plain-MLP-Swing (LN, No Graph)    
+    Ideal G5 Storm     : FP32= 32.5+/- 1.4% | INT8= 31.8+/- 1.9% | INT4= 28.0+/- 6.2%
+    Realistic 5-Bus+25m: FP32= 15.2+/- 0.9% | INT8= 14.8+/- 1.8% | INT4= 14.2+/- 2.9%
+
+  Done in 999.0s
+================================================================================================================
+
+
+### 8. Native C++20/NEON Verification [mars_grid_neon.cpp]
+================================================================================
+MARS-GRID NATIVE C++20 / ARM64 NEON BENCHMARK (Apple M5 Max, 1 Core)
+  PyTorch Parity   : n=32 | Top1=32/32 | max|dLogit|=2.38e-06 -> [PASS]
+  1-Core Latency   : 71.75 microseconds/state (0.0717 ms | 13938 states/sec!)
+  vs Brute-Force AC: 1222x faster than 87.67 ms AC brute-force!
+================================================================================
+
+
+### 9. Native C++20/NEON Verification [mars_grid_e2e_int8.cpp]
+=====================================================================================
+CLOSING GAPS 2 & 7: END-TO-END C++20/NEON + TRUE INT8/Q1.15 INTEGER KERNEL (M5 Max)
+  Live Matrix Inv (14x14) :   0.40 us  (only needed when a line trips; 0 us cached)
+  Live Matrix Inv (36x36) :  15.18 us  (only needed when a line trips; 0 us cached)
+  True INT8/Q1.15 Forward :  91.95 us  (10875 states/sec on 1 M5 Max core!)
+  End-to-End 14-Bus Fault :  92.76 us  (2x live inv14 + INT8/Q1.15 forward = 0.0928 ms!)
+  True INT8/Q1.15 Parity  : Top1=29/32 | RefTop1-in-Top5=32/32 | S^2 |norm-1|=2.37e-05
+=====================================================================================
+

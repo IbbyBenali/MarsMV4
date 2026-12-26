@@ -1,0 +1,7 @@
+# Pinned environment verified on Apple Silicon (macOS / Python 3.12) & Linux
+grid2op==1.13.0
+lightsim2grid==1.4.0
+pandapower==3.5.6
+torch>=2.5.0
+numpy>=2.0.0
+scipy>=1.14.0
