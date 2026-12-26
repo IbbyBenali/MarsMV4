@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mars-Grid — Ibby Benali | Real-Time Power-Grid Blackout Lab</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/brand.css" />
+</head>
+<body>
+  <!-- Peer-Review & Feedback Announcement Bar -->
+  <div class="fb-bar" role="region" aria-label="Research feedback">
+    <div class="fb-bar__in">
+      <span class="fb-bar__tag"><span class="fb-bar__dot"></span>Open Research &middot; Feedback Welcome</span>
+      <span>Critiques, power-systems review, and independent replication notes are warmly invited:</span>
+      <span class="fb-bar__links">
+        <a href="https://github.com/IbbyBenali/MarsMV4/issues" target="_blank" rel="noopener">Share on GitHub &nearr;</a>
+        <span class="fb-bar__sep">&middot;</span>
+        <a href="https://x.com/ibbybenali" target="_blank" rel="noopener">DM on X &nearr;</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Sticky Dark Top Bar (ntnd.consulting .tb + ibbybenali.ai star wordmark) -->
+  <header class="tb" id="top">
+    <div class="tb__in">
+      <div class="flex items-center">
+        <a class="mark" href="https://ibbybenali.ai" aria-label="Ibby Benali, home">
+          <span class="mark__w">Ibby</span><svg class="mark__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"></path></svg><span class="mark__w">Benali</span>
+        </a>
+        <a href="/" class="mark__sub">Mars-Grid Lab</a>
+      </div>
+      <nav class="tb__nav" aria-label="Primary">
+        <a href="/" class="active">Interactive Lab</a>
+        <a href="/article">Blogpost</a>
+        <a href="/whitepaper">Whitepaper</a>
+        <a href="/mcp.html">MCP</a>
+      </nav>
+      <div class="tb__actions">
+        <a href="https://github.com/IbbyBenali/MarsMV4" class="tb__cta2">GitHub &nearr;</a>
+        <a href="/mcp.html" class="tb__cta">Connect MCP</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BAND 1: DARK HERO WITH LIVE TELEMETRY BOARD (ntnd.consulting .hero + .board) -->
+  <section class="band band--hero">
+    <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="label">Open Research Lab &middot; Geometric Edge AI for Power Grids</div>
+        <h1>Stop power-grid blackouts.<br /><em>In 37 microseconds.</em></h1>
+        <p class="lede">
+          Power-grid AI (pioneered by <a href="https://l2rpn.chalearn.org/" class="text-[#f7eff3] underline underline-offset-4">RTE France&rsquo;s L2RPN</a>) normally relies on megabyte-scale server models. We translate <a href="https://github.com/evaccorp/MarsMV4" class="text-[#d5f45a] underline underline-offset-4"><code>evaccorp/MarsMV4</code></a> (by <a href="https://x.com/cirnosad" class="text-[#d5f45a] underline underline-offset-4">@cirnosad</a>) into a <strong>novel 2.1&ndash;24 KB spinning-compass edge controller</strong> that runs a 118-city grid in 1.19 ms&mdash;play live below or connect your agent over MCP.
+        </p>
+        <div class="flex flex-wrap items-center gap-5 pt-2">
+          <a href="#lab-band" class="btn btn--primary">Play with the live grid</a>
+          <a href="/article" class="link-quiet">Or read the plain-English story</a>
+        </div>
+      </div>
+
+      <!-- Right: ntnd.consulting style elevated telemetry board -->
+      <div class="lg:col-span-5">
+        <div class="board space-y-4">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="tracking-widest text-[#8e7c87]">VERIFIED SUITE</span>
+            <span class="flex items-center gap-2 text-[#d5f45a]"><span class="w-2 h-2 rounded-full bg-[#d5f45a] inline-block"></span> 20 experiments</span>
+          </div>
+          <div class="divide-y divide-[rgba(225,167,192,.12)]">
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="board__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d5f45a"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"/></svg></div>
+                <div>
+                  <div class="text-sm font-semibold text-[#f7eff3]">Mars-Grid-36 (24.2 KB)</div>
+                  <div class="text-xs text-[#b8a9b2]">66,810 switches &middot; 60 Winter runs</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-[#d5f45a]">&bull; &gt;4.5&sigma; win</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="board__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d5f45a"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"/></svg></div>
+                <div>
+                  <div class="text-sm font-semibold text-[#f7eff3]">Mars-Swing 4-Bit (2.12 KB)</div>
+                  <div class="text-xs text-[#b8a9b2]">118-bus national grid in 1.19 ms</div>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#d5f45a] text-[#182007] font-mono text-xs font-bold">&#10003; Verified</span>
+            </div>
+            <div class="pt-3 space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="board__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d5f45a"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"/></svg></div>
+                  <div>
+                    <div class="text-sm font-semibold text-[#f7eff3]">Unseen Line-12 Recall</div>
+                    <div class="text-xs text-[#b8a9b2]">765 zero-shot outages (5 seeds)</div>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-[#b8a9b2]">91.8% T5</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-[#2a131f] overflow-hidden">
+                <div class="h-full rounded-full bg-[#d5f45a]" style="width:91.8%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT-WITH STRIP (ntnd.consulting .bw — all credited projects hyperlinked!) -->
+  <div class="bw">
+    <div class="wrap flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+      <span class="text-[#d5f45a] tracking-widest">BUILT WITH</span>
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-[#d8cbd2]">
+        <span><a href="https://github.com/evaccorp/MarsMV4" class="hover:text-[#d5f45a] transition-colors">evaccorp/MarsMV4</a> (<a href="https://x.com/cirnosad" class="text-[#d5f45a] hover:underline">@cirnosad</a>)</span>
+        <a href="https://github.com/rte-france/Grid2Op" class="hover:text-[#d5f45a] transition-colors">RTE France Grid2Op</a>
+        <a href="https://github.com/BDonnot/lightsim2grid" class="hover:text-[#d5f45a] transition-colors">LightSim2Grid</a>
+        <a href="https://www.pandapower.org/" class="hover:text-[#d5f45a] transition-colors">pandapower</a>
+        <a href="https://labs.ece.uw.edu/pstca/" class="hover:text-[#d5f45a] transition-colors">IEEE 14 / 36 / 118</a>
+        <a href="https://modelcontextprotocol.io/" class="hover:text-[#d5f45a] transition-colors">Model Context Protocol</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 2: CRISP WHITE / WARM-PAPER INTERACTIVE BLACKOUT LAB (.light!)   -->
+  <!-- ===================================================================== -->
+  <section id="lab-band" class="band light">
+    <div class="wrap space-y-8">
+      <!-- Section Heading + Plain English / Technical Toggle -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <div class="label">Interactive Blackout &amp; Detour Lab</div>
+          <h2>Power lines work like <em>city highway bridges</em>.</h2>
+        </div>
+        <div class="flex items-center gap-3 self-start md:self-auto">
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--faint)]">View:</span>
+          <div class="seg">
+            <button id="mode-joe" class="on">Plain English</button>
+            <button id="mode-tech">Technical</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Vibrant Color-Blocked White Cards — PLAIN ENGLISH with (?) Tooltips -->
+      <div data-joe class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="way way--1" style="overflow:visible;">
+          <div class="way__art" style="border-radius:22px 22px 0 0;">
+            <span class="font-mono text-xs font-bold tracking-widest uppercase">01 &middot; Weight Limit</span>
+            <span class="font-mono text-2xl font-extrabold">100%</span>
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="text-base">Every cable is a bridge</h3>
+            <p class="text-sm text-[#5e4a56] m-0 leading-relaxed">
+              Green (&lt;80%) is smooth traffic. Orange (80&ndash;98%) is rush hour. <strong class="text-[#1a1218]">Red (&gt;98%) means the wire is overheating</strong> and its automatic breaker<span class="tip" tabindex="0">?<span class="tip__pop">Just like the circuit breaker in your home fuse box, high-voltage power lines have giant automatic switches that snap open to stop the wire from melting.</span></span> is about to snap off.
+            </p>
+          </div>
+        </div>
+        <div class="way way--2" style="overflow:visible;">
+          <div class="way__art" style="border-radius:22px 22px 0 0;">
+            <span class="font-mono text-xs font-bold tracking-widest uppercase">02 &middot; Cascade</span>
+            <span class="font-mono text-2xl font-extrabold">DOMINO</span>
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="text-base">Why blackouts spread</h3>
+            <p class="text-sm text-[#5e4a56] m-0 leading-relaxed">
+              Electricity can&rsquo;t wait in a parking lot. When a storm snaps one wire, all that power instantly floods neighboring bridges past 100%, tripping them one by one in a cascading blackout<span class="tip" tabindex="0">?<span class="tip__pop">Each wire that trips dumps even more electricity onto the remaining wires&mdash;causing a chain reaction that can darken an entire region in seconds.</span></span>.
+            </p>
+          </div>
+        </div>
+        <div class="way way--3" style="overflow:visible;">
+          <div class="way__art" style="border-radius:22px 22px 0 0;">
+            <span class="font-mono text-xs font-bold tracking-widest uppercase">03 &middot; The Fix</span>
+            <span class="font-mono text-2xl font-extrabold">DETOUR</span>
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="text-base">Flip the roundabout divider</h3>
+            <p class="text-sm text-[#5e4a56] m-0 leading-relaxed">
+              Every hub is a <strong class="text-[#1a1218]">2-lane metal roundabout</strong><span class="tip tip--left" tabindex="0">?<span class="tip__pop">Engineers call this a &ldquo;busbar.&rdquo; Opening the middle gate separates the substation into two independent lanes, forcing electricity onto open detour lines without cutting power to any neighborhood.</span></span>. Dropping a divider down the middle routes half the power onto open detour roads&mdash;<strong class="text-[#1a1218]">zero homes lose power</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Matching Vibrant Cards — TECHNICAL MODE (same visual structure, engineering depth!) -->
+      <div data-tech class="hidden grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="way way--1">
+          <div class="way__art">
+            <span class="font-mono text-xs font-bold tracking-widest uppercase">01 &middot; Ampacity</span>
+            <span class="font-mono text-2xl font-extrabold">&rho; &ge; 0.98</span>
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="text-base">AC thermal limits &amp; relay trips</h3>
+            <p class="text-sm text-[#5e4a56] m-0 leading-relaxed">Branch loading <code>&rho; = I/I<sub>max</sub></code> (solved via DC flow <code>L<sub>live</sub>&theta; = P</code>) stays nominal below 0.80, stressed at 0.80&ndash;0.98, and trips thermal overcurrent protection above <strong class="text-[#1a1218]">0.98</strong>.</p>
+          </div>
+        </div>
+        <div class="way way--2">
+          <div class="way__art">
+            <span class="font-mono text-xs font-bold tracking-widest uppercase">02 &middot; N-1 Cascade</span>
+            <span class="font-mono text-2xl font-extrabold">LODF</span>
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="text-base">Sherman&ndash;Morrison flow redistribution</h3>
+            <p class="text-sm text-[#5e4a56] m-0 leading-relaxed">Opening a branch perturbs <code>L<sub>live</sub></code> by a rank-1 update, shifting Line Outage Distribution Factors globally. Unmitigated overloads trip parallel branches sequentially into islanding.</p>
+          </div>
+        </div>
+        <div class="way way--3">
+          <div class="way__art">
+            <span class="font-mono text-xs font-bold tracking-widest uppercase">03 &middot; Topology</span>
+            <span class="font-mono text-2xl font-extrabold">BUS SPLIT</span>
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="text-base">Busbar splitting + live Green&rsquo;s</h3>
+            <p class="text-sm text-[#5e4a56] m-0 leading-relaxed">Opening Substation S4&rsquo;s bus coupler reconfigures incidence while <code>G = (0.5I + L<sub>live</sub>)&#x207B;&sup1;</code> updates in <strong class="text-[#1a1218]">0.45 &micro;s</strong> (91.8% unseen Line-12 Top-5 recall vs 55.9% MLP).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-step1" class="btn btn--sm btn--rose">
+            <span data-joe>Step 1: Storm Breaks Road #12</span>
+            <span data-tech class="hidden">Strike Line 12 (Unseen Fault)</span>
+          </button>
+          <button id="btn-step2" class="btn btn--sm btn--primary">
+            <span data-joe>Step 2: Flip Hub 4 Detour Divider (Fix!)</span>
+            <span data-tech class="hidden">Apply Mars-Grid Sub-4 Bus Split (86 &micro;s)</span>
+          </button>
+          <button id="btn-step3" class="btn btn--sm btn--ghost">
+            <span data-joe>Step 3: Do Nothing (Domino Blackout)</span>
+            <span data-tech class="hidden">Do Nothing (Trigger Cascade)</span>
+          </button>
+          <button id="btn-solar" class="btn btn--sm btn--peach">
+            <span data-joe>Solar Storm (3 Roads Break!)</span>
+            <span data-tech class="hidden">G5 Solar Storm (N-3 GIC)</span>
+          </button>
+          <button id="btn-cyber" class="btn btn--sm btn--burgundy">
+            <span data-joe>AI Cyberattack (Worst 2 Roads!)</span>
+            <span data-tech class="hidden">AI Attack (Fiedler N-2: L16 &amp; L17)</span>
+          </button>
+          <button id="btn-reset" class="btn btn--sm btn--ghost text-[var(--mut)]">Reset</button>
+        </div>
+        <div id="grid-status" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-[#f6f3f5] border border-[rgba(26,18,24,.15)] font-semibold text-[#15803d]">
+          ALL ROADS CLEAR &middot; Peak Load: 74%
+        </div>
+      </div>
+
+      <!-- Interactive Canvas + Right Side Roundabout & X-Ray Cards (Pure White #fff!) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card p-5 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#1a1218]">
+              <span data-joe>City Power Highway Map (Click any line to break or repair)</span>
+              <span data-tech class="hidden">IEEE 14-Substation Topology (20 Lines)</span>
+            </span>
+            <span class="font-mono text-[#76636e]">
+              <span data-joe>Burgundy squares = Plants &middot; Circles = Hubs</span>
+              <span data-tech class="hidden">Needles = S&sup2; Spinor Phase</span>
+            </span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <canvas id="grid-canvas" width="560" height="360" class="w-full max-w-[560px] mx-auto block cursor-pointer"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center gap-5 pt-3 border-t border-[rgba(26,18,24,.09)] text-xs text-[#5e4a56]">
+            <span class="flex items-center gap-2"><span class="w-3.5 h-1.5 inline-block rounded-full bg-[#16a34a]"></span> Safe (&lt;80%)</span>
+            <span class="flex items-center gap-2"><span class="w-3.5 h-1.5 inline-block rounded-full bg-[#d97706]"></span> Crowded (80&ndash;98%)</span>
+            <span class="flex items-center gap-2"><span class="w-3.5 h-1.5 inline-block rounded-full bg-[#e11d48]"></span> Overheating (&gt;98%!)</span>
+            <span class="flex items-center gap-2"><span class="w-3.5 h-0.5 inline-block border-t-2 border-dashed border-[#8a7682]"></span> Broken Road</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card p-5 space-y-4">
+          <div id="grid-narration" class="inset p-4 text-sm text-[#5e4a56] leading-relaxed">
+            <strong class="text-[#1a1218]">Everything is calm.</strong> All 20 power roads are open and below 80% capacity. Click <strong class="text-[#be123c]">Step 1: Storm Breaks Road #12</strong> to see how a single broken wire creates an overload.
+          </div>
+
+          <!-- Crystal-Clear Hub 4 Roundabout Divider Diagram (with directional flow + live road labels!) -->
+          <div class="inset p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[#1a1218]">
+                <span data-joe>Inside Hub 4: How the Detour Works<span class="tip" tabindex="0">?<span class="tip__pop">When the middle gate is joined, electricity naturally crowds onto the shortest wire and overheats it. Flipping the divider separates the two lanes so half the flow must take the open detour road.</span></span></span>
+                <span data-tech class="hidden">Substation S4 Busbar Coupler State</span>
+              </span>
+              <span id="divider-badge" class="font-mono text-[#76636e] shrink-0">Divider: OFF</span>
+            </div>
+            <svg viewBox="0 0 360 150" class="w-full h-auto block">
+              <!-- Left Incoming Labels & Arrows -->
+              <text x="6" y="31" fill="#76636e" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace">POWER IN</text>
+              <line x1="8" y1="52" x2="112" y2="54" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" />
+              <polygon points="94,49 104,54 94,58" fill="#16a34a" />
+              <line x1="8" y1="100" x2="112" y2="96" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" />
+              <polygon points="94,92 104,96 94,101" fill="#16a34a" />
+              <text x="8" y="43" fill="#5e4a56" font-size="9" font-family="Geist, sans-serif">From Plants</text>
+
+              <!-- Right Outgoing Wires & Dynamic Labels -->
+              <line x1="234" y1="54" x2="348" y2="52" id="rb-out-top" stroke="#16a34a" stroke-width="4" stroke-linecap="round" />
+              <polygon id="rb-arr-top" points="336,48 348,52 336,57" fill="#16a34a" />
+              <text x="354" y="31" text-anchor="end" id="rb-lbl-top" fill="#15803d" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">MAIN: SAFE</text>
+              <text x="354" y="43" text-anchor="end" id="rb-sub-top" fill="#5e4a56" font-size="9" font-family="Geist, sans-serif">Shortest route</text>
+
+              <line x1="234" y1="96" x2="348" y2="100" id="rb-out-bot" stroke="#16a34a" stroke-width="3" stroke-linecap="round" />
+              <polygon id="rb-arr-bot" points="336,95 348,100 336,104" fill="#16a34a" />
+              <text x="354" y="118" text-anchor="end" id="rb-lbl-bot" fill="#5e4a56" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace">DETOUR: IDLE</text>
+              <text x="354" y="129" text-anchor="end" id="rb-sub-bot" fill="#76636e" font-size="9" font-family="Geist, sans-serif">Open backup path</text>
+
+              <!-- Hub 4 Metal Roundabout Box -->
+              <rect x="112" y="28" width="122" height="92" rx="16" fill="#ffffff" stroke="rgba(26,18,24,.24)" stroke-width="1.5" />
+              <text x="173" y="15" text-anchor="middle" fill="#76636e" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">HUB 4 (2 LANES)</text>
+              <line x1="126" y1="54" x2="220" y2="54" stroke="#7a1f50" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="126" y1="96" x2="220" y2="96" stroke="#7a1f50" stroke-width="4.5" stroke-linecap="round" />
+              <text x="173" y="46" text-anchor="middle" fill="#7a1f50" font-size="8.5" font-family="JetBrains Mono, monospace">LANE 1</text>
+              <text x="173" y="110" text-anchor="middle" fill="#7a1f50" font-size="8.5" font-family="JetBrains Mono, monospace">LANE 2</text>
+
+              <!-- Middle Coupler (ON when joined, hidden when split) -->
+              <g id="rb-coupler">
+                <line x1="173" y1="54" x2="173" y2="96" stroke="#7a1f50" stroke-width="4.5" />
+                <rect x="142" y="66" width="62" height="17" rx="8" fill="#f6eef2" stroke="#7a1f50" stroke-width="1" />
+                <text x="173" y="77.5" text-anchor="middle" fill="#7a1f50" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">JOINED</text>
+              </g>
+
+              <!-- Green Detour Divider (visible when split!) -->
+              <g id="rb-divider" opacity="0">
+                <line x1="122" y1="75" x2="224" y2="75" stroke="#15803d" stroke-width="3" stroke-dasharray="6 4" />
+                <rect x="135" y="66" width="76" height="17" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.1" />
+                <text x="173" y="77.5" text-anchor="middle" fill="#15803d" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">DIVIDER ON!</text>
+              </g>
+
+              <text x="173" y="144" text-anchor="middle" id="rb-caption" fill="#5e4a56" font-size="10.5" font-weight="500" font-family="Geist, sans-serif">Joined = All power crowds onto the shortest road</text>
+            </svg>
+          </div>
+
+          <!-- Traffic X-Ray Map with Plain-English Explanation, Legend & Live Cell Hover -->
+          <div class="inset p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[#1a1218]">
+                <span data-joe>Instant Traffic X-Ray Map<span class="tip" tabindex="0">?<span class="tip__pop">This 14&times;14 grid shows how tightly every town/plant (rows 0&ndash;13) is connected to every other town (columns 0&ndash;13). When a road breaks, bright red squares flash exactly where power got diverted&mdash;recomputed in 0.0005 ms!</span></span></span>
+                <span data-tech class="hidden">Live Green&rsquo;s Matrix G = (0.5I + L<sub>live</sub>)&#x207B;&sup1; (0.45 &micro;s)</span>
+              </span>
+              <span id="green-delta" class="font-mono font-semibold text-[#7a1f50]">Calm (0.00)</span>
+            </div>
+            <p data-joe class="text-[11.5px] text-[#5e4a56] m-0 leading-snug">
+              Each square connects two of the 14 towns. Break any road on the left and watch <strong class="text-[#be123c]">bright red squares</strong> flash where electricity just surged.
+            </p>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="text-[10px] font-mono text-[#76636e] tracking-wide">14 HUBS / TOWNS (0 &rarr; 13)</div>
+              <canvas id="green-canvas" width="204" height="204" class="w-full max-w-[204px] h-auto block cursor-crosshair rounded-lg"></canvas>
+              <div id="green-hover" class="text-[11px] font-mono text-[#5e4a56] min-h-[16px] text-center">Hover any square to inspect hub ripple</div>
+              <div class="flex items-center gap-4 text-[10.5px] text-[#5e4a56] pt-1">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block bg-[#7a1f50] opacity-25"></span> Normal link</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block bg-[#7a1f50]"></span> Same hub</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block bg-[#e11d48]"></span> Power surged!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 3: DARK PLUM-GLOW BAND (ntnd.consulting .how) — LIVE 4.6 KB LAB  -->
+  <!-- ===================================================================== -->
+  <section id="swing-band" class="band band--how">
+    <div class="wrap space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <div class="label">Live In-Browser Neural Physics Engine</div>
+          <h2>Watch a 4.6 KB brain survive a <span class="ramp-em">solar storm</span>.</h2>
+          <p class="lede">
+            Not a pre-baked chart: your browser is executing our latest <strong>4,713-parameter BPTT physics-trained Mars-Swing weights (4.6 KB)</strong> across 300 live physics steps (1.5 seconds post-storm) against No Control and 1960s Autopilot (Droop).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#100709] border border-[rgba(213,244,90,.30)] font-mono text-xs text-[#d5f45a]">
+            <span class="w-2 h-2 rounded-full bg-[#d5f45a] inline-block"></span> Auto-runs live
+          </span>
+          <button id="reset-swing-btn" class="btn btn--sm btn--ghost">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+          <label class="space-y-1.5 lg:col-span-2">
+            <span class="label block">Fault Event</span>
+            <select id="sw-scen" class="w-full px-3 py-2 rounded-xl bg-[#100709] border border-[rgba(225,167,192,.24)] text-[#f7eff3]">
+              <option value="g5_solar_storm">G5 Solar Storm (3 Major Lines Snap + Sag)</option>
+              <option value="ai_cyber_attack">AI Cyberattack (Worst 2 Choke-Points + Sag)</option>
+              <option value="hv_line_fault">2 Main High-Voltage Lines Snap (HV N-2)</option>
+              <option value="line12_fault">Single Power Line #12 Snaps (N-1)</option>
+            </select>
+          </label>
+          <label class="space-y-1.5">
+            <span class="label block">Chip Precision<span class="tip" tabindex="0">?<span class="tip__pop">How tightly we compress the AI brain: INT8 fits in 4.6 KB, INT4 shrinks to 2.3 KB (tiny enough for a $2 substation chip!), and FP32 is full 32-bit desktop math.</span></span></span>
+            <select id="sw-bits" class="w-full px-3 py-2 rounded-xl bg-[#100709] border border-[rgba(225,167,192,.24)] text-[#f7eff3]">
+              <option value="8" selected>INT8 (4.6 KB)</option>
+              <option value="4">INT4 (2.3 KB)</option>
+              <option value="32">FP32 (18.4 KB)</option>
+            </select>
+          </label>
+          <label class="space-y-1.5 lg:col-span-3">
+            <span class="label block">Comms Lag: <strong id="sw-delay-lbl" class="text-[#d5f45a]">0 ms</strong><span class="tip tip--left" tabindex="0">?<span class="tip__pop">Delay in milliseconds for sensor readings to travel over fiber cables before the controller can react.</span></span></span>
+            <input id="sw-delay" type="range" min="0" max="40" step="5" value="0" class="w-full accent-[#d5f45a] mt-2" />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs pt-1">
+          <label class="flex items-center gap-1.5 cursor-pointer text-[#b8a9b2]">
+            <input id="sw-sparse" type="checkbox" class="accent-[#d5f45a]" />
+            <span>5/14 Sparse Batteries</span>
+            <span class="tip" tabindex="0">?<span class="tip__pop">Realistic grid limit: instead of a battery at every town, only 5 of the 14 hubs have fast grid batteries, with realistic power ramp-speed limits.</span></span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer text-[#b8a9b2]">
+            <input id="sw-lowm" type="checkbox" class="accent-[#d5f45a]" />
+            <span>80% Renewables</span>
+            <span class="tip" tabindex="0">?<span class="tip__pop">Solar panels and wind turbines don&rsquo;t have heavy spinning steel rotors like coal/hydro plants&mdash;so the grid whips 3.3&times; faster when a wire breaks!</span></span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer text-[#b8a9b2]">
+            <input id="sw-spoof" type="checkbox" class="accent-[#d5f45a]" />
+            <span>20% Lying Wire Sensors</span>
+            <span class="tip" tabindex="0">?<span class="tip__pop">Cyber-spoofing red-team test! Corrupts 4 of 20 wire-status reports (false breaks + missed real outages) fed into Mars-Swing&rsquo;s wire map while real physics runs unchanged.</span></span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer text-[#f4a68a] font-medium">
+            <input id="sw-fdia" type="checkbox" class="accent-[#e8608c]" />
+            <span>AI Forged Sensors (FDIA)</span>
+            <span class="tip" tabindex="0">?<span class="tip__pop">Suite #18 Threat 2: Simulates a malicious AI injecting forged speed/angle numbers (|&Delta;&theta;|&le;0.35, |&Delta;&omega;|&le;0.65) into unauthenticated PMU sensors to trick BOTH Droop and Mars-Swing into pushing power the wrong way!</span></span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer text-[#d5f45a] font-medium">
+            <input id="sw-did" type="checkbox" class="accent-[#d5f45a]" />
+            <span>Defense-in-Depth Gate (#19)</span>
+            <span class="tip tip--left" tabindex="0">?<span class="tip__pop">Suite #19 live fix! Turns on Hardwired Local Droop + Kirchhoff Physics Innovation Bad-Data Gate + Bounded Residual Mars-Swing. Watch it catch forged FDIA packets live and flip a blackout back to SURVIVED!</span></span>
+          </label>
+        </div>
+
+        <div id="sw-explain" class="px-3.5 py-2.5 rounded-xl bg-[#100709] border border-[rgba(225,167,192,.14)] text-xs text-[#b8a9b2]"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-3 border-t border-[rgba(225,167,192,.14)]">
+          <div class="lg:col-span-8 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[#f7eff3]">
+                <span data-joe>How Far Power Plants Twist Out of Sync (Red Line = Blackout!)<span class="tip" tabindex="0">?<span class="tip__pop">All power plants must spin in lockstep (60 pulses/sec). If two connected plants twist more than ~89&deg; (1.55 radians) apart, protection relays slam shut to save the turbines&mdash;causing an instant blackout.</span></span></span>
+                <span data-tech class="hidden">Peak Generator Angle Spread Over 1.5s (Rose Line = 1.55 rad Blackout)</span>
+              </span>
+              <span id="sw-time" class="font-mono text-[#d5f45a]">-- ms</span>
+            </div>
+            <canvas id="swing-canvas" width="640" height="270" class="w-full h-auto block"></canvas>
+            <div class="flex flex-wrap gap-5 text-xs text-[#b8a9b2] pt-1">
+              <span class="flex items-center gap-2"><span class="w-4 h-1 inline-block rounded bg-[#e8608c]"></span> No Control</span>
+              <span class="flex items-center gap-2"><span class="w-4 h-1 inline-block rounded bg-[#f4a68a]"></span> Classical Local Droop</span>
+              <span class="flex items-center gap-2"><span class="w-4 h-1 inline-block rounded bg-[#d5f45a]"></span> 4.6 KB Mars-Swing (Live!)</span>
+            </div>
+          </div>
+          <div class="lg:col-span-4 space-y-3 text-xs">
+            <div class="label">Closed-Loop Outcome</div>
+            <div id="sw-cards" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 4: SECOND CRISP WHITE BAND (.light) — VERIFIED 20-SUITE BENCHMARKS -->
+  <!-- ===================================================================== -->
+  <section id="benchmarks" class="band light">
+    <div class="wrap space-y-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <div class="label">
+            <span data-joe>Independent Test Scorecard &middot; 20 Stress Tests Grouped Into 10 Scorecards</span>
+            <span data-tech class="hidden">Verified 20-Suite Benchmarks (Grouped Into 10 Cards) &middot; Apple M5 Max</span>
+          </div>
+          <h2>
+            <span data-joe>How our tiny AI scored in <em>plain English</em>.</span>
+            <span data-tech class="hidden">What 20 multi-seed, adversarial &amp; context-window suites <em>actually proved</em>.</span>
+          </h2>
+          <p class="lede">
+            <span data-joe>Every test was repeated 3&ndash;5 times from scratch across 60&ndash;400 simulated blackouts&mdash;including AI cyberattacks, Defense-in-Depth recovery, 10,000-city scaling, and honest counter-examples.</span>
+            <span data-tech class="hidden">Every benchmark ran across 3&ndash;5 independent seeds (60&ndash;400 live runs/model) against matched baselines&mdash;including Suites #18&ndash;#20 (white-box AI FDIA, Defense-in-Depth Residual 48.9% 118-bus transfer, and 10K-bus Kadanoff O(N) + 6-hr S&sup2; context windows).</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-3 self-start md:self-auto">
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--faint)]">View:</span>
+          <div class="seg">
+            <button id="mode-joe-2" class="on">Plain English</button>
+            <button id="mode-tech-2">Technical</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Card 1: 14-Bus Unseen Line-12 + RL 2-Ply Breaker Wear -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">01</span>
+              <h3 class="text-base">
+                <span data-joe>Surprise Broken Cable &amp; Protecting Switches</span>
+                <span data-tech class="hidden">14-Bus Unseen Line-12 (n=765) &amp; RL 2-Ply Cooldown</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>Right Fix &amp; Hours</span><span data-tech class="hidden">T5 % / Steps</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> We hid every breakdown of Road #12 during practice, then snapped it 765 times by surprise. We also gave switches a strict 20-minute cooldown<span class="tip" tabindex="0">?<span class="tip__pop">High-voltage breakers are giant million-dollar mechanical switches. Flipping them constantly wears them out fast, so we forced the AI to wait at least 20 minutes between flips and think 2 moves ahead!</span></span> to see if thinking 2 moves ahead saves hardware wear.
+          </p>
+          <div id="b-14" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> Standard AI guessed right only <strong>55.9%</strong> of the time on a cable it had never seen break. Our tiny brain spotted the right detour <strong class="text-[#7a1f50]">91.8%</strong> of the time, kept the grid alive longer (<strong class="text-[#7a1f50]">36.4 hrs</strong>), and flipped physical switches <strong class="text-[#7a1f50]">26% fewer times</strong>.</span>
+            <span data-tech class="hidden"><code>Mars-Grid-14-Equiv</code> (22.3 KB) beat MLP by +35.9 pp on unseen L12 (regret 0.122 vs 0.269/0.413); 40-step RL survival 2-ply (CD=4) hit <strong class="text-[#7a1f50]">436.9 &plusmn; 19.7</strong> (+59.6 vs 151-sim BF 377.3) with <strong class="text-[#7a1f50]">&minus;26% breaker flips</strong> (2.9 vs 3.9).</span>
+          </p>
+        </div>
+
+        <!-- Card 2: 36-Bus Multi-Season Winter Breakout -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">02</span>
+              <h3 class="text-base">
+                <span data-joe>36-Town Region: Summer Practice &rarr; Winter Storms</span>
+                <span data-tech class="hidden">36-Bus Multi-Season (60 Zero-Shot Winter Runs)</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>Hours Powered</span><span data-tech class="hidden">Steps / 864</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> A bigger 36-town grid has <strong>66,810</strong> possible switch combos (checking all by hand takes 44 seconds!). We trained every AI only on 525 Spring &amp; Summer emergencies<span class="tip tip--left" tabindex="0">?<span class="tip__pop">Electricity flows completely differently in Winter (heavy home heating at night) vs. Summer (air conditioning &amp; solar). Zero Winter storms were shown during training&mdash;and we gave the rival graph AI the exact same live wire map for a 100% fair fight!</span></span>, then threw them cold into 60 freezing Winter storms.
+          </p>
+          <div id="b-36" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> Even when handed the <em>exact same</em> live wire map, regular AIs barely beat doing nothing (12.2&ndash;12.7 hrs). Only our tiny 24 KB Mars brain learned real grid rules that carried over into Winter (<strong class="text-[#7a1f50]">18.9 hrs</strong> in just 11 ms).</span>
+            <span data-tech class="hidden"><strong class="text-[#7a1f50]">&gt;4.5&sigma; Breakout (525 states):</strong> Even when Std-GNN received the <em>exact same</em> 8 live Green&rsquo;s matrices, only 24.2 KB Mars-Grid broke out (227.2 vs 151.9; single-season 234-state baseline failed for all models ~144&ndash;159).</span>
+          </p>
+        </div>
+
+        <!-- Card 3: Zero-Shot 14 -> 36 & 118-Bus Transfer (BPTT) -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">03</span>
+              <h3 class="text-base">
+                <span data-joe>Learn on 14 Towns &rarr; Run a 118-City Grid Cold</span>
+                <span data-tech class="hidden">Zero-Shot BPTT Transfer (14 &rarr; 36 &amp; 118 Buses)</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>Grids Saved %</span><span data-tech class="hidden">Survival %</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> Can a tiny 4.6 KB brain trained <em>only</em> on a 14-town map be dropped&mdash;with zero retraining<span class="tip" tabindex="0">?<span class="tip__pop">Normal AIs are hardwired to one exact map size and crash if you add more cities. Both Mars and the rival Graph AI can accept any grid size, so this tests whose internal math stays stable when the map suddenly grows 8&times; bigger!</span></span>&mdash;onto a 36-town region and an 8&times; larger 118-city national grid during sudden power shocks?
+          </p>
+          <div id="b-118" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> On the huge 118-city grid, standard graph AI panicked and had wild swings (33.3% &mdash; worse than 1960s autopilot). Because Mars locks every internal compass needle to exact length 1, it stayed calm and <strong class="text-[#7a1f50]">beat 1960s autopilot cold (46.1% vs 41.7%)</strong>.</span>
+            <span data-tech class="hidden">40-step RK4 BPTT (no teacher): 4.6 KB INT8 Mars-Swing <strong class="text-[#7a1f50]">beat 118b Droop on Draw B (46.1 &plusmn; 0.8% vs 41.7%)</strong> while Std-GNN collapsed (33.3 &plusmn; 17.8%, 22&times; std); on Draw A (Droop 60.0%), BPTT jumped +15.3 pp (34.7% &rarr; 50.0%).</span>
+          </p>
+        </div>
+
+        <!-- Card 4: 80% Renewable Low-Inertia & Classic LQR Showdown -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">04</span>
+              <h3 class="text-base">
+                <span data-joe>Fast 80% Solar &amp; Wind Grid vs. Real-World Autopilot</span>
+                <span data-tech class="hidden">Low-Inertia 80% Renewables: Deployed Droop vs. Idealized Riccati LQR</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>Grids Saved %</span><span data-tech class="hidden">Survival %</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> Solar panels and wind turbines don&rsquo;t have massive spinning steel generators<span class="tip tip--left" tabindex="0">?<span class="tip__pop">Heavy coal/nuclear turbines act like giant flywheels that keep the grid steady for a fraction of a second. With 80% solar/wind, the grid whips 3&times; faster! We compare against TWO real benchmarks: (1) Local Droop = the 1960s autopilot actually running on real grids today (instant local reaction, but blind to the rest of the map); (2) Textbook Optimal Math (LQR) = the theoretical gold standard that is too slow to re-solve on big grids.</span></span>, so power wobbles 3&times; faster. We also gave the grid realistic limits: only 5 batteries and a 25 ms sensor delay.
+          </p>
+          <div id="b-lqr" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> On an 80% solar/wind grid with sparse batteries, today&rsquo;s real-world autopilot collapses to just <strong class="text-[#7a1f50]">2.5%</strong> survival. Our tiny 4.6 KB brain saves <strong class="text-[#7a1f50]">5.5&times; more grids (13.8%)</strong>&mdash;even edging out textbook optimal math (11.2%)!</span>
+            <span data-tech class="hidden">Droop = universal deployed grid backbone (0 ms local reflex, map-blind); Riccati LQR = idealized textbook ceiling (1.88 ms on 14b, 13.74 ms on 36b, &gt;150 ms on 118b). On realistic low-inertia (0.30&times;M, 5/14 buses, 25 ms), both BPTT Mars-Swing (13.8 &plusmn; 1.8%) and Std-GNN (13.8%) beat LQR (11.2%) and 5.5&times; beat Droop (2.5%).</span>
+          </p>
+        </div>
+
+        <!-- Card 5: Extreme Stress (Voltage Crash, Spoofed Sensors, Solar Storm) -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">05</span>
+              <h3 class="text-base">
+                <span data-joe>Voltage Crash, Lying Wire Sensors &amp; Solar Storm</span>
+                <span data-tech class="hidden">3rd-Order Voltage Collapse, 20% Spoofed Wires &amp; G5 Storm</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>Grids Saved %</span><span data-tech class="hidden">Survival %</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> Three brutal emergencies: (1) a 1989 Qu&eacute;bec-style <strong>voltage crash</strong><span class="tip" tabindex="0">?<span class="tip__pop">Think of voltage like water pressure in city pipes. If pressure drops below 70% anywhere on the grid, motors stall and the entire system blacks out in seconds.</span></span> (lights die if pressure drops below 70%); (2) <strong>1 in 5 wire sensors lying</strong> about which lines broke; and (3) a severe solar storm with only 5 batteries + 25 ms lag<span class="tip" tabindex="0">?<span class="tip__pop">Why is 20.0% huge on the 5-battery storm? Because with only 5 batteries and delayed sensors, even a hypothetical all-knowing physics oracle can only physically save 22.5% of those extreme storms&mdash;so 20.0% is 89% of the physical limit!</span></span>.
+          </p>
+          <div id="b-solar" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> Nearly <strong class="text-[#7a1f50]">4&times; better than classic voltage regulators</strong> during a pressure crash (88.7% vs 22.5%), lost <strong class="text-[#7a1f50]">0% accuracy</strong> when 20% of wire-status bits lied, and hit <strong class="text-[#7a1f50]">89% of the physical maximum</strong> in the 5-battery solar storm.</span>
+            <span data-tech class="hidden">5.0 KB INT8 <code>Mars-Swing-VQ</code> reached <strong class="text-[#7a1f50]">88.7 &plusmn; 0.0%</strong> on 3rd-order voltage collapse (3.94&times; AVR+Droop 22.5%; in-dist Std-GNN-VQ 91.7%), and suffered <strong class="text-[#7a1f50]">0.0% drop</strong> under 20% cyber-spoofed wire telemetry.</span>
+          </p>
+        </div>
+
+        <!-- Card 6: Honest Scaling Frontier — 118-Bus Discrete AC Switching -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">06</span>
+              <h3 class="text-base">
+                <span data-joe>Honest Limit: Flipping Switches on 118 Cities</span>
+                <span data-tech class="hidden">118-Bus Discrete AC Switching (l2rpn_wcci_2022, Honest Limit)</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>Snapshot vs Live</span><span data-tech class="hidden">T5 % / Steps</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> Staying 100% honest about where our experiments stopped! Unlike the battery-control test in Card 03, here the AI had to pick exact roundabout switch flips<span class="tip tip--left" tabindex="0">?<span class="tip__pop">With 251 possible switches across 118 cities, 420 practice cases means the AI saw each switch fewer than 2 times on average! That was enough to rank frozen snapshots well, but not enough to improvise across multi-hour storms&mdash;showing we need 10,000+ practice emergencies for national switch-flipping.</span></span> across France&rsquo;s 118-city grid after seeing only <strong>420</strong> practice emergencies.
+          </p>
+          <div id="b-118disc" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> On frozen unseen snapshots, our 31 KB brain spotted the right switch <strong class="text-[#7a1f50]">80.3%</strong> of the time in 17 ms (16&ndash;20&times; faster than checking all 251). But in live multi-hour storms, 420 examples wasn&rsquo;t enough for <em>any</em> AI&mdash;proving national switch-flipping needs <strong>10,000+ training cases</strong>.</span>
+            <span data-tech class="hidden">Greedy 0.88 switching broke even 251-sim BF (155.5 &lt; DoNothing 195.4); an emergency guard (&rho;&ge;0.98 + 2% margin) lifted BF to 238.2 (vs 201.1), while 420 states (~1.7/action) left all neural models at 97&ndash;126 live&mdash;quantifying the 10K+/RL scaling frontier.</span>
+          </p>
+        </div>
+
+        <!-- Card 7: True Hardware C++20/NEON & 2.12 KB Packed-INT4 Latency -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">07</span>
+              <h3 class="text-base">
+                <span data-joe>How Fast Does This Tiny Chip Actually Think?</span>
+                <span data-tech class="hidden">Mars-Swing C++20/NEON &amp; Packed-INT4 (2.12 KB) Latency</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>Shorter = Faster</span><span data-tech class="hidden">Log Scale</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> We compressed Mars&rsquo;s brain all the way down to <strong>2.1 kilobytes</strong> in 4-bit math<span class="tip" tabindex="0">?<span class="tip__pop">4-bit math rounds every weight to just 16 tiny whole numbers so two weights pack into a single byte (2,170 bytes total&mdash;smaller than a tiny icon!). We compiled it in pure C++ on 1 single CPU core with zero cloud or GPU. Note: raw speed comes from being tiny in C++; Mars&rsquo;s compass math is what keeps a 4-bit brain accurate instead of falling apart!</span></span> and timed it in pure C++ against a single pulse of wall electricity (60 pulses/sec = 16.67 ms each).
+          </p>
+          <div id="b-lat" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> Our 2.1 KB chip thinks through an entire <strong>118-city national grid in 1.19 milliseconds</strong>&mdash;14&times; faster than a single pulse of wall electricity, with <strong>zero accuracy loss</strong> in 4-bit mode, tiny enough to sit inside a rugged metal substation box with zero internet.</span>
+            <span data-tech class="hidden">True Packed-INT4 <code>Mars-Swing</code> (2,170 B, Mars v4&rsquo;s <code>d_s2_llg</code> in C++20) ran closed-loop G5 storm at 42.5% (vs 41.2% FP32; S&sup2; err 3.04e-5) &amp; 118b in 1.19 / 1.32 ms; 14b INT8/Q1.15 <code>Mars-Grid</code> (<code>SDOT</code>) ran in 92.8&ndash;111 &micro;s. (Any ~4 KB C++ net is fast; S&sup2; preserves 4-bit accuracy &amp; 118b stability.)</span>
+          </p>
+        </div>
+
+        <!-- Card 8: Original Mars v4 Independent Audit (Apple M5 Max CPU + Metal 4 GPU) -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">08</span>
+              <h3 class="text-base">
+                <span data-joe>Safety &amp; Speed Audit of the Original Othello Robot</span>
+                <span data-tech class="hidden">Original Mars v4 Audit (M5 Max CPU + 40c Metal 4 GPU)</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>100% Verified</span><span data-tech class="hidden">ALL PASS</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> Before trusting a single equation from <code>@cirnosad</code>&rsquo;s original 64 KB Othello robot, we read all 26,979 lines of code for safety<span class="tip tip--left" tabindex="0">?<span class="tip__pop">We checked for any hidden network calls, telemetry, or shell commands (found zero!), deleted every pre-built file, compiled fresh from raw source code on an Apple M5 Max, and verified its CPU math and 40-core GPU matched.</span></span>, compiled it from scratch on one Mac, and ran every built-in test.
+          </p>
+          <div id="b-marsv4" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> The original 64 KB engine is 100% real and clean&mdash;every CPU check passed, the Mac&rsquo;s GPU matched the CPU on <strong class="text-[#7a1f50]">399 of 400</strong> games, and it analyzed <strong class="text-[#7a1f50]">297,700 boards per second</strong> on a single laptop.</span>
+            <span data-tech class="hidden">Compiled fresh from 26,979 audited lines (0 network/shell calls): Perft(1..5) exact, 0/0/0 solver err, 2.22e-16 S&sup2; drift, 0.00 D4 err, 399/400 Metal-vs-CPU parity, <strong class="text-[#7a1f50]">297.7K bd/s</strong> (0.860 ms/B256) &amp; <strong class="text-[#7a1f50]">232.8K MCTS/s</strong>.</span>
+          </p>
+        </div>
+
+        <!-- Card 9: Suites #18 & #19 — AI Cyberattack & Defense-in-Depth Residual Stack -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">09</span>
+              <h3 class="text-base">
+                <span data-joe>Hacker AI Attack &amp; Our 3-Layer Shield</span>
+                <span data-tech class="hidden">Suites #18&ndash;#19: AI FDIA &amp; Defense-in-Depth Residual Stack</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>60 AI Attacks &middot; 97.7% Caught</span><span data-tech class="hidden">INT8 &middot; 3 Seeds</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> What if a hacker uses AI to cut the 2 most critical cables <em>and</em> feed fake sensor numbers<span class="tip" tabindex="0">?<span class="tip__pop">In a forged-sensor attack (FDIA), hackers send carefully crafted fake readings to trick an AI into pushing power the wrong way. Our 3-layer Defense-in-Depth shield stacks: (1) un-hackable hardwired 1960s local autopilot underneath, (2) a physics sanity check that compares incoming reports against real wire flows, and (3) our bounded 4.6 KB Mars boost on top&mdash;falling back smoothly to local autopilot if tampering is detected.</span></span> to trick the grid into crashing itself? We tested stacking <strong>1960s hardwired backup + a physics tamper detector + 4.6 KB Mars</strong> across 60 attacks.
+          </p>
+          <div id="b-adv-t2" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> <strong>Zero downside vs. 1960s backup!</strong> The physics gate caught <strong class="text-[#7a1f50]">97.7%</strong> of forged packets (<strong class="text-[#7a1f50]">0% false alarms</strong>), saved <strong class="text-[#7a1f50]">65%</strong> clean / <strong class="text-[#7a1f50]">60%</strong> sneaky spoof / <strong class="text-[#7a1f50]">40%</strong> full hacker blast (always above hardwired backup&rsquo;s 36.7%), and set a <strong class="text-[#7a1f50]">new record of 48.9%</strong> cold on 118 cities. <em>(Honest note: without the gate, a standard graph AI handled fixed-14-town spoofs better at 53.3% vs 37.8%.)</em></span>
+            <span data-tech class="hidden">Singularity-free North-Pole S&sup2; lift (<code>SmoothPole</code>, 0 extra params) lifted un-gated FDIA +5.0 pp (32.8 &rarr; 37.8%, vs Std-GNN 53.3%). Full <strong>Defense-in-Depth Residual</strong> hit <strong class="text-[#7a1f50]">65.0%</strong> clean (0.0% FA), <strong class="text-[#7a1f50]">60.0%</strong> stealth PGD, <strong class="text-[#7a1f50]">38.9&ndash;40.0%</strong> full PGD+wires (<strong class="text-[#7a1f50]">97.7% catch</strong>, &ge;Droop 36.7%), &amp; <strong class="text-[#7a1f50]">48.9 &plusmn; 0.8%</strong> zero-shot 118b!</span>
+          </p>
+        </div>
+
+        <!-- Card 10: Suite #20 — Continental 10K-Bus O(N) & 6-Hour S² Context Window -->
+        <div class="card p-6 space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center px-2 h-6 rounded-full bg-[#7a1f50] text-white font-mono text-[11px] font-bold shrink-0 mt-0.5">10</span>
+              <h3 class="text-base">
+                <span data-joe>10,000-City Continent &amp; 6-Hour Storm Memory</span>
+                <span data-tech class="hidden">Suite #20: Kadanoff O(N) 10K-Bus &amp; 6-Hr S&sup2; Context Window</span>
+              </h3>
+            </div>
+            <span class="label shrink-0"><span data-joe>135,651&times; Faster &middot; 99.5%</span><span data-tech class="hidden">C++20 + 3 Seeds</span></span>
+          </div>
+          <p data-joe class="text-xs text-[#4a3a44] bg-[#f8f5f7] px-3 py-2 rounded-xl m-0 leading-relaxed">
+            <strong>What we tested:</strong> Two long-range challenges inspired by Mars&rsquo;s zoom-out &ldquo;context window&rdquo; math: (1) computing the wire ripple map across an entire <strong>10,000-substation continent</strong><span class="tip tip--left" tabindex="0">?<span class="tip__pop">Normal exact math blows up to ~64 seconds on 10,000 cities. Mars&rsquo;s zoom-out pyramid groups 10,000 substations into ~625 city zones &rarr; ~40 regions, solves the big picture instantly, and zooms back in!</span></span>; and (2) watching <strong>6 hours</strong> of slow transformer baking + a &ldquo;boiling-the-frog&rdquo; hacker<span class="tip tip--left" tabindex="0">?<span class="tip__pop">Instead of one giant obvious spike, a patient hacker drifts sensor readings by a tiny amount every 5 minutes over hours&mdash;invisible to instant jump alarms, but caught by a tiny 3-clock memory (5-min, 30-min, and 3-hour compass needles).</span></span>.
+          </p>
+          <div id="b-ctx" class="space-y-2.5 text-xs"></div>
+          <p class="text-xs text-[#5e4a56] m-0 pt-2 border-t border-[rgba(26,18,24,.09)] leading-relaxed">
+            <span data-joe><strong class="text-[#7a1f50]">What it means:</strong> Zooming out solved a <strong class="text-[#7a1f50]">10,000-city continent in 0.47 milliseconds</strong> (vs ~64 seconds exact!). Over 6 hours, a tiny <strong class="text-[#7a1f50]">3.9 KB Mars memory</strong> warned of overheating transformers 15&ndash;30 min early (<strong class="text-[#7a1f50]">99.5%</strong> score), caught the slow hacker (<strong class="text-[#7a1f50]">79.1% vs 55%</strong> coin flip), and stayed rock-solid over 3.5 straight days where normal AI memory drifted <strong class="text-[#7a1f50]">7.4&times;</strong>.</span>
+            <span data-tech class="hidden"><strong>Part A (C++20, 1 core):</strong> 1,000b in 35.4 &micro;s (1,804&times;, cos=0.99996); <strong>10,000b in 0.471 ms</strong> rebuild+VC / 0.258 ms apply (<strong>135,651&times;</strong> vs ~63.9 s exact, res 0.0029). <strong>Part B (3 seeds):</strong> 3.9 KB <code>Mars-Temporal-S&sup2;</code> tied 4.7 KB GRU on GIC (0.9947 AUROC) &amp; edged slow-FDIA F1 (59.5% INT4 vs 58.6%) with 1.05e-3 1K-step drift vs GRU 7.4&times;.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Expandable 1-to-20 Complete Suite Ledger (so every single test is transparent!) -->
+      <details class="card p-5">
+        <summary class="cursor-pointer font-semibold text-sm text-[#1a1218] flex items-center justify-between gap-3 list-none">
+          <span>
+            <span data-joe>See all 20 tests listed one-by-one (how the 20 stress tests map into the 10 scorecards above)</span>
+            <span data-tech class="hidden">Complete 1-to-20 Reproducible Suite Ledger (Scripts, Sample Sizes &amp; Exact Results)</span>
+          </span>
+          <span class="font-mono text-xs text-[#7a1f50] shrink-0">Expand 20/20 &darr;</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-[rgba(26,18,24,.10)] overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[rgba(26,18,24,.16)] font-mono text-[11px] uppercase tracking-wider text-[#76636e]">
+                <th class="py-2 pr-3">#</th>
+                <th class="py-2 pr-3">Experiment / Stress Test</th>
+                <th class="py-2 pr-3">Card</th>
+                <th class="py-2">Verified Headline Result</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[rgba(26,18,24,.08)] text-[#3a2c35]">
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">01</td><td class="py-2 pr-3 font-medium">Mars v4 Independent Security, CPU/NEON &amp; M5 Max Metal 4 GPU Audit</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 8</td><td class="py-2">6/6 CPU + Metal 4 ALL PASS, 399/400 parity, 297.7K bd/s, 232.8K MCTS/s</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">02</td><td class="py-2 pr-3 font-medium">14-Bus Equivariant Switching (60 Live Rollouts, 5 Seeds)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 1</td><td class="py-2">22.3 KB INT8 Mars-Grid: <strong>426.3 &plusmn; 23.4</strong> steps (beats 151-sim BF 377.3)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">03</td><td class="py-2 pr-3 font-medium">14-Bus Zero-Shot Unseen Line-12 Outage (n = 153 &times; 5 = 765 Evals)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 1</td><td class="py-2"><strong>91.8 &plusmn; 6.7%</strong> Top-5 (vs 55.9% MLP / 76.7% GNN; 0.122 regret)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">04</td><td class="py-2 pr-3 font-medium">14-Bus 2&times;2 Causal Ablation (S&sup2; LLG vs. Live Green&rsquo;s, 5 Seeds)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 1</td><td class="py-2">Only S&sup2; + Green&rsquo;s holds both 90.6% Val &amp; 91.0% unseen L12</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">05</td><td class="py-2 pr-3 font-medium">14-Bus Preventive N-1 Lookahead &amp; Calm Recovery</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 1</td><td class="py-2">350.1 steps in 12.1 ms (<strong>14.1&times; faster</strong> than Preventive BF 171.3 ms)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">06</td><td class="py-2 pr-3 font-medium">36-Bus Single-Season (234 Aug States) Honest Failure Check</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 2</td><td class="py-2">Refuted early 1-seed spike: all models ~144&ndash;159 vs 144.8 DoNothing</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">07</td><td class="py-2 pr-3 font-medium">36-Bus Multi-Season (525 Apr+Aug &rarr; 60 Winter Runs, 5 Seeds)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 2</td><td class="py-2"><strong>227.2 &plusmn; 17.7</strong> (&gt;4.5&sigma; over Std-GNN w/ exact same Green&rsquo;s 151.9)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">08</td><td class="py-2 pr-3 font-medium">Sub-Second IEEE-14 Swing HV Faults (400 Zero-Shot Runs)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 5</td><td class="py-2">4.6 KB INT8 <strong>74.2%</strong> / 2.3 KB INT4 <strong>68.5%</strong> (vs 56.2% Droop / 59.8% MLP)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">09</td><td class="py-2 pr-3 font-medium">G5 Solar / Geomagnetic Storm Zero-Shot Cascade (400 Runs)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 5</td><td class="py-2">4.6 KB INT8 <strong>43.8%</strong> (vs 33.8% Droop &amp; 31.8% MLP below Droop)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">10</td><td class="py-2 pr-3 font-medium">G5 Storm 2&times;2 Ablation + Realistic 5/14 Batteries + 25 ms + Noise</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 5</td><td class="py-2"><strong>20.0 &plusmn; 0.0%</strong> (2.67&times; Droop 7.5%, 89% of 22.5% Oracle)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">11</td><td class="py-2 pr-3 font-medium">Zero-Shot Cross-Grid Transfer (14 &rarr; 36 &rarr; 118 Buses, 1-Step Teacher)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 3</td><td class="py-2">36b 49.3% (&gt;Droop 43.3%); 118b 34.7% vs Std-GNN collapse 9.7%</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">12</td><td class="py-2 pr-3 font-medium">Classical Riccati LQR + Low-Inertia 80% Renewables (400 Runs)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 4</td><td class="py-2">LQR wins ideal (77&ndash;85%); Mars-Swing beats LQR on realistic 5-bus (13.5&ndash;14.2% vs 11.2%)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">13</td><td class="py-2 pr-3 font-medium">Native C++20/NEON FP32, True INT8/Q1.15 (<code>SDOT</code>) &amp; 2.12 KB Packed-INT4</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 7</td><td class="py-2">37&ndash;49 &micro;s (14b), 1.19&ndash;1.32 ms (118b); true C++ G5 <strong>42.5% INT4</strong> vs 41.2% FP32</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">14</td><td class="py-2 pr-3 font-medium">2-Ply Contingency Tree Search &mdash; 1-Step Supervised Negative Control</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 1</td><td class="py-2">Heuristic 2-ply on 1-step head failed on 36b (202.6 vs 232.3), motivating RL</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">15</td><td class="py-2 pr-3 font-medium">40-Step Physics BPTT + 20% Spoofed Wires + 3rd-Order Voltage Collapse</td><td class="py-2 pr-3 font-mono text-[#76636e]">Cards 3&ndash;5</td><td class="py-2">118b zero-shot <strong>46.1 &plusmn; 0.8%</strong> (&gt;Droop 41.7%; GNN 33.3 &plusmn; 17.8%); 0% spoof drop; Voltage <strong>88.7%</strong> (3.94&times; AVR)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">16</td><td class="py-2 pr-3 font-medium">40-Step RL Survival Value Head + Breaker Cooldown (CD = 4)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 1</td><td class="py-2"><strong>436.9 &plusmn; 19.7</strong> steps (+60 vs BF) while cutting breaker flips <strong>&minus;26%</strong> (2.9 vs 3.9)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">17</td><td class="py-2 pr-3 font-medium">118-Bus National Discrete AC Switching (251 Actions) + Emergency Guard</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 6</td><td class="py-2">31 KB <strong>80.3%</strong> offline T5 (17.3 ms); guarded BF 238.2; honest 420-state live wall (97&ndash;126)</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">18</td><td class="py-2 pr-3 font-medium">Adversarial AI Cyber-Physical Attack (Worst N-2 + White-Box PGD FDIA + 20% Wires)</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 9</td><td class="py-2"><code>Mars-Swing-Adv</code> <strong>36.7&ndash;37.2%</strong> (&gt;LQR 30%, 2.8&times; Droop); <code>Std-GNN</code> <strong>53.3%</strong>; proves <code>IEC 62351</code> mandatory</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">19</td><td class="py-2 pr-3 font-medium">Defense-in-Depth Residual Stack + Kirchhoff Bad-Data Gate + Smooth-Pole S&sup2;</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 9</td><td class="py-2"><strong>65.0%</strong> clean (0.0% FA), <strong>97.7%</strong> FDIA catch (38.9&ndash;40.0% &ge; Droop 36.7%), <strong>60.0%</strong> stealth, &amp; record <strong>48.9%</strong> 118b!</td></tr>
+              <tr><td class="py-2 pr-3 font-mono font-bold text-[#7a1f50]">20</td><td class="py-2 pr-3 font-medium">Kadanoff O(N) Continental 10K-Bus Spatial &amp; 6-Hour S&sup2; Temporal Context Window</td><td class="py-2 pr-3 font-mono text-[#76636e]">Card 10</td><td class="py-2"><strong>10,000 buses in 0.471 ms</strong> (135,651&times; faster!); 3.9 KB S&sup2; memory: <strong>0.9947</strong> GIC AUC, <strong>0.7905</strong> slow-FDIA AUC, 1K-step 1.05e-3 drift</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 5: SIGNATURE ACID-LIME CLOSING CTA CARD (ntnd.consulting .book!) -->
+  <!-- ===================================================================== -->
+  <section class="band" style="background:#100709;">
+    <div class="wrap">
+      <div class="book-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="font-mono text-xs font-semibold tracking-widest uppercase text-[#7a1f50]">Open Research &middot; Remote MCP Server</div>
+          <h2 style="color:#182007;">Connect your AI agent to Mars-Grid over MCP.</h2>
+          <p class="text-base leading-relaxed m-0" style="color:rgba(24,32,7,.80); max-width:54ch;">
+            Point Antigravity, Claude Desktop, or Cursor to <code>https://marsgrid.ibbybenali.ai/mcp</code>. The server runs deterministic physics and our real 4.6 KB weights on Cloudflare&mdash;zero LLM API calls on the host.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/mcp.html" class="btn btn--dark">Connect via MCP &rarr;</a>
+            <a href="/whitepaper" class="btn" style="border-color:rgba(24,32,7,.30); color:#182007;">Read Whitepaper</a>
+            <a href="https://github.com/IbbyBenali/MarsMV4" class="btn" style="border-color:rgba(24,32,7,.30); color:#182007;">Replicate on GitHub &nearr;</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="book-art space-y-3 font-mono text-xs">
+            <div class="flex justify-between text-[#f4a68a]"><span>STREAMABLE HTTP MCP</span><span>PURE EDGE JS</span></div>
+            <div class="space-y-2 text-[#fbeef3]">
+              <div class="p-2.5 rounded-lg bg-[rgba(255,255,255,.07)] border border-[rgba(255,255,255,.12)]">1. <strong>simulate_grid_fault</strong> &mdash; break lines &amp; flip Hub 4</div>
+              <div class="p-2.5 rounded-lg bg-[rgba(255,255,255,.07)] border border-[rgba(255,255,255,.12)]">2. <strong>run_mars_swing_transient</strong> &mdash; live 4.6 KB storm</div>
+              <div class="p-2.5 rounded-lg bg-[rgba(255,255,255,.07)] border border-[rgba(255,255,255,.12)]">3. <strong>verify_s2_llg_step</strong> &mdash; 128-loop unitarity proof</div>
+              <div class="p-2.5 rounded-lg bg-[rgba(255,255,255,.07)] border border-[rgba(255,255,255,.12)]">4. <strong>get_verified_benchmarks</strong> &mdash; 20 multi-seed, defense-in-depth &amp; context suites</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="sf">
+    <div class="sig-wrap">
+      <a class="signature" href="https://ibbybenali.ai">
+        <span class="mark__w">Ibby</span><svg class="mark__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"></path></svg><span class="mark__w">Benali</span>
+      </a>
+    </div>
+    <div class="foot">
+      <span>&copy; 2026 <a href="https://ibbybenali.ai">Ibby Benali</a> &middot; Research with support of Google Gemini (Neon / Antigravity) &middot; Built on <a href="https://github.com/evaccorp/MarsMV4">evaccorp/MarsMV4</a> (<a href="https://x.com/cirnosad">@cirnosad</a>, MITNC-1.0), <a href="https://github.com/rte-france/Grid2Op">RTE France Grid2Op</a> &amp; <a href="https://github.com/BDonnot/lightsim2grid">LightSim2Grid</a></span>
+      <span class="flex gap-5">
+        <a href="https://ibbybenali.ai">ibbybenali.ai</a>
+        <a href="https://ntnd.consulting">ntnd.consulting</a>
+        <a href="https://github.com/IbbyBenali/MarsMV4">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { EDGES_14, build14BusOps, runSwingTransient, simulate14BusDcFault } from "/engine/mars_swing_engine.js";
+
+    let isTech = false;
+    const btnJoe = document.getElementById("mode-joe"), btnTech = document.getElementById("mode-tech");
+    const btnJoe2 = document.getElementById("mode-joe-2"), btnTech2 = document.getElementById("mode-tech-2");
+    let latestGn = build14BusOps(Array(20).fill(true)).Gn;
+    function setMode(tech) {
+      isTech = tech;
+      [btnJoe, btnJoe2].forEach((b) => b && b.classList.toggle("on", !tech));
+      [btnTech, btnTech2].forEach((b) => b && b.classList.toggle("on", tech));
+      document.querySelectorAll("[data-joe]").forEach((el) => el.classList.toggle("hidden", tech));
+      document.querySelectorAll("[data-tech]").forEach((el) => el.classList.toggle("hidden", !tech));
+      drawAllGrid();
+      renderBenchmarks(tech);
+    }
+    [btnJoe, btnJoe2].forEach((b) => b && (b.onclick = () => setMode(false)));
+    [btnTech, btnTech2].forEach((b) => b && (b.onclick = () => setMode(true)));
+
+    const subs = [
+      { id:0, x:68, y:292, gen:true, joe:"Plant A" }, { id:1, x:150, y:265, gen:true, joe:"Plant B" },
+      { id:2, x:270, y:315, gen:false, joe:"Hub 2" },  { id:3, x:280, y:235, gen:false, joe:"Hub 3" },
+      { id:4, x:165, y:185, gen:false, joe:"Hub 4" },  { id:5, x:155, y:100, gen:true, joe:"Plant C" },
+      { id:6, x:365, y:195, gen:false, joe:"Hub 6" },  { id:7, x:470, y:235, gen:true, joe:"Plant D" },
+      { id:8, x:375, y:120, gen:false, joe:"Hub 8" },  { id:9, x:300, y:80, gen:false, joe:"Hub 9" },
+      { id:10, x:225, y:55, gen:false, joe:"Hub 10" }, { id:11, x:110, y:40, gen:false, joe:"Hub 11" },
+      { id:12, x:205, y:118, gen:false, joe:"Hub 12" },{ id:13, x:465, y:65, gen:false, joe:"Hub 13" },
+    ];
+    let cutSet = new Set();
+    let busSplitSub4 = false;
+    const baseG = build14BusOps(Array(20).fill(true)).Gn;
+
+    function drawAllGrid() {
+      const cutArr = Array.from(cutSet);
+      const sim = simulate14BusDcFault(cutArr, busSplitSub4);
+      const alive = Array(20).fill(true);
+      cutArr.forEach((i) => (alive[i] = false));
+      const { Gn } = build14BusOps(alive);
+      latestGn = Gn;
+
+      const st = document.getElementById("grid-status");
+      if (sim.status === "BLACKOUT_ISLANDED") { st.textContent = "BLACKOUT! Neighborhood Cut Off!"; st.style.color = "#be123c"; }
+      else if (sim.status === "OVERLOAD_DANGER") { st.textContent = `OVERHEAT DANGER · Peak Load: ${sim.max_load_pct}%`; st.style.color = "#be123c"; }
+      else if (sim.status === "STRESSED") { st.textContent = `CROWDED · Peak Load: ${sim.max_load_pct}%`; st.style.color = "#b45309"; }
+      else { st.textContent = `SAFE${busSplitSub4 ? " (DETOUR ON)" : ""} · Peak Load: ${sim.max_load_pct}%`; st.style.color = "#15803d"; }
+
+      const gd = document.getElementById("green-delta");
+      const dval = sim.delta_greens_frobenius;
+      if (isTech) {
+        gd.textContent = `\u0394G = ${dval.toFixed(3)}`;
+        gd.style.color = dval > 0.05 ? "#be123c" : "#7a1f50";
+      } else {
+        gd.textContent = dval < 0.01 ? "Calm (0.00 shift)" : `SURGE! (+${dval.toFixed(2)} shift)`;
+        gd.style.color = dval < 0.01 ? "#15803d" : "#be123c";
+      }
+      document.getElementById("divider-badge").textContent = busSplitSub4 ? "Divider: ON (Split!)" : "Divider: OFF (Joined)";
+      document.getElementById("divider-badge").style.color = busSplitSub4 ? "#15803d" : "#76636e";
+      document.getElementById("rb-coupler").setAttribute("opacity", busSplitSub4 ? "0" : "1");
+      document.getElementById("rb-divider").setAttribute("opacity", busSplitSub4 ? "1" : "0");
+      const jammed = sim.max_load_pct >= 98;
+      const topCol = jammed ? "#e11d48" : "#16a34a";
+      document.getElementById("rb-out-top").setAttribute("stroke", topCol);
+      document.getElementById("rb-arr-top").setAttribute("fill", topCol);
+      document.getElementById("rb-lbl-top").setAttribute("fill", jammed ? "#be123c" : "#15803d");
+      document.getElementById("rb-lbl-top").textContent = jammed
+        ? `MAIN: ${Math.round(sim.max_load_pct)}% OVERLOAD!`
+        : `MAIN: ${Math.round(sim.max_load_pct)}% SAFE`;
+      document.getElementById("rb-sub-top").textContent = jammed
+        ? (busSplitSub4 ? "Needs batteries below!" : "Too crowded — tripping!")
+        : (busSplitSub4 ? "Cooled down safely!" : "Shortest route");
+      document.getElementById("rb-lbl-bot").setAttribute("fill", busSplitSub4 ? "#15803d" : "#5e4a56");
+      document.getElementById("rb-lbl-bot").textContent = busSplitSub4 ? "DETOUR: SHARING!" : "DETOUR: IDLE";
+      document.getElementById("rb-sub-bot").textContent = busSplitSub4 ? "Carrying half the load" : "Open backup path";
+      document.getElementById("rb-out-bot").setAttribute("stroke-width", busSplitSub4 ? "4" : "2.5");
+      document.getElementById("rb-caption").textContent = jammed && busSplitSub4
+        ? "3-road storm exceeds 1 switch — needs sub-second batteries below!"
+        : busSplitSub4
+          ? "Split! Power spreads evenly across both open detour lanes"
+          : (jammed ? "Jammed! All power crowds the top road past 100%" : "Joined = All power crowds onto the shortest road");
+
+      // Crisp Light-Surface Canvas (High Contrast on White #ffffff!)
+      const cv = document.getElementById("grid-canvas"), ctx = cv.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      if (cv.width !== 560 * dpr) { cv.width = 560 * dpr; cv.height = 360 * dpr; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, 560, 360);
+
+      EDGES_14.forEach(([u, v], idx) => {
+        const su = subs[u], sv = subs[v], pct = sim.line_loads_pct[idx];
+        ctx.save();
+        if (!alive[idx]) {
+          ctx.strokeStyle = "#8a7682"; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.6; ctx.globalAlpha = 0.55;
+        } else {
+          ctx.strokeStyle = pct >= 98 ? "#e11d48" : pct >= 80 ? "#d97706" : "#16a34a";
+          ctx.lineWidth = pct >= 98 ? 4.4 : pct >= 80 ? 3.2 : 2.2;
+        }
+        ctx.beginPath(); ctx.moveTo(su.x, su.y); ctx.lineTo(sv.x, sv.y); ctx.stroke();
+        const mx = (su.x + sv.x) / 2, my = (su.y + sv.y) / 2;
+        if (!alive[idx]) {
+          ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.fillStyle = "#be123c"; ctx.font = "700 12px JetBrains Mono, monospace";
+          ctx.fillText(`X #${idx}`, mx - 14, my - 4);
+        } else if (pct >= 84) {
+          ctx.fillStyle = pct >= 98 ? "#be123c" : "#b45309"; ctx.font = "700 12px JetBrains Mono, monospace";
+          ctx.fillText(`${Math.round(pct)}%`, mx - 14, my - 5);
+        }
+        ctx.restore();
+      });
+
+      subs.forEach((s, i) => {
+        ctx.save();
+        ctx.fillStyle = s.gen ? "#7a1f50" : "#ffffff";
+        ctx.strokeStyle = busSplitSub4 && i === 4 ? "#16a34a" : (s.gen ? "#7a1f50" : "rgba(26,18,24,.30)");
+        ctx.lineWidth = busSplitSub4 && i === 4 ? 3.5 : 1.8;
+        if (s.gen && !isTech) {
+          ctx.beginPath(); ctx.roundRect(s.x - 14, s.y - 14, 28, 28, 7); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(s.x, s.y, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        let loc = 0;
+        EDGES_14.forEach(([u, v], idx) => { if (u === i || v === i) loc = Math.max(loc, sim.line_loads_pct[idx] / 100); });
+        const ang = -Math.PI * 0.5 + Math.min(1.3, loc * 0.9) * 1.5;
+        ctx.strokeStyle = s.gen ? "#d5f45a" : "#7a1f50"; ctx.lineWidth = 2.3;
+        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + Math.cos(ang) * 10, s.y + Math.sin(ang) * 10); ctx.stroke();
+        ctx.fillStyle = "#1a1218"; ctx.font = "600 11px Geist, sans-serif";
+        const lbl = isTech ? `S${i}` : s.joe;
+        ctx.fillText(lbl, s.x - lbl.length * 3, s.y + 27);
+        ctx.restore();
+      });
+
+      const gc = document.getElementById("green-canvas"), gctx = gc.getContext("2d");
+      if (gc.width !== 204 * dpr) { gc.width = 204 * dpr; gc.height = 204 * dpr; }
+      gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gctx.clearRect(0, 0, 204, 204);
+      const cell = 188 / 14;
+      let mx = 0.01;
+      for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) mx = Math.max(mx, Math.abs(Gn[i][j]));
+      for (let i = 0; i < 14; i++) {
+        for (let j = 0; j < 14; j++) {
+          const diff = Math.abs(Gn[i][j] - baseG[i][j]);
+          gctx.fillStyle = diff > 0.03 ? "#e11d48" : "#7a1f50";
+          gctx.globalAlpha = Math.max(0.08, Math.min(0.95, diff > 0.03 ? 0.35 + diff * 3.8 : (Gn[i][j] / mx) * 0.85));
+          gctx.fillRect(8 + j * cell, 8 + i * cell, cell - 1.2, cell - 1.2);
+        }
+      }
+      gctx.globalAlpha = 1;
+    }
+
+    document.getElementById("grid-canvas").onclick = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientX - r.left) * (560 / r.width), y = (e.clientY - r.top) * (360 / r.height);
+      let best = -1, bestD = 16;
+      EDGES_14.forEach(([u, v], idx) => {
+        const ax = subs[u].x, ay = subs[u].y, bx = subs[v].x, by = subs[v].y, dx = bx - ax, dy = by - ay;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+        const d = Math.hypot(x - (ax + t * dx), y - (ay + t * dy));
+        if (d < bestD) { bestD = d; best = idx; }
+      });
+      if (best >= 0) {
+        if (cutSet.has(best)) cutSet.delete(best); else cutSet.add(best);
+        busSplitSub4 = false;
+        drawAllGrid();
+        document.getElementById("grid-narration").innerHTML = cutSet.has(best)
+          ? `<strong class="text-[#be123c]">Road #${best} broke!</strong> Watch the crimson cells flash in the X-Ray Map&mdash;Mars-Grid recalculates that broken road map in <strong class="text-[#7a1f50]">0.45 microseconds</strong>.`
+          : `<strong class="text-[#15803d]">Road #${best} repaired!</strong> Traffic relaxes back onto normal paths.`;
+      }
+    };
+
+    document.getElementById("btn-step1").onclick = () => {
+      cutSet = new Set([12]); busSplitSub4 = false; drawAllGrid();
+      document.getElementById("grid-narration").innerHTML =
+        `<strong class="text-[#be123c]">Step 1 &mdash; Road #12 Snapped!</strong> Electricity floods neighboring Roads #9 (<strong>107%</strong>) and #14 (<strong>103%</strong>) past their 100% safety limit. Now click <strong class="text-[#15803d]">Step 2</strong> to fix it without shutting off anyone&rsquo;s lights!`;
+    };
+    document.getElementById("btn-step2").onclick = () => {
+      if (cutSet.size === 0) cutSet = new Set([12]);
+      busSplitSub4 = true; drawAllGrid();
+      const sim = simulate14BusDcFault(Array.from(cutSet), true);
+      if (sim.max_load_pct < 98 && sim.status !== "BLACKOUT_ISLANDED") {
+        document.getElementById("grid-narration").innerHTML =
+          `<strong class="text-[#15803d]">Step 2 &mdash; Saved in 86 &micro;s (+ 5 ms safety check)!</strong> Mars-Grid flipped Hub 4&rsquo;s roundabout divider ON (see diagram below), pulling peak load safely down to <strong>${sim.max_load_pct}%</strong>&mdash;<strong>zero homes lost power!</strong>`;
+      } else {
+        document.getElementById("grid-narration").innerHTML =
+          `<strong class="text-[#be123c]">Still Overloaded (${sim.max_load_pct}%) &mdash; One Switch Isn&rsquo;t Enough!</strong> Flipping Hub 4&rsquo;s divider helps a 1-wire fault, but a 3-corridor storm overwhelms a single switch and requires split-second grid batteries. <a href="#swing-band" onclick="document.getElementById('sw-scen').value='g5_solar_storm';runLiveSwing();" class="inline-block mt-2 px-3 py-1 rounded-full bg-[#7a1f50] text-white font-semibold text-xs no-underline">Stabilize This Solar Storm Below &darr;</a>`;
+      }
+    };
+    document.getElementById("btn-step3").onclick = () => {
+      if (cutSet.size === 0) cutSet = new Set([12]);
+      busSplitSub4 = false;
+      const sim = simulate14BusDcFault(Array.from(cutSet), false);
+      sim.overloaded_lines.forEach((o) => cutSet.add(o.line));
+      if (sim.overloaded_lines.length === 0) { cutSet.add(9); cutSet.add(14); }
+      drawAllGrid();
+      document.getElementById("grid-narration").innerHTML =
+        `<strong class="text-[#be123c]">Step 3 &mdash; Domino Blackout!</strong> Without a detour switch, overheating cables snapped their automatic breakers&mdash;severing neighborhoods from the grid!`;
+    };
+    document.getElementById("btn-solar").onclick = () => {
+      cutSet = new Set([1, 3, 17]); busSplitSub4 = false; drawAllGrid();
+      document.getElementById("grid-narration").innerHTML =
+        `<strong class="text-[#be123c]">G5 Solar Storm (3 Corridors Break at Once &mdash; 119.1% Overload!):</strong> Unlike a single snapped road, 3 simultaneous failures overwhelm a single roundabout switch (try Step 2 to see!) and shake power plants out of sync in &lt;1 second&mdash;requiring our <strong>4.6 KB sub-second battery chip</strong>. <a href="#swing-band" onclick="document.getElementById('sw-scen').value='g5_solar_storm';document.getElementById('sw-fdia').checked=false;runLiveSwing();" class="inline-block mt-2 px-3 py-1 rounded-full bg-[#7a1f50] text-white font-semibold text-xs no-underline">Jump to Live Solar-Storm Battery Lab &darr;</a>`;
+    };
+    document.getElementById("btn-cyber").onclick = () => {
+      cutSet = new Set([16, 17]); busSplitSub4 = false; drawAllGrid();
+      document.getElementById("grid-narration").innerHTML =
+        `<strong class="text-[#be123c]">Suite #18 AI Cyberattack (Worst-Case Choke-Points #16 &amp; #17 &mdash; 126.5% Overload!):</strong> An attacking AI mathematically picked the deadliest non-islanding pair (&lambda;&#8322; = 0.164), jamming Road #19 to <strong>126.5%</strong>&mdash;overwhelming a single switch. Test our 4.6 KB chip (with &amp; without forged FDIA sensors) below! <a href="#swing-band" onclick="document.getElementById('sw-scen').value='ai_cyber_attack';document.getElementById('sw-fdia').checked=false;runLiveSwing();" class="inline-block mt-2 px-3 py-1 rounded-full bg-[#7a1f50] text-white font-semibold text-xs no-underline">Defend This AI Attack Below &darr;</a>`;
+    };
+    document.getElementById("btn-reset").onclick = () => {
+      cutSet = new Set(); busSplitSub4 = false; drawAllGrid();
+      document.getElementById("grid-narration").innerHTML = `<strong class="text-[#1a1218]">Grid reset.</strong> All 20 power roads are open and healthy.`;
+    };
+
+    // BAND 3: Live 4.6 KB Real Mars-Swing-BPTT Oscilloscope
+    const SCEN_EXPLAIN = {
+      g5_solar_storm: "<strong class='text-[#f7eff3]'>G5 Solar Storm (3 Corridors Out + 20% Sag):</strong> Like the 1989 Qu&eacute;bec storm, geomagnetically induced DC currents saturate transformers and trip 3 major high-voltage corridors (Lines 1, 3 &amp; 17) simultaneously while dragging grid voltage down 20%.",
+      ai_cyber_attack: "<strong class='text-[#f7eff3]'>Suite #18/#19 AI Cyberattack (Worst-Case Choke-Points #16 &amp; #17 + 20% Sag):</strong> A malicious AI severs the #1 deadliest non-islanding pair (&lambda;&#8322; = 0.164). Try checking <strong>AI Forged Sensors (FDIA)</strong> to watch unauthenticated controllers black out&mdash;then check <strong>Defense-in-Depth Gate (#19)</strong> to watch our Kirchhoff physics gate catch the forged packets live and save the grid!",
+      hv_line_fault: "<strong class='text-[#f7eff3]'>2 Main High-Voltage Lines Snap (HV N-2):</strong> Two primary backbone transmission lines carrying electricity out of the main power plants (Lines 0 &amp; 17&mdash;both 100% hidden during training) sever at the exact same instant, forcing spinning turbines to whip apart unless damped within ~1 second.",
+      line12_fault: "<strong class='text-[#f7eff3]'>Single Power Line #12 Snaps (N-1):</strong> One unseen transmission line trips during heavy load, forcing power onto neighboring corridors and testing fast frequency synchronization.",
+    };
+    document.getElementById("sw-delay").oninput = (e) => {
+      document.getElementById("sw-delay-lbl").textContent = `${e.target.value} ms`;
+      runLiveSwing();
+    };
+    ["sw-scen", "sw-bits", "sw-sparse", "sw-lowm", "sw-spoof", "sw-fdia", "sw-did"].forEach((id) => {
+      document.getElementById(id).onchange = runLiveSwing;
+    });
+    function runLiveSwing() {
+      const scen = document.getElementById("sw-scen").value;
+      const sparse = document.getElementById("sw-sparse").checked;
+      const lowm = document.getElementById("sw-lowm").checked;
+      const spoof = document.getElementById("sw-spoof").checked;
+      const fdia = document.getElementById("sw-fdia").checked;
+      const did = document.getElementById("sw-did").checked;
+      const delay = Number(document.getElementById("sw-delay").value);
+      let extra = "";
+      if (sparse || lowm || spoof || fdia || did || delay > 0) {
+        const parts = [];
+        if (sparse) parts.push("only 5 of 14 hubs have batteries + ramp limits");
+        if (lowm) parts.push("70% less spinning turbine mass (80% solar/wind)");
+        if (spoof) parts.push("20% of wire-status sensors are lying/hacked");
+        if (fdia) parts.push("AI is forging raw PMU speed/angle sensors (FDIA!)");
+        if (did) parts.push("Suite #19 Defense-in-Depth Gate ACTIVE (Hardwired Droop + Kirchhoff bad-data check!)");
+        if (delay > 0) parts.push(`${delay} ms sensor lag`);
+        extra = ` <span class="text-[#f4a68a]">Active controls: ${parts.join(", ")}.</span>`;
+      }
+      document.getElementById("sw-explain").innerHTML = SCEN_EXPLAIN[scen] + extra;
+      const t0 = performance.now();
+      const res = runSwingTransient({
+        scenario: scen,
+        quantBits: Number(document.getElementById("sw-bits").value),
+        sparseBatteries: sparse,
+        delayMs: delay,
+        lowInertia: lowm,
+        spoofSensors: spoof,
+        fdiaAttack: fdia,
+        defenseInDepth: did,
+      });
+      document.getElementById("sw-time").textContent = `Real 4.6 KB BPTT weights ran 300 RK4 steps in ${(performance.now() - t0).toFixed(1)} ms`;
+      drawSwingChart(res);
+      const marsLabel = did
+        ? `Defense-in-Depth Mars (${res.mars_swing.physics_gate_catch_pct ?? 0}% FDIA caught)`
+        : `Mars-Swing-BPTT (${res.config.quant_bits}-bit Live Weights)`;
+      const items = [
+        { name: "No Control", r: res.no_control, col: "#e8608c" },
+        { name: "Classical Local Droop (1960s)", r: res.classical_droop, col: "#f4a68a" },
+        { name: marsLabel, r: res.mars_swing, col: "#d5f45a" },
+      ];
+      document.getElementById("sw-cards").innerHTML = items.map((it) => `
+        <div class="p-3.5 rounded-xl bg-[#100709] border border-[rgba(225,167,192,.14)] space-y-1.5">
+          <div class="flex justify-between items-center font-semibold">
+            <span style="color:${it.col}">${it.name}</span>
+            <span class="font-mono px-2.5 py-0.5 rounded-full text-[11px]" style="background:${it.r.survived ? "#d5f45a" : "#e8608c"}; color:${it.r.survived ? "#182007" : "#22050f"}; font-weight:700;">${it.r.survived ? "SURVIVED" : "BLACKOUT"}</span>
+          </div>
+          <div class="text-[#b8a9b2] font-mono text-[11.5px]">Peak Angle: ${it.r.peak_angle_spread_rad} rad (limit 1.55) &middot; |&omega;|: ${it.r.peak_freq_deviation_rad_s}</div>
+        </div>
+      `).join("");
+    }
+    window.runLiveSwing = runLiveSwing;
+    function drawSwingChart(res) {
+      const cv = document.getElementById("swing-canvas"), ctx = cv.getContext("2d");
+      const dpr = window.devicePixelRatio || 1, W = 640, H = 270;
+      if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const pad = { l: 46, r: 16, t: 18, b: 30 }, cw = W - pad.l - pad.r, ch = H - pad.t - pad.b, yMax = 2.4;
+      const xOf = (t) => pad.l + (t / 1500) * cw, yOf = (v) => pad.t + ch - (Math.min(yMax, v) / yMax) * ch;
+      ctx.strokeStyle = "#e8608c"; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pad.l, yOf(1.55)); ctx.lineTo(W - pad.r, yOf(1.55)); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = "#e8608c"; ctx.font = "600 11px JetBrains Mono, monospace";
+      ctx.fillText("1.55 rad Blackout Threshold", pad.l + 8, yOf(1.55) - 6);
+      [[res.no_control.trace, "#e8608c"], [res.classical_droop.trace, "#f4a68a"], [res.mars_swing.trace, "#d5f45a"]].forEach(([tr, col]) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.beginPath();
+        tr.forEach((pt, idx) => { const x = xOf(pt.t_ms), y = yOf(pt.max_angle_rad); if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+      });
+      ctx.fillStyle = "#8e7c87"; ctx.font = "11px JetBrains Mono, monospace";
+      ctx.fillText("0 ms", pad.l, H - 10); ctx.fillText("750 ms", xOf(750) - 20, H - 10); ctx.fillText("1500 ms", W - 62, H - 10);
+      ctx.fillText("2.4", 12, pad.t + 8); ctx.fillText("1.55", 8, yOf(1.55) + 4); ctx.fillText("0.0", 12, pad.t + ch);
+    }
+    document.getElementById("reset-swing-btn").onclick = () => {
+      document.getElementById("sw-scen").value = "g5_solar_storm";
+      document.getElementById("sw-bits").value = "8";
+      document.getElementById("sw-sparse").checked = false;
+      document.getElementById("sw-lowm").checked = false;
+      document.getElementById("sw-spoof").checked = false;
+      document.getElementById("sw-fdia").checked = false;
+      document.getElementById("sw-did").checked = false;
+      document.getElementById("sw-delay").value = "0";
+      document.getElementById("sw-delay-lbl").textContent = "0 ms";
+      runLiveSwing();
+    };
+
+    // Live hover inspection on the 14x14 Traffic X-Ray Map!
+    document.getElementById("green-canvas").onmousemove = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const col = Math.floor(((e.clientX - r.left) * (204 / r.width) - 8) / (188 / 14));
+      const row = Math.floor(((e.clientY - r.top) * (204 / r.height) - 8) / (188 / 14));
+      const el = document.getElementById("green-hover");
+      if (row >= 0 && row < 14 && col >= 0 && col < 14) {
+        const val = latestGn[row][col];
+        const diff = val - baseG[row][col];
+        const nA = isTech ? `S${row}` : subs[row].joe, nB = isTech ? `S${col}` : subs[col].joe;
+        el.innerHTML = Math.abs(diff) > 0.03
+          ? `<strong class="text-[#be123c]">${nA} &harr; ${nB}:</strong> surge shift ${diff > 0 ? "+" : ""}${diff.toFixed(3)}!`
+          : `<strong>${nA} &harr; ${nB}:</strong> link strength ${val.toFixed(2)} (calm)`;
+      }
+    };
+    document.getElementById("green-canvas").onmouseleave = () => {
+      document.getElementById("green-hover").textContent = "Hover any square to inspect hub ripple";
+    };
+
+    // BAND 4: Mode-Aware Benchmark Bars (Plain English vs Exact Technical!)
+    function bars(id, rows, max, isLog = false) {
+      document.getElementById(id).innerHTML = rows.map((r) => {
+        const pct = isLog ? Math.max(5, (Math.log10(Math.max(0.4, r.v) * 2.5) / Math.log10(max * 2.5)) * 100) : Math.max(2, (r.v / max) * 100);
+        return `<div class="space-y-1"><div class="flex justify-between gap-2"><span class="truncate font-medium text-[#1a1218]">${r.l}</span><span class="font-mono text-[#5e4a56] shrink-0">${r.d}</span></div><div class="w-full h-2.5 rounded-full bg-[#ece5ea] overflow-hidden"><div class="h-full rounded-full" style="width:${pct.toFixed(1)}%;background:${r.c};"></div></div></div>`;
+      }).join("");
+    }
+    function renderBenchmarks(tech) {
+      if (!tech) {
+        bars("b-14", [
+          { l:"Surprise Road #12 Fix: Plain Standard AI", v:55.9, d:"55.9% right", c:"#e8608c" },
+          { l:"Surprise Road #12 Fix: Standard Graph AI", v:76.7, d:"76.7% right", c:"#f4a68a" },
+          { l:"Surprise Road #12 Fix: Our 22 KB Mars AI", v:91.8, d:"91.8% (+36 pts!)", c:"#7a1f50" },
+          { l:"Live Storm: Slow Brute Force (151 checks)", v:377.3 / 4.6, d:"31.4 hrs survived", c:"#9ca3af" },
+          { l:"Live Storm: 1-Move Mars AI (20m wait)", v:412.7 / 4.6, d:"34.4 hrs (3.9 flips)", c:"#b4246f" },
+          { l:"Live Storm: 2-Move Mars AI (20m wait)", v:436.9 / 4.6, d:"36.4 hrs (2.9 flips = -26%!)", c:"#16a34a" },
+        ], 100);
+        bars("b-36", [
+          { l:"Do nothing", v:144.8, d:"12.1 hrs", c:"#9ca3af" },
+          { l:"Plain Standard AI (30.6 KB)", v:146.1, d:"12.2 hrs", c:"#e8608c" },
+          { l:"Standard Graph AI (given exact same map)", v:151.9, d:"12.7 hrs", c:"#f4a68a" },
+          { l:"Tiny 24 KB Mars AI (11 ms per emergency)", v:227.2, d:"18.9 hrs (+57%!)", c:"#7a1f50" },
+          { l:"Slow 147-Check Physics Solver (105 ms)", v:334.2, d:"27.9 hrs (ceiling)", c:"#16a34a" },
+        ], 360);
+        bars("b-118", [
+          { l:"36-Town Grid: 1960s Local Autopilot", v:43.3, d:"43.3% saved", c:"#f4a68a" },
+          { l:"36-Town Grid: Our 4.6 KB Mars Brain", v:69.4, d:"69.4% (+26 pts!)", c:"#7a1f50" },
+          { l:"118-City Grid: Standard Graph AI", v:33.3, d:"33.3% (panicked!)", c:"#e11d48" },
+          { l:"118-City Grid: 1960s Local Autopilot", v:41.7, d:"41.7% saved", c:"#f4a68a" },
+          { l:"118-City Grid: Our 4.6 KB Mars Brain", v:46.1, d:"46.1% (Beats autopilot!)", c:"#16a34a" },
+        ], 75);
+        bars("b-lqr", [
+          { l:"Clean Solar Storm: Textbook Optimal Math", v:83.8, d:"83.8% (ceiling)", c:"#9ca3af" },
+          { l:"Clean Solar Storm: Our 4.6 KB Mars Brain", v:82.1, d:"82.1% (nearly ties!)", c:"#7a1f50" },
+          { l:"80% Solar/Wind + 5 Batteries: 1960s Autopilot", v:2.5, d:"2.5% (collapsed!)", c:"#e11d48" },
+          { l:"80% Solar/Wind + 5 Batteries: Textbook Math", v:11.2, d:"11.2%", c:"#f4a68a" },
+          { l:"80% Solar/Wind + 5 Batteries: 4.6 KB Mars", v:13.8, d:"13.8% (5.5\u00D7 autopilot!)", c:"#16a34a" },
+        ], 92);
+        bars("b-solar", [
+          { l:"Voltage Crash: Classic Regulator", v:22.5, d:"22.5% (No Ctrl: 0%)", c:"#9ca3af" },
+          { l:"Voltage Crash: Our 5 KB Mars Chip", v:88.7, d:"88.7% (nearly 4\u00D7!)", c:"#7a1f50" },
+          { l:"20% Lying Wire Sensors: 4.6 KB Mars Chip", v:82.1, d:"82.1% (0% lost!)", c:"#16a34a" },
+          { l:"5-Battery Solar Storm: 1960s Autopilot", v:7.5, d:"7.5% saved", c:"#e11d48" },
+          { l:"5-Battery Solar Storm: 4.6 KB Mars Chip", v:20.0, d:"20.0% (89% of max!)", c:"#b4246f" },
+        ], 96);
+        bars("b-118disc", [
+          { l:"Frozen 118-City Snapshots: 31 KB Mars AI", v:80.3, d:"80.3% top-5 (17 ms)", c:"#7a1f50" },
+          { l:"Live Storm (only 420 examples): All AIs", v:126.5 / 2.5, d:"8\u201310.5 hrs (needs more data)", c:"#e11d48" },
+          { l:"Live Storm: Do Nothing", v:201.1 / 2.5, d:"16.8 hrs", c:"#9ca3af" },
+          { l:"Live Storm: Guarded 251-Check Solver", v:238.2 / 2.5, d:"19.9 hrs (282 ms)", c:"#16a34a" },
+        ], 100);
+        bars("b-lat", [
+          { l:"Redraw broken wire map (14\u2013118 towns)", v:0.45, d:"0.0005 \u2013 0.47 ms", c:"#16a34a" },
+          { l:"2.1 KB 4-Bit Chip on 14-Town Grid", v:49.25, d:"0.05 ms", c:"#7a1f50" },
+          { l:"2.1 KB 4-Bit Chip on 36-Town Grid", v:195.5, d:"0.20 ms", c:"#b4246f" },
+          { l:"2.1 KB 4-Bit Chip on 118-City Grid", v:1185, d:"1.19 ms!", c:"#e8608c" },
+          { l:"1 Single Pulse of 60 Hz Wall Power (ref)", v:16667, d:"16.67 ms", c:"#8a7682" },
+          { l:"Checking All 66,810 Switches by Hand (ref)", v:44000000, d:"44,000 ms (44 sec!)", c:"#e11d48" },
+        ], 60000000, true);
+        bars("b-marsv4", [
+          { l:"Source Code Safety Audit (26,979 lines)", v:100, d:"0 shady calls (PASS)", c:"#16a34a" },
+          { l:"CPU Math & Exact Endgame Checks", v:100, d:"6 / 6 PASS (0 errors)", c:"#7a1f50" },
+          { l:"Mac 40-Core GPU vs CPU Agreement", v:99.75, d:"399 / 400 (99.75%)", c:"#b4246f" },
+          { l:"Mac GPU Speed: Game Boards Evaluated", v:95, d:"297,700 boards/sec!", c:"#e8608c" },
+          { l:"Mac GPU Speed: Future Move Lookahead", v:80, d:"232,800 sims/sec!", c:"#d97706" },
+        ], 100);
+        bars("b-adv-t2", [
+          { l:"Full Hacker Attack: Fooled Autopilot / Math", v:30.0, d:"13.3% / 30.0% saved", c:"#e11d48" },
+          { l:"Hardwired Local Backup (Un-hackable floor)", v:36.7, d:"36.7% safety floor", c:"#9ca3af" },
+          { l:"3-Layer Shield: Full Hacker Blast + Lying Wires", v:40.0, d:"38.9\u201340.0% (97.7% caught!)", c:"#7a1f50" },
+          { l:"3-Layer Shield: Sneaky Small Hacker Spoof", v:60.0, d:"60.0% (+23 pts vs backup!)", c:"#b4246f" },
+          { l:"3-Layer Shield: Severe Clean 2-Cable Cut", v:65.0, d:"65.0% (0% false alarms!)", c:"#16a34a" },
+          { l:"BONUS Cold 118-City Grid: 3-Layer Shield", v:48.9, d:"48.9% (NEW RECORD!)", c:"#d97706" },
+        ], 72);
+        bars("b-ctx", [
+          { l:"10,000-City Continent Map (Zoom-Out Pyramid)", v:98, d:"0.47 ms (vs 64 sec exact!)", c:"#16a34a" },
+          { l:"Early Overheat Warning: 0-Memory Snapshot AI", v:88.2, d:"88.2% score (misses 1 in 3)", c:"#f4a68a" },
+          { l:"Early Overheat Warning: 3.9 KB Mars Memory", v:99.5, d:"99.5% score (catches 94%!)", c:"#7a1f50" },
+          { l:"Slow \"Boiling-the-Frog\" Hacker: Instant Checks", v:56.9, d:"55\u201357% (coin flip!)", c:"#e11d48" },
+          { l:"Slow \"Boiling-the-Frog\" Hacker: Mars Memory", v:79.1, d:"79.1% (beats standard AI!)", c:"#b4246f" },
+        ], 100);
+      } else {
+        bars("b-14", [
+          { l:"Unseen L12 Top-5: Plain-MLP-14 (25.9 KB)", v:55.9, d:"55.9 \u00B1 23.9% (reg 0.269)", c:"#e8608c" },
+          { l:"Unseen L12 Top-5: Std-GNN-14 (24.6 KB)", v:76.7, d:"76.7 \u00B1 14.6% (reg 0.413)", c:"#f4a68a" },
+          { l:"Unseen L12 Top-5: Mars-Grid-14 (22.3 KB)", v:91.8, d:"91.8 \u00B1 6.7% (reg 0.122)", c:"#7a1f50" },
+          { l:"Live 14b: 151-Sim AC Brute Force (87.7 ms)", v:377.3 / 4.6, d:"377.3 steps", c:"#9ca3af" },
+          { l:"Live 14b: 1-Ply Top-5 Safe (Cooldown=4)", v:412.7 / 4.6, d:"412.7 \u00B1 19.7 (3.9 flips)", c:"#b4246f" },
+          { l:"Live 14b: RL 2-Ply Survival (Cooldown=4)", v:436.9 / 4.6, d:"436.9 \u00B1 19.7 (2.9 flips = -26%!)", c:"#16a34a" },
+        ], 100);
+        bars("b-36", [
+          { l:"DoNothing", v:144.8, d:"144.8 steps", c:"#9ca3af" },
+          { l:"Plain-MLP-36 INT8 (30.6 KB)", v:146.1, d:"146.1 \u00B1 2.4", c:"#e8608c" },
+          { l:"Std-GNN-36 (LN + Same Green's)", v:151.9, d:"151.9 \u00B1 10.6", c:"#f4a68a" },
+          { l:"Mars-Grid-36 INT8 (24.2 KB)", v:227.2, d:"227.2 \u00B1 17.7 (>4.5\u03C3!)", c:"#7a1f50" },
+          { l:"Curated AC Brute Force (147 sims)", v:334.2, d:"334.2 (104.9 ms)", c:"#16a34a" },
+        ], 360);
+        bars("b-118", [
+          { l:"36-Bus: Classical Local Droop", v:43.3, d:"43.3%", c:"#f4a68a" },
+          { l:"36-Bus: Mars-Swing-BPTT INT8 (4.6 KB)", v:69.4, d:"69.4 \u00B1 1.6% (+26 pp!)", c:"#7a1f50" },
+          { l:"118-Bus: Std-GNN-BPTT (LN + Same Green's)", v:33.3, d:"33.3 \u00B1 17.8% (22\u00D7 std!)", c:"#e11d48" },
+          { l:"118-Bus: Classical Local Droop (Draw B)", v:41.7, d:"41.7%", c:"#f4a68a" },
+          { l:"118-Bus: Mars-Swing-BPTT INT8 (4.6 KB)", v:46.1, d:"46.1 \u00B1 0.8% (Draw A: 50.0%)", c:"#16a34a" },
+        ], 75);
+        bars("b-lqr", [
+          { l:"Ideal G5 Storm: Riccati LQR (1.88 ms solve)", v:83.8, d:"83.8%", c:"#9ca3af" },
+          { l:"Ideal G5 Storm: Mars-Swing-BPTT INT8 (4.6 KB)", v:82.1, d:"82.1 \u00B1 0.6% (Std-GNN 83.8%)", c:"#7a1f50" },
+          { l:"LowM 0.30\u00D7M (5-Bus+25ms): Classical Droop", v:2.5, d:"2.5%", c:"#e11d48" },
+          { l:"LowM 0.30\u00D7M (5-Bus+25ms): Riccati LQR", v:11.2, d:"11.2% (Online) / 12.5%", c:"#f4a68a" },
+          { l:"LowM 0.30\u00D7M (5-Bus+25ms): Mars-Swing-BPTT", v:13.8, d:"13.8 \u00B1 1.8% (Beats LQR!)", c:"#16a34a" },
+        ], 92);
+        bars("b-solar", [
+          { l:"Voltage Collapse: Classical AVR + Droop", v:22.5, d:"22.5% (NoCtrl 0.0%)", c:"#9ca3af" },
+          { l:"Voltage Collapse: Mars-Swing-VQ (5.0 KB)", v:88.7, d:"88.7 \u00B1 0.0% (3.94\u00D7 AVR!)", c:"#7a1f50" },
+          { l:"G5 Storm (Clean vs 20% Spoofed Wires)", v:82.1, d:"82.1% \u2192 82.1% (0% drop!)", c:"#16a34a" },
+          { l:"Realistic 5-Bus+25ms: Classical Droop", v:7.5, d:"7.5%", c:"#e11d48" },
+          { l:"Realistic 5-Bus+25ms: Mars-Swing INT8", v:20.0, d:"20.0 \u00B1 0.0% (89% Oracle)", c:"#b4246f" },
+        ], 96);
+        bars("b-118disc", [
+          { l:"Offline 118b Val: Mars-Grid-118 (31.0 KB)", v:80.3, d:"80.3 \u00B1 1.6% T5 (17.3 ms)", c:"#7a1f50" },
+          { l:"Live Guarded (420 train): Mars / GNN / MLP", v:126.5 / 2.5, d:"97\u2013126 steps (data wall)", c:"#e11d48" },
+          { l:"Live Guarded: DoNothing (l2rpn_wcci_2022)", v:201.1 / 2.5, d:"201.1 / 450 steps", c:"#9ca3af" },
+          { l:"Live Guarded (&rho;\u22650.98): 251-Sim AC BF", v:238.2 / 2.5, d:"238.2 (282 ms, 8.8 sw)", c:"#16a34a" },
+        ], 100);
+        bars("b-lat", [
+          { l:"Live Green's Inv (14 / 36 / 118)", v:0.45, d:"0.45 / 16.7 / 466 \u00B5s", c:"#16a34a" },
+          { l:"Mars-Swing 14-Bus Packed-INT4 (2.1 KB)", v:49.25, d:"49.3 \u00B5s (37.2 FP32)", c:"#7a1f50" },
+          { l:"Mars-Swing 36-Bus FP32 / Packed-INT4", v:142.27, d:"142 / 196 \u00B5s", c:"#b4246f" },
+          { l:"Mars-Swing 118-Bus National Grid", v:1185, d:"1.19 ms FP32 / 1.32 INT4", c:"#e8608c" },
+          { l:"Online Riccati LQR Solve (36-Bus)", v:13740, d:"13.74 ms", c:"#d97706" },
+          { l:"1 Single 60 Hz AC Cycle (Ref)", v:16667, d:"16.67 ms", c:"#8a7682" },
+          { l:"36-Bus Exhaustive AC BF (66,810)", v:44000000, d:"~44.0 s", c:"#e11d48" },
+        ], 60000000, true);
+        bars("b-marsv4", [
+          { l:"CPU/NEON Gates (Perft, Solver, S\u00B2, D4)", v:100, d:"6/6 PASS (2.22e-16 S\u00B2)", c:"#16a34a" },
+          { l:"Metal-vs-CPU Parity (Apple M5 Max, n=400)", v:99.75, d:"399/400 (|dV|=4.69e-4)", c:"#7a1f50" },
+          { l:"Metal MMA Forward (B=256, 32,666 params)", v:95, d:"0.860 ms (297.7K bd/s)", c:"#b4246f" },
+          { l:"Cold PUCT MCTS (50 ms, 18 solver threads)", v:80, d:"11,657 sims (232.8K/s)", c:"#d97706" },
+        ], 100);
+        bars("b-adv-t2", [
+          { l:"Full PGD FDIA: Spoofed Droop / LQR", v:30.0, d:"13.3% / 30.0%", c:"#e11d48" },
+          { l:"Hardwired Local Droop (Floor) / SmoothPole", v:37.8, d:"36.7% / 37.8% (no gate)", c:"#9ca3af" },
+          { l:"Defense-in-Depth: Full PGD / +20% Wires", v:40.0, d:"38.9% / 40.0% (97.7% catch)", c:"#7a1f50" },
+          { l:"Defense-in-Depth: Stealth PGD (0.12/0.24)", v:60.0, d:"60.0 \u00B1 0.0% (+23.3 pp!)", c:"#b4246f" },
+          { l:"Defense-in-Depth: Clean Fiedler N-2", v:65.0, d:"65.0 \u00B1 0.0% (0.0% FA!)", c:"#16a34a" },
+          { l:"Zero-Shot 14\u2192118b: Defense-in-Depth Residual", v:48.9, d:"48.9 \u00B1 0.8% (vs 41.7% Droop!)", c:"#d97706" },
+        ], 72);
+        bars("b-ctx", [
+          { l:"C++20 10K-Bus Kadanoff O(N) Rebuild+VC", v:98, d:"0.471 ms (135,651\u00D7, res 0.0029)", c:"#16a34a" },
+          { l:"6-Hr GIC Pre-Trip: Single-Snapshot (0 Mem)", v:88.2, d:"0.8820 AUC (F1 67.1%)", c:"#f4a68a" },
+          { l:"6-Hr GIC Pre-Trip: Mars-Temporal-S\u00B2 (3.9 KB)", v:99.5, d:"0.9947 AUC (ties GRU 0.9947!)", c:"#7a1f50" },
+          { l:"Low-and-Slow FDIA: 1-Step Jump / Snapshot", v:56.9, d:"0.5470 / 0.5687 AUC", c:"#e11d48" },
+          { l:"Low-and-Slow FDIA: Mars-Temporal-S\u00B2 (INT4)", v:79.1, d:"0.7905 AUC (59.5% F1 > GRU)", c:"#b4246f" },
+        ], 100);
+      }
+    }
+
+    setMode(false);
+    runLiveSwing();
+  </script>
+</body>
+</html>

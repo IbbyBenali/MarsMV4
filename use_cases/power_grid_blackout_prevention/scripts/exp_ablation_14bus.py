@@ -309,8 +309,9 @@ def main():
             print(f"  {name:<22} | Zero-Shot FP32: NearT1={rz[0]:5.1f}% T5={rz[1]:5.1f}% Save={rz[2]:5.1f}% Regret={rz[3]:.4f} | INT8 NearT1={rz8[0]:5.1f}%")
 
     # Save trained Mars-Grid weights for Experiment F (C++/NEON native export!)
-    torch.save(models[0][1].state_dict(), os.path.join(os.path.dirname(os.path.abspath(__file__)), "mars_grid_14bus.pt"))
-    print("\nSaved trained Mars-Grid weights -> grid_demo/mars_grid_14bus.pt")
+    out_pt = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mars_grid_14bus.pt")
+    torch.save(models[0][1].state_dict(), out_pt)
+    print(f"\nSaved trained Mars-Grid weights -> {out_pt}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Connect via MCP &mdash; Mars-Grid | Ibby Benali</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/brand.css" />
+</head>
+<body class="is-post">
+  <!-- Peer-Review & Feedback Announcement Bar -->
+  <div class="fb-bar" role="region" aria-label="Research feedback">
+    <div class="fb-bar__in">
+      <span class="fb-bar__tag"><span class="fb-bar__dot"></span>Open Research &middot; Feedback Welcome</span>
+      <span>Critiques, power-systems review, and independent replication notes are warmly invited:</span>
+      <span class="fb-bar__links">
+        <a href="https://github.com/IbbyBenali/MarsMV4/issues" target="_blank" rel="noopener">Share on GitHub &nearr;</a>
+        <span class="fb-bar__sep">&middot;</span>
+        <a href="https://x.com/ibbybenali" target="_blank" rel="noopener">DM on X &nearr;</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="tb">
+    <div class="tb__in">
+      <div class="flex items-center">
+        <a class="mark" href="https://ibbybenali.ai">
+          <span class="mark__w">Ibby</span><svg class="mark__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"></path></svg><span class="mark__w">Benali</span>
+        </a>
+        <a href="/" class="mark__sub">Mars-Grid Lab</a>
+      </div>
+      <nav class="tb__nav" aria-label="Primary">
+        <a href="/">Interactive Lab</a>
+        <a href="/article">Blogpost</a>
+        <a href="/whitepaper">Whitepaper</a>
+        <a href="/mcp.html" class="active">MCP</a>
+      </nav>
+      <div class="tb__actions">
+        <a href="https://github.com/IbbyBenali/MarsMV4" class="tb__cta2">GitHub &nearr;</a>
+        <a href="/mcp.html" class="tb__cta">Connect MCP</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dark Magenta-Glow Editorial Hero -->
+  <header class="post__hero">
+    <div class="post__head">
+      <div class="post__intro">
+        <a class="post__back" href="/">&larr; Interactive Blackout Lab</a>
+        <span class="post__kicker">Streamable HTTP MCP Server &middot; Pure Deterministic Edge JS</span>
+        <h1>Connect your AI agent to Mars-Grid over MCP</h1>
+        <p class="post__dek">
+          Point any <a href="https://modelcontextprotocol.io/" style="color:#d5f45a; text-decoration:underline; text-underline-offset:3px;">MCP</a> client (Antigravity, Claude Desktop, Cursor, VS Code) to <code>https://marsgrid.ibbybenali.ai/mcp</code>. The server runs deterministic physics and our real 4.6 KB Mars-Swing weights (translated from <a href="https://github.com/evaccorp/MarsMV4" style="color:#d5f45a; text-decoration:underline; text-underline-offset:3px;">evaccorp/MarsMV4</a> by <a href="https://x.com/cirnosad" style="color:#d5f45a; text-decoration:underline; text-underline-offset:3px;">@cirnosad</a>) in pure JavaScript on Cloudflare&mdash;zero LLM API calls on the host.
+        </p>
+      </div>
+
+      <!-- Borderless MCP Flow SVG -->
+      <figure class="post__fig" aria-label="Diagram of zero-AI-cost remote MCP flow">
+        <svg viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="42" x2="480" y2="42" stroke="rgba(225,167,192,0.16)" stroke-width="1"/>
+          <text x="20" y="26" fill="#d5f45a" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6">ZERO-AI-COST EDGE ARCHITECTURE</text>
+          <text x="480" y="26" text-anchor="end" fill="#8e7c87" font-family="JetBrains Mono, monospace" font-size="11">JSON-RPC 2.0</text>
+
+          <rect x="20" y="68" width="190" height="96" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(225,167,192,0.28)" stroke-width="1.2"/>
+          <text x="38" y="96" fill="#f4a68a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">VISITOR&rsquo;S AGENT</text>
+          <text x="38" y="120" fill="#f7eff3" font-family="Geist, sans-serif" font-size="14" font-weight="600">Antigravity / Cursor</text>
+          <text x="38" y="142" fill="#b8a9b2" font-family="JetBrains Mono, monospace" font-size="10.5">POST /mcp (tools/call)</text>
+
+          <path d="M218 116 L278 116" stroke="#d5f45a" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M271 109 L280 116 L271 123" stroke="#d5f45a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <rect x="288" y="68" width="192" height="96" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(213,244,90,0.45)" stroke-width="1.2"/>
+          <text x="306" y="96" fill="#d5f45a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">CLOUDFLARE EDGE</text>
+          <text x="306" y="120" fill="#f7eff3" font-family="Geist, sans-serif" font-size="14" font-weight="600">4.6 KB Pure JS Engine</text>
+          <text x="306" y="142" fill="#b8a9b2" font-family="JetBrains Mono, monospace" font-size="10.5">&lt;1 ms CPU &middot; No LLM API</text>
+
+          <rect x="20" y="192" width="460" height="92" rx="14" fill="rgba(255,255,255,0.025)" stroke="rgba(232,96,140,0.34)" stroke-width="1.2"/>
+          <text x="40" y="220" fill="#e8608c" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">5 DETERMINISTIC MCP TOOLS</text>
+          <text x="36" y="244" fill="#f7eff3" font-family="JetBrains Mono, monospace" font-size="10.2">simulate_grid_fault &middot; run_mars_swing_transient &middot; verify_s2_llg_step</text>
+          <text x="36" y="266" fill="#b8a9b2" font-family="JetBrains Mono, monospace" font-size="10.2">invert_live_greens &middot; get_verified_benchmarks (all 20 suites)</text>
+        </svg>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Warm-Paper Editorial Body + Matching Sticky Right-Hand TOC Rail -->
+  <section class="post__paper">
+    <div class="post__col">
+      <article class="post__body">
+
+        <aside class="wx-brief" aria-label="Architecture note">
+          <div class="wx-brief__k">Pure deterministic edge execution (zero server-side LLM calls)</div>
+          <ul>
+            <li>The visitor&rsquo;s own AI client supplies the LLM reasoning; <code>marsgrid.ibbybenali.ai/mcp</code> never calls any LLM API.</li>
+            <li>Every tool executes deterministic IEEE-14 power-flow math, exact Cayley&ndash;M&ouml;bius S&sup2; updates, or our real trained <strong>4.6 KB Mars-Swing weights</strong> in pure JavaScript (&lt;1 ms CPU time, within Cloudflare&rsquo;s free tier).</li>
+          </ul>
+        </aside>
+
+        <h2 id="m1">1. Quick Connect (Copy &amp; Paste)</h2>
+        <p>Add the Streamable HTTP endpoint below to your MCP client configuration, or verify directly from any terminal via <code>curl</code>:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+          <div class="space-y-2">
+            <div class="label">Client MCP Config (JSON)</div>
+            <pre>{
+  "mcpServers": {
+    "marsgrid": {
+      "url": "https://marsgrid.ibbybenali.ai/mcp"
+    }
+  }
+}</pre>
+          </div>
+          <div class="space-y-2">
+            <div class="label">Test via curl (JSON-RPC 2.0)</div>
+            <pre>curl -s -X POST https://marsgrid.ibbybenali.ai/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</pre>
+          </div>
+        </div>
+
+        <h2 id="m2">2. Available MCP Tools</h2>
+        <figure class="wx-exhibit">
+          <div class="wx-exhibit__k">Tool Manifest &middot; JSON-RPC 2.0</div>
+          <figcaption class="wx-exhibit__t">Five deterministic tools exposed at <code>POST /mcp</code></figcaption>
+          <div class="wx-table-wrap">
+            <table class="wx-table">
+              <thead>
+                <tr><th>Tool Name</th><th>What It Computes Live</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>simulate_grid_fault</code></th><td>Disconnect any lines (0&ndash;19) on the 14-substation grid (e.g. <code>[12]</code>, G5 storm <code>[1,3,17]</code>, or Suite #18 AI choke-point attack <code>[16,17]</code>), toggle Hub 4&rsquo;s detour divider, and return line loading &amp; live Green&rsquo;s shift &Delta;G.</td></tr>
+                <tr><th scope="row"><code>run_mars_swing_transient</code></th><td>Run the real trained 4.6 KB Mars-Swing-BPTT weights (FP32 / INT8 / INT4) vs. Classical Droop &amp; No Control on a 1.5 s G5 solar storm, Suite #18 AI cyberattack (<code>ai_cyber_attack</code>), or HV fault with optional sparse batteries, 25 ms lag, low inertia, 20% lying wire sensors (<code>spoof_sensors</code>), forged PMU FDIA (<code>fdia_attack</code>), and Suite #19&rsquo;s <code>defense_in_depth</code> Kirchhoff bad-data gate.</td></tr>
+                <tr><th scope="row"><code>verify_s2_llg_step</code></th><td>Verify Theorems 1 &amp; 2 (exact Cayley SO(3) + M&ouml;bius Gilbert damping on S&sup2;) over up to 256 loops with ~10&#x207B;&sup1;&#x2076; norm drift.</td></tr>
+                <tr><th scope="row"><code>invert_live_greens</code></th><td>Compute the live Graph-Laplacian Green&rsquo;s operator <code>G = (0.5I + L_live)&#x207B;&sup1;</code> after cutting specified transmission lines.</td></tr>
+                <tr><th scope="row"><code>get_verified_benchmarks</code></th><td>Return structured multi-seed metrics across all 20 suites (including Suite #19 Defense-in-Depth Residual 48.9% 118-bus transfer &amp; Suite #20 10K-bus Kadanoff O(N) spatial + 6-hr S&sup2; temporal context windows).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <h2 id="m3">3. Live Endpoint Tester</h2>
+        <p>Send a live JSON-RPC 2.0 <code>tools/call</code> request right now against this server&rsquo;s <code>/mcp</code> endpoint:</p>
+
+        <div class="wx-exhibit space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <button data-call="simulate_grid_fault" class="mcp-test btn btn--sm btn--primary">simulate_grid_fault</button>
+            <button data-call="run_mars_swing_transient" class="mcp-test btn btn--sm btn--peach">run_mars_swing_transient</button>
+            <button data-call="run_ai_cyber_attack" class="mcp-test btn btn--sm btn--rose">AI Attack + Defense-in-Depth (#19)</button>
+            <button data-call="verify_s2_llg_step" class="mcp-test btn btn--sm btn--ghost">verify_s2_llg_step</button>
+            <button data-call="get_verified_benchmarks" class="mcp-test btn btn--sm btn--burgundy">Benchmarks (#20 Context Window)</button>
+          </div>
+          <pre id="mcp-out" class="min-h-[200px]">Click any tool above to execute a real POST /mcp call...</pre>
+        </div>
+
+      </article>
+
+      <!-- Matching Sticky Right-Hand TOC Rail -->
+      <aside class="post__toc" aria-label="On this page">
+        <div class="label">On this page</div>
+        <ol class="post__toc-list">
+          <li><a href="#m1">Quick Connect</a></li>
+          <li><a href="#m2">Available MCP Tools</a></li>
+          <li><a href="#m3">Live Endpoint Tester</a></li>
+        </ol>
+        <a href="/mars-grid-whitepaper.pdf" download="Mars-Grid-Whitepaper-Ibby-Benali.pdf" class="btn btn--primary" style="text-decoration:none;">Download Whitepaper PDF</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Dark Bottom Pager -->
+  <section class="post__bottom">
+    <nav class="post__pager" aria-label="Adjacent pages">
+      <a class="pager__link" href="/whitepaper">
+        <span class="pager__k">&larr; Previous</span>
+        <span class="pager__t">Full Technical Whitepaper, Proofs &amp; 20-Suite Tables</span>
+      </a>
+      <a class="pager__link pager__link--next" href="/">
+        <span class="pager__k">Next &rarr;</span>
+        <span class="pager__t">Interactive 14-Substation &amp; G5 Solar-Storm Lab</span>
+      </a>
+    </nav>
+    <div class="post__index">
+      <a href="/">&larr; Back to Interactive Lab</a>
+    </div>
+  </section>
+
+  <footer class="sf">
+    <div class="sig-wrap">
+      <a class="signature" href="https://ibbybenali.ai">
+        <span class="mark__w">Ibby</span><svg class="mark__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.7 6.4 17.6 11.3 24 12C17.6 12.7 12.7 17.6 12 24C11.3 17.6 6.4 12.7 0 12C6.4 11.3 11.3 6.4 12 0Z"></path></svg><span class="mark__w">Benali</span>
+      </a>
+    </div>
+    <div class="foot">
+      <span>&copy; 2026 <a href="https://ibbybenali.ai">Ibby Benali</a> &middot; Built on <a href="https://github.com/evaccorp/MarsMV4">evaccorp/MarsMV4</a> (<a href="https://x.com/cirnosad">@cirnosad</a>, MITNC-1.0), <a href="https://github.com/rte-france/Grid2Op">RTE France Grid2Op</a> &amp; <a href="https://github.com/BDonnot/lightsim2grid">LightSim2Grid</a></span>
+      <span class="flex gap-5"><a href="https://ibbybenali.ai">ibbybenali.ai</a><a href="https://ntnd.consulting">ntnd.consulting</a><a href="https://github.com/IbbyBenali/MarsMV4">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const payloads = {
+      simulate_grid_fault: { tool: "simulate_grid_fault", args: { cut_lines: [12], detour_divider_sub4: false } },
+      run_mars_swing_transient: { tool: "run_mars_swing_transient", args: { scenario: "g5_solar_storm", quant_bits: 8, sparse_batteries: true, delay_ms: 25 } },
+      run_ai_cyber_attack: { tool: "run_mars_swing_transient", args: { scenario: "ai_cyber_attack", quant_bits: 8, spoof_sensors: true, fdia_attack: true, defense_in_depth: true } },
+      verify_s2_llg_step: { tool: "verify_s2_llg_step", args: { s: [0, 0, 1], B: [1.4, -0.7, 0.9], c_omega: 0.7, gamma: 0.35, loops: 128 } },
+      get_verified_benchmarks: { tool: "get_verified_benchmarks", args: { section: "suite20_kadanoff_context_windows" } },
+    };
+    document.querySelectorAll(".mcp-test").forEach((btn) => {
+      btn.onclick = async () => {
+        const spec = payloads[btn.dataset.call];
+        const out = document.getElementById("mcp-out");
+        out.textContent = `Calling POST /mcp -> tools/call (${spec.tool})...`;
+        try {
+          const r = await fetch("/mcp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: spec.tool, arguments: spec.args } }),
+          });
+          const data = await r.json();
+          let txt = data?.result?.content?.[0]?.text || JSON.stringify(data, null, 2);
+          try {
+            const parsed = JSON.parse(txt);
+            txt = JSON.stringify(
+              parsed,
+              (k, v) =>
+                k === "trace" && Array.isArray(v)
+                  ? `[${v.length} RK4 samples: ${v[0]?.t_ms ?? 0}..${v[v.length - 1]?.t_ms ?? 0} ms]`
+                  : v,
+              2
+            );
+          } catch {}
+          out.textContent = txt.slice(0, 6000);
+        } catch (err) {
+          out.textContent = "Error calling /mcp (start local server with: node local_dev_server.mjs): " + err;
+        }
+      };
+    });
+
+    const tocLinks = Array.from(document.querySelectorAll(".post__toc-list a"));
+    const targets = tocLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const setActive = (id) => tocLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + id));
+    if (targets.length && "IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (vis.length) setActive(vis[0].target.id);
+      }, { rootMargin: "-96px 0px -65% 0px", threshold: 0 });
+      targets.forEach((el) => obs.observe(el));
+      setActive(targets[0].id);
+    }
+  </script>
+</body>
+</html>

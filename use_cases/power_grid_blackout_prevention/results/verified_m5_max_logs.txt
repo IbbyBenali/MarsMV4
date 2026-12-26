@@ -189,3 +189,301 @@ CLOSING GAPS 2 & 7: END-TO-END C++20/NEON + TRUE INT8/Q1.15 INTEGER KERNEL (M5 M
   True INT8/Q1.15 Parity  : Top1=29/32 | RefTop1-in-Top5=32/32 | S^2 |norm-1|=2.37e-05
 =====================================================================================
 
+
+### 10. Zero-Shot Cross-Grid Transfer 14->36->118 Buses [exp_scale_118bus_transfer.py]
+================================================================================================================
+HIGH-IMPACT EXP #1: ZERO-SHOT CROSS-GRID SIZE TRANSFER (TRAINED ON 14 BUSES -> TESTED ON 36 & 118 BUSES!)
+  36-Bus Real Grid : 36 substations, 55 unique corridors (60 N-3..N-5 storm faults x 5 seeds = 300 runs)
+  118-Bus Real Grid: 118 substations, 179 unique corridors (60 N-6..N-10 storm faults x 5 seeds = 300 runs)
+  NOTE: Flat Plain-MLP CANNOT EVEN EXECUTE on N=36 or N=118 (fixed input/output size N=14)!
+================================================================================================================
+  [36-Bus Regional (Zero-Shot)  ] NoCtrl= 16.7% | Droop= 43.3% | Oracle= 43.3%
+  [118-Bus National (Zero-Shot) ] NoCtrl= 13.3% | Droop= 60.0% | Oracle= 28.3%
+----------------------------------------------------------------------------------------------------------------
+  Mars-Swing (4.6 KB INT8, S^2+Green's)
+    36-Bus Regional (Zero-Shot)  : FP32= 49.3+/- 2.5% | INT8= 49.3+/- 2.5% | INT4= 46.0+/- 9.1%
+    118-Bus National (Zero-Shot) : FP32= 34.7+/- 5.4% | INT8= 34.7+/- 5.7% | INT4= 28.0+/-12.3%
+  Std-GNN-Swing (4.1 KB, LN+Green's)
+    36-Bus Regional (Zero-Shot)  : FP32= 35.7+/-14.6% | INT8= 35.7+/-15.0% | INT4= 33.7+/-19.5%
+    118-Bus National (Zero-Shot) : FP32= 10.0+/- 9.9% | INT8=  9.7+/- 9.9% | INT4= 13.7+/-11.2%
+
+  Done in 622.5s
+================================================================================================================
+
+### 11. Classical Riccati LQR + Low-Inertia 80% Renewables [exp_lqr_low_inertia.py]
+================================================================================================================
+HIGH-IMPACT EXP #2: CLASSICAL LQR (RICCATI) BASELINE + LOW-INERTIA 80% RENEWABLE GRID (0.30x M_i)
+  Online Riccati LQR Solve Latency: 14-bus = 1.88 ms (1879 us) | 36-bus = 13.74 ms
+  (Compare Mars-Grid/Swing live Green's inv: 14-bus = 0.40-0.51 us, 36-bus = 15.2-17.0 us -> ~1,000x faster!)
+================================================================================================================
+  [Std-Inertia G5 Storm (Ideal)       ] NoCtrl= 3.8% | Droop=45.0% | LQR(Intact)=83.8% | LQR(Online)=85.0% | Oracle=75.0%
+  [Low-Inertia 80% Renewables (Ideal) ] NoCtrl= 0.0% | Droop= 7.5% | LQR(Intact)=77.5% | LQR(Online)=77.5% | Oracle=77.5%
+  [Low-Inertia 80% Renew (5-Bus+25ms) ] NoCtrl= 0.0% | Droop= 2.5% | LQR(Intact)=12.5% | LQR(Online)=11.2% | Oracle=16.2%
+----------------------------------------------------------------------------------------------------------------
+  Mars-Swing (4.6 KB INT8, S^2+Green's)
+    Std-Inertia G5 Storm (Ideal)       : FP32= 62.2+/- 0.9% | INT8= 62.2+/- 1.7%
+    Low-Inertia 80% Renewables (Ideal) : FP32= 43.8+/- 0.8% | INT8= 43.2+/- 1.3%
+    Low-Inertia 80% Renew (5-Bus+25ms) : FP32= 14.2+/- 0.6% | INT8= 13.5+/- 1.2%
+  Std-GNN-Swing (4.1 KB, LN+Green's)
+    Std-Inertia G5 Storm (Ideal)       : FP32= 63.2+/- 1.3% | INT8= 63.5+/- 0.9%
+    Low-Inertia 80% Renewables (Ideal) : FP32= 45.8+/- 0.6% | INT8= 46.2+/- 0.8%
+    Low-Inertia 80% Renew (5-Bus+25ms) : FP32= 15.8+/- 0.6% | INT8= 15.8+/- 0.6%
+  Plain-MLP-Swing (10.5 KB, No Graph)
+    Std-Inertia G5 Storm (Ideal)       : FP32= 44.8+/- 1.2% | INT8= 45.0+/- 0.8%
+    Low-Inertia 80% Renewables (Ideal) : FP32= 29.0+/- 2.5% | INT8= 29.0+/- 4.4%
+    Low-Inertia 80% Renew (5-Bus+25ms) : FP32= 11.0+/- 0.5% | INT8= 11.8+/- 0.6%
+
+  Done in 494.7s
+================================================================================================================
+
+### 12. True Bit-Accurate C++20/NEON Packed-INT4 (2.12 KB) Mars-Swing [mars_swing_int4.cpp]
+=================================================================================================
+HIGH-IMPACT EXP #3: TRUE BIT-ACCURATE C++20/NEON MARS-SWING (FP32 / INT8-Q1.15 / PACKED-INT4)
+  Packed INT4 Linear Weight Storage : 2170 bytes (2.12 KB!) | Total Model: 4,713 params
+  PyTorch Parity (n=32)             : FP32 max|dU|=1.97e-06 | INT8=0.109 | Packed-INT4=0.711
+  S^2 Unitarity |norm-1|            : FP32=2.96e-04 | INT8/Q1.15=3.05e-05 | Packed-INT4/Q1.15=3.04e-05
+  Live Green's Inv (0.5I+L)^-1      : 14-bus=  0.45 us | 36-bus= 16.73 us | 118-bus= 466.16 us (0.466 ms)
+  14-Bus Forward (1 M5 Max Core)    : FP32= 37.22 us | INT8= 45.56 us | Packed-INT4= 49.25 us (26868/s!)
+  36-Bus Forward (1 M5 Max Core)    : FP32=142.27 us | Packed-INT4=195.51 us
+  118-Bus Forward (1 M5 Max Core)   : FP32=1184.65 us (1.185 ms) | Packed-INT4=1321.42 us (1.321 ms)
+  TRUE C++ Closed-Loop G5 Storm (80): FP32= 41.2% | True INT8= 41.2% | True Packed-INT4= 42.5%
+=================================================================================================
+
+### 13. 2-Ply Neural-Guided Tree Search (MCTS-Lite) [exp_mcts_2ply_grid2op.py]
+============================================================================================================
+HIGH-IMPACT EXP #4: 2-PLY NEURAL-GUIDED TREE SEARCH (MCTS-LITE) ON 14-BUS AND 36-BUS GRIDS
+============================================================================================================
+  [14-Bus, 12 Unseen C1 Eps x 3 Seeds | DoNothing=252.5 | 151-Sim AC BF=377.3]
+    Mars-Grid-14 1-Ply Top-5 Safe     : 404.7 +/- 11.4 steps (5.0 sims)
+    Mars-Grid-14 2-Ply Tree + Recovery: 408.6 +/- 57.9 steps (10.8 sims, 17.2 ms)
+
+  [36-Bus, 12 Unseen Winter Eps x 3 Seeds | DoNothing=144.8 | 147-Sim Curated BF=334.2]
+    Mars-Grid-36 1-Ply Top-8 Safe     : 232.3 +/- 11.3 steps (8.0 sims)
+    Mars-Grid-36 2-Ply Tree + Recovery: 202.6 +/- 31.7 steps (13.8 sims, 24.6 ms)
+
+  Done in 718.4s
+============================================================================================================
+
+
+==================================================================================================================
+=== FINAL SUITE (M5 MAX METAL 4 GPU + BPTT + RED-TEAM + RL 2-PLY + 118-BUS DISCRETE) ===
+==================================================================================================================
+
+--- [MARS v4 APPLE M5 MAX 40-CORE METAL 4 GPU VERIFICATION: test --full --solver-threads 18] ---
+=====================================================================================================
+MARS v4 DETERMINISTIC VERIFICATION SUITE (Apple Silicon NEON CPU Core — Zero GPU calls)
+  [1/6 Bitboard & Perft(1..5) ] 4, 12, 56, 244, 1396 -> [PASS]
+  [2/6 NEON Bitboard + Solver ] 2,000 bds bit_err=0 | 96 exact bds err=0/0/0 -> [PASS]
+  [3/6 S^2 Dyadic + Unitarity ] halving_err=1.67e-16 | 128-loop |norm-1|=4.44e-16 -> [PASS]
+  [4/6 LOMG v11 Checkpoint    ] L2_MarsV4_H4_Synthesis | 32666 params (63.80 KB Q1.15 / 31.90 KB INT8) K=3+6+Km4 -> [PASS]
+  [5/6 Exact D4 Equivariance  ] max|dV|=0.00e+00 max|dM|=5.96e-08 max|dLogit|=2.67e-05 -> [PASS]
+
+[BIT-ACCURATE Q1.15 & INT8 PARITY: L2_MarsV4_H4_Synthesis (32666 params = 63.80 KB Q1.15 / 31.90 KB INT8)]
+  K=3+6 | FP32 : Leg=100.0% Top1= 43.2% Near= 63.5% ValS= 93.9% MAE=0.350
+        | Q1.15: Leg=100.0% Top1= 43.2% Near= 63.5% ValS= 93.9% MAE=0.350 | max_norm_err=3.00e-05
+        | INT8 : Leg=100.0% Top1= 42.8% Near= 63.0% ValS= 93.9% MAE=0.349 (weights INT8 + states Q1.15!)
+  [6/6 CPU FP32/Q1.15/INT8    ] n=400 Leg=100.0% MAE=0.350/0.350/0.349 -> [PASS]
+  [Metal-vs-CPU Parity (Apple M5 Max)] n=400 Top1=399/400 | mean|dV|=4.69e-04 max|dV|=5.23e-03 -> [PASS]
+=====================================================================================================
+TEST RESULT (CPU + METAL): ALL PASS
+
+--- [MARS v4 APPLE M5 MAX METAL 4 BENCHMARK: bench --movetime 50 --solver-threads 18] ---
+=====================================================================================================
+MARS v4 METAL [Apple M5 Max | L2_MarsV4_H4_Synthesis | 32666 params = 63.80 KB Q1.15 / 31.90 KB INT8] (B=256, K=3+6+Km4)
+  [Metal Probe 400   ] Leg=100.0% Top1= 43.5% Near= 63.8% | ValS= 93.9% MAE=0.3498
+  [Metal-vs-CPU Par  ] n=64 Top1=64/64 | mean|dV|=7.61e-04 max|dV|=5.23e-03
+  [Metal MMA Forward ] B=256: 0.860 ms/batch (297.7 K bd/s!) | L0=0.038 AxS0=0.012 9*Attn=0.382 9*React=0.207 VC=0.037 RO=0.115 ms
+  [COLD MCTS  1,000s ]   1012 sims in   9.43 ms ( 107.4 K/s) | fill=65.8/256 nodes=  1020 | mv=f5 Q=+0.982 PV=f5 c3 f4 d2 h8 e3 f3
+  [COLD MCTS 10,000s ]  10011 sims in  44.43 ms ( 225.3 K/s) | fill=194.1/256 nodes= 10033 | mv=f5 Q=+0.993 PV=f5 c3 f4 e2 h4 h5 g4 h3
+  [COLD MCTS   50 ms ]  11657 sims in  50.07 ms ( 232.8 K/s) | fill=201.6/256 nodes= 11680 | mv=f5 Q=+0.994 PV=f5 c3 f4 e2 h4 h5 g4 h3
+=====================================================================================================
+
+--- [FINAL SUITE #1 & #4a: exp_bptt_physics_redteam.py] ---
+==================================================================================================================
+FINAL SUITE #1 & #4a: END-TO-END DIFFERENTIABLE PHYSICS (BPTT, NO TEACHER!) + RED-TEAM SPOOFING & VOLTAGE COLLAPSE
+==================================================================================================================
+  [Baselines] 14b Std LQR=83.8% | 14b LowM LQR=75.0% | 14b LowM 5-Bus+25ms LQR=11.2% | 36b Droop=43.3% | 118b Droop=41.7%
+------------------------------------------------------------------------------------------------------------------
+  Mars-Swing-BPTT (4.6 KB INT8, S^2+Green's) (INT8, 3 seeds):
+    14b Std G5 Storm   =  82.1+/- 0.6%  | 20% Lying Wire Sensors =  82.1+/- 0.6%
+    14b LowM 80% Renew =  64.6+/- 2.1%  | LowM 5-Bus+25ms+Noise  =  13.8+/- 1.8%
+    Zero-Shot 14->36b  =  69.4+/- 1.6%  | Zero-Shot 14->118b     =  46.1+/- 0.8%
+  Std-GNN-BPTT    (4.1 KB INT8, LN+Green's) (INT8, 3 seeds):
+    14b Std G5 Storm   =  83.8+/- 0.0%  | 20% Lying Wire Sensors =  83.8+/- 0.0%
+    14b LowM 80% Renew =  67.9+/- 1.2%  | LowM 5-Bus+25ms+Noise  =  13.8+/- 0.0%
+    Zero-Shot 14->36b  =  71.1+/- 0.8%  | Zero-Shot 14->118b     =  33.3+/-17.8%
+
+--- RED-TEAM BLIND SPOT C: 3rd-ORDER COUPLED VOLTAGE COLLAPSE (V_i < 0.70 pu = BLACKOUT!) ---
+  No Control =   0.0% | Classical Local AVR + Droop =  22.5%
+  Mars-Swing-VQ (5.0 KB INT8, S^2+Green's)    : FP32= 88.7+/- 0.0% | INT8= 88.7+/- 0.0%
+  Std-GNN-VQ (4.5 KB, LN+Green's)             : FP32= 91.7+/- 0.6% | INT8= 91.7+/- 0.6%
+
+  Done in 968.4s
+==================================================================================================================
+
+--- [FINAL SUITE #4b: exp_rl_value_2ply.py] ---
+============================================================================================================
+FINAL SUITE #4b: MULTI-STEP SURVIVAL VALUE HEAD (RL ROLLOUT LABELS) + BREAKER-WEAR COOLDOWN (Blind Spot A)
+============================================================================================================
+  [12 Unseen C1 Eps x 3 Seeds | DoNothing = 252.5 | 151-Sim AC BF = 377.3]
+    1-Ply Top-5 Safe (No Cooldown)      : 415.8 +/- 23.5 steps | Avg Breaker Flips = 3.9
+    1-Ply Top-5 Safe (Cooldown=4 steps) : 412.7 +/- 19.7 steps | Avg Breaker Flips = 3.9
+    2-Ply RL-Survival Tree (Cooldown=4) : 436.9 +/- 19.7 steps | Avg Breaker Flips = 2.9
+  Done in 356.9s
+============================================================================================================
+
+--- [FINAL SUITE #3 (RAW): exp_118bus_discrete_grid2op.py] ---
+[Harvest] Building 118-substation (186-line) dataset (bank=251 actions)...
+[Harvest] Cached 420 train | 120 unseen val 118-bus states in 182.3s
+================================================================================================================
+FINAL SUITE #3: 118-SUBSTATION DISCRETE AC SWITCHING (l2rpn_wcci_2022, 186 Lines, Bank=251 Actions)
+  Dataset: 420 Train | 120 Held-Out Val | Live Test: 8 Unseen Storm Eps x 3 Seeds (Cooldown=3)
+  Mars-Grid-118 (S^2 + Live Green's)  : 31,748 params (31.0 KB INT8 / 15.5 KB INT4)
+  Std-GNN-118   (LN  + Same Green's)  : 31,156 params (30.4 KB INT8 / 15.2 KB INT4)
+  Plain-MLP-118 (LN, No Graph)        : 76,132 params (74.3 KB INT8 / 37.2 KB INT4)
+================================================================================================================
+  [118-Bus Baselines] DoNothing = 195.4/450 | Curated AC BF (251 sims, 371.4 ms) = 155.5/450 (sw=23.8)
+
+  Mars-Grid-118 (S^2 + Live Green's)   (Top-8 Safe,  18.2 ms):
+    Held-Out 118-Bus Val : T1= 52.5+/- 4.2% | T5= 80.3+/- 1.6% | Regret=0.0794+/-0.0088
+    Live Cooldown Storm  : FP32= 95.6+/-13.7 | INT8= 95.7+/-10.7
+  Std-GNN-118   (LN  + Same Green's)   (Top-8 Safe,  13.8 ms):
+    Held-Out 118-Bus Val : T1= 61.4+/- 3.4% | T5= 78.9+/- 1.7% | Regret=0.0548+/-0.0109
+    Live Cooldown Storm  : FP32= 71.9+/-31.3 | INT8= 71.9+/-31.3
+  Plain-MLP-118 (LN, No Graph)         (Top-8 Safe,  11.7 ms):
+    Held-Out 118-Bus Val : T1= 60.6+/- 1.6% | T5= 80.0+/- 1.8% | Regret=0.0583+/-0.0066
+    Live Cooldown Storm  : FP32= 89.6+/- 0.4 | INT8= 89.7+/- 0.4
+
+  Done in 987.7s
+================================================================================================================
+
+--- [FINAL SUITE #3 (GUARDED): exp_118bus_emergency_only.py] ---
+============================================================================================================
+SUITE #3 GUARDED DIAGNOSTIC: 118-BUS EMERGENCY-ONLY GUARD (rho>=0.98 + 2% Hysteresis + Cooldown=3)
+============================================================================================================
+  [Baselines, 10 Eps] DoNothing = 201.1/450 | Curated AC BF (251 sims, 282.1 ms) = 238.2/450 (sw=8.8)
+  Mars-Grid-118 (31.0 KB INT8, S^2+Green's)   : FP32= 97.4+/- 5.1 | INT8=126.5+/-37.6 | sw=5.2 | 17.3 ms
+  Std-GNN-118   (30.4 KB INT8, LN +Green's)   : FP32=114.0+/-21.3 | INT8=113.8+/-20.9 | sw=6.6 | 13.1 ms
+  Plain-MLP-118 (74.3 KB INT8, No Graph)      : FP32= 97.8+/- 4.7 | INT8= 97.8+/- 4.7 | sw=5.4 | 12.2 ms
+  Done in 565.9s
+============================================================================================================
+
+
+--- [SUITE #18: exp_adversarial_grid_defense.py] ---
+====================================================================================================================
+SUITE #18: ADVERSARIAL AI CYBER-PHYSICAL ATTACK DEFENSE (60 Coordinated Worst-Case N-2 + White-Box FDIA + 20% Spoof)
+====================================================================================================================
+  No Control                                 | Threat 1 (Coord N-2):   3.3% | Threat 2 (+White-Box FDIA):   3.3% (drop  +0.0 pp)
+  Classical Local Droop                      | Threat 1 (Coord N-2):  36.7% | Threat 2 (+White-Box FDIA):  13.3% (drop -23.3 pp)
+  Classical Riccati LQR                      | Threat 1 (Coord N-2):  68.3% | Threat 2 (+White-Box FDIA):  30.0% (drop -38.3 pp)
+--------------------------------------------------------------------------------------------------------------------
+  Mars-Swing-BPTT (4.6 KB INT8, Clean Train)     (INT8, 3 seeds):
+    Threat 1 (Coordinated Worst-Case N-2)          :  63.9+/- 1.6%
+    Threat 2 (+ Stealthy White-Box FDIA Spoofing)  :  32.8+/- 4.4%  (drop -31.1 pp)
+    Threat 3 (+ 20% Corrupted Wire-Status Bits)    :  33.9+/- 5.2%  (drop -30.0 pp)
+  Std-GNN-BPTT    (4.1 KB INT8, Clean Train)     (INT8, 3 seeds):
+    Threat 1 (Coordinated Worst-Case N-2)          :  67.2+/- 0.8%
+    Threat 2 (+ Stealthy White-Box FDIA Spoofing)  :  53.3+/- 1.4%  (drop -13.9 pp)
+    Threat 3 (+ 20% Corrupted Wire-Status Bits)    :  49.4+/- 1.6%  (drop -17.8 pp)
+  Mars-Swing-Adv  (4.6 KB INT8, Minimax Hard.)   (INT8, 3 seeds):
+    Threat 1 (Coordinated Worst-Case N-2)          :  65.0+/- 0.0%
+    Threat 2 (+ Stealthy White-Box FDIA Spoofing)  :  36.7+/- 1.4%  (drop -28.3 pp)
+    Threat 3 (+ 20% Corrupted Wire-Status Bits)    :  37.2+/- 1.6%  (drop -27.8 pp)
+
+  Done in 793.4s
+====================================================================================================================
+
+====================================================================================================================
+SUITE #19: DEFENSE-IN-DEPTH RESIDUAL CONTROL + KIRCHHOFF BAD-DATA GATE + SMOOTH-POLE S^2 (exp_defense_in_depth_hybrid.py)
+====================================================================================================================
+======================================================================================================================
+SUITE #19: DEFENSE-IN-DEPTH RESIDUAL CONTROL + KIRCHHOFF BAD-DATA GATE + SMOOTH-POLE S^2 HARDENING
+  Mars-Swing-SmoothPole params: 4,713 (4.6 KB INT8 — 0 extra params, globally bounded S^2 Jacobian!)
+  Evaluated on Suite #18's exact 60 worst-case Fiedler N-2 attacks + 14->118 zero-shot (Droop=41.7%, 3 seeds INT8)
+======================================================================================================================
+  Ref: Hardwired Local Droop (immune to remote FDIA) :  36.7%  (vs Network-Spoofed Droop:  13.3%)
+----------------------------------------------------------------------------------------------------------------------
+  [A] Mars-Swing-SmoothPole (4.6 KB INT8, Clean BPTT — NO gate, isolates singularity-free S^2 lift!):
+      Threat 1  (Coord Worst-Case N-2)             :  64.4+/- 0.8%   (vs raw Mars-BPTT 63.9%)
+      Threat 2a (+ Full White-Box PGD 0.35/0.65)   :  37.8+/- 3.4%   (vs raw Mars-BPTT 32.8% / LQR 30.0%)
+      Threat 2b (+ Stealth Sub-Alarm PGD 0.12/0.24):  57.8+/- 0.8%
+      Threat 3  (+ Full PGD + 20% Wire Spoof)      :  37.2+/- 4.8%   (vs raw Mars-BPTT 33.9%)
+      Zero-Shot 14 -> 118-Bus (Droop Draw B 41.7%) :  46.7+/- 0.0%
+  [B] Mars-Swing-SmoothPole-Adv (4.6 KB INT8, Minimax Hardened — NO gate):
+      Threat 1  (Coord Worst-Case N-2)             :  65.6+/- 0.8%
+      Threat 2a (+ Full White-Box PGD 0.35/0.65)   :  37.2+/- 2.1%   (vs Suite #18 Mars-Adv 36.7% / Std-GNN 53.3%)
+      Threat 2b (+ Stealth Sub-Alarm PGD 0.12/0.24):  62.8+/- 2.1%
+      Threat 3  (+ Full PGD + 20% Wire Spoof)      :  37.2+/- 2.8%
+      Zero-Shot 14 -> 118-Bus (Droop Draw B 41.7%) :  48.3+/- 0.0%
+  [C] FULL DEFENSE-IN-DEPTH (Hardwired Local Droop + Kirchhoff Physics Gate + Residual 4.6 KB Mars):
+      Threat 1  (Coord Worst-Case N-2)             :  65.0+/- 0.0%   (Gate false-alarm rate:  0.0%)
+      Threat 2a (+ Full White-Box PGD 0.35/0.65)   :  38.9+/- 2.1%   (Gate catch rate: 97.7%!)
+      Threat 2b (+ Stealth Sub-Alarm PGD 0.12/0.24):  60.0+/- 0.0%   (Gate catch rate: 65.3%)
+      Threat 3  (+ Full PGD + 20% Wire Spoof)      :  40.0+/- 1.4%   (Combined Cyber-Physical Assault!)
+      Zero-Shot 14 -> 118-Bus (Droop Draw B 41.7%) :  48.9+/- 0.8%   (BEATS 118-Bus Droop Cold!)
+
+  Done in 1355.0s
+======================================================================================================================
+
+====================================================================================================================
+SUITE #20 PART A: C++20 KADANOFF O(N) SPATIAL CONTEXT WINDOW 14 -> 10,000 BUSES (kadanoff_spatial_bench.cpp)
+====================================================================================================================
+--- Run 1 (Primary cited run — clang++ -O3 -std=c++20 -mcpu=apple-m5, 1 M5 Max CPU core) ---
+====================================================================================================
+SUITE #20 PART A: SPATIAL 'CONTEXT WINDOW' SCALING (Exact O(N^3) Green's vs Kadanoff O(N) V-Cycle)
+====================================================================================================
+  Grid N   | Exact O(N^3) Inv | Kadanoff Apply  | Full Rebuild+VC | Speedup    | Rel Err / Cosine  | Levels  
+----------------------------------------------------------------------------------------------------
+  14       | 0.45 us          | 0.03 us         | 0.80 us         | 0.6x       | 0.0000 / 1.00000  | 1 lv
+  36       | 3.43 us          | 0.16 us         | 3.95 us         | 0.9x       | 0.0000 / 1.00000  | 1 lv
+  118      | 89.28 us         | 2.14 us         | 6.28 us         | 14.2x      | 0.0318 / 0.99964  | 2 lv
+  500      | 8.56 ms          | 8.99 us         | 19.84 us        | 431.3x     | 0.0149 / 0.99985  | 2 lv
+  1000     | 63.89 ms         | 19.66 us        | 35.41 us        | 1804x      | 0.0223 / 0.99996  | 3 lv
+  5000     | ~8.0 s (est)     | 117.13 us       | 204.72 us       | 39011x     | res 0.0324        | 3 lv
+  10000    | ~63.9 s (est)    | 257.92 us       | 471.00 us       | 135651x    | res 0.0029        | 3 lv
+====================================================================================================
+
+--- Run 2 (Independent repeat verification run; ~4.8% normal single-core OS jitter) ---
+====================================================================================================
+SUITE #20 PART A: SPATIAL 'CONTEXT WINDOW' SCALING (Exact O(N^3) Green's vs Kadanoff O(N) V-Cycle)
+====================================================================================================
+  Grid N   | Exact O(N^3) Inv | Kadanoff Apply  | Full Rebuild+VC | Speedup    | Rel Err / Cosine  | Levels  
+----------------------------------------------------------------------------------------------------
+  14       | 0.46 us          | 0.03 us         | 0.88 us         | 0.5x       | 0.0000 / 1.00000  | 1 lv
+  36       | 3.61 us          | 0.16 us         | 3.88 us         | 0.9x       | 0.0000 / 1.00000  | 1 lv
+  118      | 89.06 us         | 2.01 us         | 4.60 us         | 19.4x      | 0.0318 / 0.99964  | 2 lv
+  500      | 8.50 ms          | 8.89 us         | 19.78 us        | 430.0x     | 0.0149 / 0.99985  | 2 lv
+  1000     | 64.93 ms         | 22.02 us        | 40.39 us        | 1607x      | 0.0223 / 0.99996  | 3 lv
+  5000     | ~8.1 s (est)     | 134.03 us       | 258.94 us       | 31343x     | res 0.0324        | 3 lv
+  10000    | ~64.9 s (est)    | 296.59 us       | 494.81 us       | 131218x    | res 0.0029        | 3 lv
+====================================================================================================
+
+====================================================================================================================
+SUITE #20 PART B: MULTI-HOUR S^2 TEMPORAL CONTEXT WINDOW (exp_context_window_kadanoff.py)
+====================================================================================================================
+====================================================================================================================
+SUITE #20 PART B: MULTI-HOUR S^2 TEMPORAL CONTEXT WINDOW (6-Hr GIC Thermal Heating + Low-and-Slow FDIA)
+  Train: 400 x 72-step (6 hr) episodes | Test: 200 unseen episodes | GIC pos: 11.8%, Slow-FDIA pos: 26.5%
+  Model sizes: Snapshot=2,786 (2.7 KB) | GRU=4,826 (4.7 KB) | Mars-Temporal-S^2=3,986 (3.9 KB)
+====================================================================================================================
+  1-Step Physics Jump Detector on Low-and-Slow FDIA : AUROC = 0.5470 (blind to +0.007 rad/step stealth drift!)
+--------------------------------------------------------------------------------------------------------------------
+  Single-Snapshot (t=now only, 0 Memory):
+    [FP32] Pre-Trip GIC Heating: AUROC=0.8821+/-0.0005 (F1 67.1%)  |  Low-and-Slow FDIA: AUROC=0.5684+/-0.0135 (F1 42.8%)
+    [INT8] Pre-Trip GIC Heating: AUROC=0.8820+/-0.0005 (F1 67.1%)  |  Low-and-Slow FDIA: AUROC=0.5687+/-0.0133 (F1 42.9%)
+    [INT4] Pre-Trip GIC Heating: AUROC=0.8821+/-0.0008 (F1 67.1%)  |  Low-and-Slow FDIA: AUROC=0.5705+/-0.0278 (F1 42.9%)
+  Standard GRU (Unconstrained Euclidean):
+    [FP32] Pre-Trip GIC Heating: AUROC=0.9947+/-0.0001 (F1 94.1%)  |  Low-and-Slow FDIA: AUROC=0.7906+/-0.0020 (F1 58.7%)
+    [INT8] Pre-Trip GIC Heating: AUROC=0.9947+/-0.0001 (F1 94.1%)  |  Low-and-Slow FDIA: AUROC=0.7906+/-0.0019 (F1 58.7%)
+    [INT4] Pre-Trip GIC Heating: AUROC=0.9896+/-0.0027 (F1 87.5%)  |  Low-and-Slow FDIA: AUROC=0.7887+/-0.0035 (F1 58.6%)
+  Mars-Temporal-S^2 (Kadanoff 3-Scale S^2):
+    [FP32] Pre-Trip GIC Heating: AUROC=0.9947+/-0.0002 (F1 93.6%)  |  Low-and-Slow FDIA: AUROC=0.7905+/-0.0029 (F1 59.1%)
+    [INT8] Pre-Trip GIC Heating: AUROC=0.9947+/-0.0002 (F1 93.6%)  |  Low-and-Slow FDIA: AUROC=0.7905+/-0.0029 (F1 59.1%)
+    [INT4] Pre-Trip GIC Heating: AUROC=0.9864+/-0.0090 (F1 82.9%)  |  Low-and-Slow FDIA: AUROC=0.7889+/-0.0014 (F1 59.5%)
+--------------------------------------------------------------------------------------------------------------------
+  1,000-Step (3.5-Day) OOD Long-Horizon State Norm Stability:
+    Standard GRU hidden norm range          : [0.720, 5.306] (unconstrained Euclidean drift)
+    Mars-Temporal-S^2 exact unit-sphere err : max| ||s(t)|| - 1 | = 1.05e-03 across all 12 heads x 1,000 steps!
+
+  Done in 39.5s
+====================================================================================================================

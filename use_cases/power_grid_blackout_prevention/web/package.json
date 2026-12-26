@@ -1,0 +1,17 @@
+{
+  "name": "marsgrid-ibbybenali-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "marsgrid.ibbybenali.ai — Interactive Power-Grid Lab, Blogpost, Technical Whitepaper, and Zero-AI-Cost Remote MCP Server powered by Mars v4 S^2 LLG + Live Green's math.",
+  "scripts": {
+    "dev:local": "node local_dev_server.mjs",
+    "test": "node test_engine_and_mcp.mjs",
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public --project-name marsgrid-ibbybenali-ai",
+    "deploy:worker": "wrangler deploy --config wrangler.workers.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

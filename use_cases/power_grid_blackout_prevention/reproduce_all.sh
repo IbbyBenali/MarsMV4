@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-command reproducible runner for the Mars v4 -> Power Grid benchmark suite.
+# One-command reproducible runner for the Mars v4 -> Power Grid 20-suite benchmark package.
 # Usage:
-#   ./reproduce_all.sh --fast   # ~3 min: 14-bus prototype + C++20/NEON & INT8/Q1.15 kernel
-#   ./reproduce_all.sh --full   # ~50 min: ALL 5-seed publication suites (zero external downloads!)
+#   ./reproduce_all.sh --fast   # ~3 min: 14-bus prototype + all 4 C++20/NEON FP32/INT8/Packed-INT4/Kadanoff kernels
+#   ./reproduce_all.sh --full   # ~115 min: ALL 20 multi-seed, adversarial, defense-in-depth & context-window suites (zero external downloads!)
 
 MODE="${1:---fast}"
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -27,7 +27,7 @@ echo "==========================================================================
 "${PY}" -u "${ROOT_DIR}/scripts/export_and_bench_cpp.py"
 
 echo "================================================================================"
-echo "[2/3] Compiling & running native C++20 FP32 + true INT8/Q1.15 integer kernels..."
+echo "[2/3] Compiling & running native C++20 FP32, INT8/Q1.15, and Packed-INT4 kernels..."
 echo "================================================================================"
 CXX_FLAGS=(-O3 -std=c++20 -fno-math-errno -fno-trapping-math -ffp-contract=fast)
 if [[ "$(uname -m)" == "arm64" || "$(uname -m)" == "aarch64" ]]; then
@@ -35,12 +35,15 @@ if [[ "$(uname -m)" == "arm64" || "$(uname -m)" == "aarch64" ]]; then
 fi
 clang++ "${CXX_FLAGS[@]}" "${ROOT_DIR}/cpp/mars_grid_neon.cpp" -o "${ROOT_DIR}/cpp/mars_grid_neon"
 clang++ "${CXX_FLAGS[@]}" "${ROOT_DIR}/cpp/mars_grid_e2e_int8.cpp" -o "${ROOT_DIR}/cpp/mars_grid_e2e_int8"
+clang++ "${CXX_FLAGS[@]}" "${ROOT_DIR}/cpp/mars_swing_int4.cpp" -o "${ROOT_DIR}/cpp/mars_swing_int4"
+clang++ "${CXX_FLAGS[@]}" "${ROOT_DIR}/cpp/kadanoff_spatial_bench.cpp" -o "${ROOT_DIR}/cpp/kadanoff_spatial_bench"
 "${ROOT_DIR}/cpp/mars_grid_neon" "${ROOT_DIR}/scripts/mars_grid_14bus.bin" "${ROOT_DIR}/scripts/test_states_14bus.bin"
 "${ROOT_DIR}/cpp/mars_grid_e2e_int8" "${ROOT_DIR}/scripts/mars_grid_14bus.bin" "${ROOT_DIR}/scripts/test_states_14bus.bin"
+"${ROOT_DIR}/cpp/kadanoff_spatial_bench"
 
 if [[ "${MODE}" == "--full" ]]; then
   echo "================================================================================"
-  echo "[3/3] Running FULL 5-seed multi-run publication suites..."
+  echo "[3/3] Running ALL 20 multi-seed, adversarial, defense-in-depth & context suites..."
   echo "================================================================================"
   "${PY}" -u "${ROOT_DIR}/scripts/exp_close_gaps_14bus.py"
   "${PY}" -u "${ROOT_DIR}/scripts/exp_close_w1_2x2_14bus.py"
@@ -50,6 +53,17 @@ if [[ "${MODE}" == "--full" ]]; then
   "${PY}" -u "${ROOT_DIR}/scripts/exp_close_gap3_swing.py"
   "${PY}" -u "${ROOT_DIR}/scripts/exp_geomagnetic_storm.py"
   "${PY}" -u "${ROOT_DIR}/scripts/exp_close_w1_w3a_swing.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_scale_118bus_transfer.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/export_and_bench_swing_cpp.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_lqr_low_inertia.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_mcts_2ply_grid2op.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_bptt_physics_redteam.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_rl_value_2ply.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_118bus_discrete_grid2op.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_118bus_emergency_only.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_adversarial_grid_defense.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_defense_in_depth_hybrid.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_context_window_kadanoff.py"
 else
-  echo "[Done --fast] Run './reproduce_all.sh --full' to replicate all 5-seed suites."
+  echo "[Done --fast] Run './reproduce_all.sh --full' to replicate all 20 suites."
 fi

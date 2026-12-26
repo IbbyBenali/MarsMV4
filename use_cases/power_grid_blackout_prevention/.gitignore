@@ -6,3 +6,7 @@ __pycache__/
 *.bin
 cpp/mars_grid_neon
 cpp/mars_grid_e2e_int8
+cpp/mars_swing_int4
+cpp/kadanoff_spatial_bench
+web/node_modules/
+web/.wrangler/

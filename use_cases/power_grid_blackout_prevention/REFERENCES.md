@@ -7,9 +7,9 @@
 ## 2. Power-Grid Simulators, Benchmarks & Control Literature
 3. **Donnot, B. / RTE France (2020–2026).** *Grid2Op: A Testbed Platform to Model Sequential Decision Making in Power Systems.* Open-source library (`v1.13.0`), https://github.com/rte-france/Grid2Op.
 4. **Donnot, B. / RTE France (2020–2026).** *LightSim2Grid: Fast C++ AC Power-Flow Backend for Grid2Op.* (`v1.4.0`), https://github.com/BDonnot/lightsim2grid.
-5. **Marot, A., Donnot, B., Dulout, G., et al. (2020).** *Learning to Run a Power Network Challenge for Training Topology Controllers (L2RPN NeurIPS 2020 Track 1, WCCI 2020, ICAPS 2021).* NeurIPS 2020 Competition Track / Electric Power Systems Research.
+5. **Marot, A., Donnot, B., Dulout, G., et al. (2020–2022).** *Learning to Run a Power Network Challenge for Training Topology Controllers (L2RPN NeurIPS 2020 Track 1, WCCI 2020, ICAPS 2021, WCCI 2022 118-Substation Grid).* NeurIPS / WCCI Competition Tracks / Electric Power Systems Research.
 6. **Thurner, L., Scheidler, A., Schäfer, F., et al. (2018).** *pandapower — An Open-Source Python Tool for Convenient Modeling, Analysis, and Optimization of Electric Power Systems.* IEEE Transactions on Power Systems, 33(6), 6510–6521.
-7. **Christie, R. D. (1993).** *Power Systems Test Case Archive: IEEE 14-Bus Test System.* University of Washington, Department of Electrical Engineering.
+7. **Christie, R. D. (1993).** *Power Systems Test Case Archive: IEEE 14-Bus & IEEE 118-Bus Test Systems.* University of Washington, Department of Electrical Engineering.
 8. **Kundur, P. (1994).** *Power System Stability and Control.* McGraw-Hill. (Classical 2nd-order swing equation, electromechanical rotor synchronization, and N-1 contingency security.)
 9. **Dörfler, F., & Bullo, F. (2012).** *Synchronization and Transient Stability in Power Networks and Nonuniform Kuramoto Oscillators.* SIAM Journal on Control and Optimization, 50(3), 1616–1642.
 
@@ -23,3 +23,8 @@
 14. **Lewis, D., & Nigam, N. (2003).** *Geometric Integration on Spheres and Some Interesting Applications.* Journal of Computational and Applied Mathematics, 151(1), 141–170. (Cayley transform $SO(3)$ integrators.)
 15. **Löwdin, P.-O. (1950).** *On the Non-Orthogonality Problem Connected with the Use of Atomic Wave Functions in the Theory of Molecules and Crystals.* Journal of Chemical Physics, 18(3), 365–375. (Symmetric $S^{-1/2}$ basis orthonormalization used in Mars v4 startup.)
 16. **Gupta, V., Koren, T., & Singer, Y. (2018); Jordan, K. et al. (2024).** *Shampoo: Preconditioned Stochastic Tensor Optimization* / *Muon: MomentUm Orthogonalized by Newton–Schulz.* (Family of matrix-orthogonalized optimizers related to Mars v4's `MP-2S` in `src/mp2s_optimizer.h`.)
+
+## 5. Adversarial Cyber-Physical Grid Attacks & Telemetry Authentication
+17. **Liu, Y., Ning, P., & Reiter, M. K. (2011).** *False Data Injection Attacks against State Estimation in Electric Power Grids.* ACM Transactions on Information and System Security (TISSEC), 14(1), 1–33.
+18. **Madry, A., Makelov, A., Schmidt, L., Tsipras, D., & Vladu, A. (2018).** *Towards Deep Learning Models Resistant to Adversarial Attacks.* ICLR 2018. (Projected Gradient Descent white-box attacks & minimax adversarial training applied in Suite #18.)
+19. **IEC 62351 & IEEE C37.118 (2011–2024).** *Power Systems Management and Associated Information Exchange — Data and Communications Security* & *Standard for Synchrophasor Measurements for Power Systems.* (Cryptographic PMU message authentication required alongside neural grid defenders.)
