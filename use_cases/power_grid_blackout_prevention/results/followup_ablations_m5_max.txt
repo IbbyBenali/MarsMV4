@@ -1,9 +1,8 @@
-# Audit Ablation & Seed-Fixed Replication Logs (Apple M5 Max, Dec 27, 2026)
-# Triggered by an independent audit of use_cases/power_grid_blackout_prevention/.
+# Follow-Up Ablation & Seed-Fixed Replication Logs (Apple M5 Max, Dec 27, 2026)
 # Every model below was seeded strictly BEFORE model initialization.
 
 ====================================================================================================================
-1. 36-BUS WINTER CAUSAL ISOLATION (scripts/exp_audit_36bus_ablation.py)
+1. 36-BUS WINTER FOLLOW-UP ABLATION (scripts/exp_36bus_followup_ablation.py)
    3 seeds (101, 202, 303), seeded BEFORE init, Top-8 Safe, INT8
    Orig  12 Winter Eps (42..53)    : DoNothing = 144.8 | Curated AC BF (147 sims, 106.1 ms) = 334.2
    Fresh 12 Winter Eps (1042..1053): DoNothing = 154.8 | Curated AC BF (147 sims, 144.5 ms) = 425.8
@@ -44,7 +43,7 @@
   Done in 450.4s
 
 ====================================================================================================================
-3. 200-EVENT 118-BUS SYNTHETIC SWING TRANSFER & HONEST 200-EVENT 14-BUS SPOOFING (scripts/exp_audit_118bus_200events.py)
+3. 200-EVENT 118-BUS SYNTHETIC SWING TRANSFER & 200-EVENT 14-BUS SPOOFING (scripts/exp_118bus_200events_check.py)
    3 seeds (101, 202, 303), seeded BEFORE init, INT8 (simplified synthetic electromechanical proxy)
    [Baselines 200 events] 14b: NoCtrl= 2.0% | Droop=44.0%  ||  118b: NoCtrl=16.0% | Droop=50.0%
 ====================================================================================================================
@@ -67,7 +66,7 @@
 --- [FOLLOW-UP #4: exp_36bus_attn_vs_s2.py (Attention + LayerNorm vs S^2 LLG Control, 3 seeds)] ---
 ====================================================================================================================
 FOLLOW-UP ABLATION: 36-BUS ATTENTION + LAYERNORM vs. S^2 LLG (3 seeds, seeded BEFORE init, INT8 Top-8)
-  Reference (exp_audit_36bus_ablation.py, same 525 states & seeds 101/202/303):
+  Reference (exp_36bus_followup_ablation.py, same 525 states & seeds 101/202/303):
     Mars-Grid-36 (S^2+VC+ops, 24.2 KB)  : Off T5=81.7+/-3.6% Reg=0.135 | Orig12=232.8+/-11.8 | Fresh12=256.8+/-12.7
     Std-GNN-36 (Matched VC,   51.0 KB)  : Off T5=73.6+/-5.7% Reg=0.260 | Orig12=151.6+/- 3.1 | Fresh12=186.0+/-11.6
     Curated 147-sim AC BF (0.11-0.14 s) : Orig12 = 334.2 | Fresh12 = 425.8  (DoNothing = 144.8 / 154.8)
