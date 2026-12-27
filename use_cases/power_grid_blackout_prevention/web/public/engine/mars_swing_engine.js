@@ -350,6 +350,7 @@ export function runSwingTransient({
   delayMs = 0,
   lowInertia = false,
   spoofSensors = false,
+  blankOps = false,
   fdiaAttack = false,
   defenseInDepth = false,
 } = {}) {
@@ -373,11 +374,16 @@ export function runSwingTransient({
   const { B, opsFlat, degNorm, discNorm } = build14BusOps(alive);
   let opsForModel = opsFlat, degForModel = degNorm, discForModel = discNorm;
   if (spoofSensors) {
-    // Red-Team Blind Spot B / Suite #18 Threat 3: Corrupt 4/20 = 20% of wire-status telemetry
+    // Corrupt 4/20 = 20% of wire-status telemetry (both ops AND node-level deg/disc).
+    // Note: the current BPTT swing weights barely read ops/deg/disc, relying primarily on bus angles/omega/P.
     const lied = [...alive];
     for (const idx of [2, 7, 11, scenario === "ai_cyber_attack" ? 16 : 17]) lied[idx] = !lied[idx];
     const sp = build14BusOps(lied);
     opsForModel = sp.opsFlat; degForModel = sp.degNorm; discForModel = sp.discNorm;
+  }
+  if (blankOps) {
+    // Blank-map ablation: zero out the entire Green's/topology ops tensor (ops = 0)
+    opsForModel = new Float32Array(opsFlat.length);
   }
   if (sag < 1.0) {
     for (const idx of HV_CORRIDOR_EDGES) {
@@ -545,6 +551,7 @@ export function runSwingTransient({
       delay_ms: delayMs,
       low_inertia_80pct_renewables: lowInertia,
       spoofed_20pct_sensors: spoofSensors,
+      blank_ops_ablation: blankOps,
       adversarial_fdia_sensor_spoof: fdiaAttack,
       defense_in_depth_gate: defenseInDepth,
     },

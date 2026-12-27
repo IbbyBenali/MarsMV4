@@ -1,108 +1,106 @@
-# Real-Time Power-Grid Blackout & Geomagnetic Storm Stabilization with Mars v4's $S^2$ LLG + Graph-Laplacian Green's Math
+# Use Case: Testing Mars v4's Native-$S^2$ Spinor Architecture on Power-Grid Simulators
 
-> **Author & Acknowledgments:** Independent code audit, experimental design, and analysis conducted by **Ibby Benali** (`github.com/IbbyBenali`), with coding, mathematical verification, and experimental automation support from **Google Gemini (Neon / Antigravity)**. This use case translates the mathematical primitives of **Mars v4** (`MarsV4_H4_MasterV4_L26`, `32,666` params) authored by **`@cirnosad` (Korobochka)** (https://x.com/cirnosad) and published by **EVAC Corporation (`evaccorp/MarsMV4`)** under the repository's [LICENSE](../../LICENSE) (`MITNC-1.0`). Power-network AC simulations use **RTE France's** open-source **Grid2Op** (`v1.13.0`), **LightSim2Grid** (`v1.4.0`), **pandapower** (`v3.5.6`), **PyTorch**, **NumPy**, **SciPy**, and the **IEEE 14/118** open test cases with **zero external dataset downloads required**.
-
----
-
-## 1. Why Mars v4's Equations Map Directly to Electrical Power Grids
-
-While Large Language Models require gigabytes of RAM and seconds of latency, electrical power grids are governed by coupled phase oscillators on a live admittance graph—the exact mathematical structure inside [src/marsv4_cpu_ref.h](../../src/marsv4_cpu_ref.h):
-
-| Mars v4 Primitive (`src/marsv4_cpu_ref.h`) | AC Power-Grid & GIC Physics | Clean-Room Grid Translation |
-| :--- | :--- | :--- |
-| Unit spinors $\mathbf{s}_{i,h} \in S^2$ + Cayley–Möbius LLG (`d_s2_llg`) | Coupled bus phase/frequency oscillators $(\theta_i, \omega_i, V_i)$ | `H = 12–16` unit spinors/substation, zero LayerNorm, `2.37e-05` Q1.15 norm error |
-| Analytical Green's operators $(0.5I + L)^{-1}$ (`BuildCanonicalOperators`) | AC admittance matrix $Y_{\text{bus}}$ & quasi-DC GIC resistance Laplacian | **Dynamic** $G_{\text{live}} = (0.5I + L_{\text{live}})^{-1}$ recomputed in **`0.51 µs`** (`14×14`) / **`17.01 µs`** (`36×36`) on line trips |
-| 3 matter-screened ray-gauge link masks | Line thermal loading regimes ($\rho = I / I_{\max}$) | 3 live edge-gauge masks (normal, hot $\rho \ge 0.80$, overloaded $\rho \ge 0.98$) |
-| 2-Level Kadanoff V-Cycle (`64 -> 17 -> 64`) | Local substations $\leftrightarrow$ regional balancing zones | Regional $SO(3)$ V-Cycle (`N -> zones + hot-pool + global -> N`) |
-| Per-square equivariant readout + exact alpha–beta solver | Substation busbar switching + AC / N-1 power-flow verifier | Per-substation equivariant head + Top-$K$ LightSim2Grid AC safety check |
-
-See [PROOFS_AND_MATHEMATICS.md](PROOFS_AND_MATHEMATICS.md) for complete formal proofs (exact $S^2$ unitarity of Cayley–Möbius LLG, dyadic step-halving, Graph-Laplacian Green's isomorphism to AC DC-flow & quasi-DC GIC networks) and [REFERENCES.md](REFERENCES.md) for full literature citations.
+> **Status, Credits & License:** Early exploratory research by **Ibby Benali** (`github.com/IbbyBenali`), with coding, mathematical checking, and experimental automation support from **Google Gemini (Neon / Antigravity)**. Adapts equations from **Mars v4** (`evaccorp/MarsMV4`, `32,666` params) by **[@cirnosad (Korobochka)](https://x.com/cirnosad)** / EVAC Corporation into fresh PyTorch and C++20 power-grid models (zero Othello weights reused). This derivative work remains subject to the repository's **`MITNC-1.0` (`MIT + No Claude License`)** — standard MIT terms for non-Excluded Parties, with Section 2 excluding Anthropic, PBC and Claude products/services. Tested on **RTE France's** open-source [Grid2Op](https://github.com/rte-france/Grid2Op) (`v1.13.0`) / [LightSim2Grid](https://github.com/BDonnot/lightsim2grid) (`v1.4.0`) AC simulator plus simplified custom Python synthetic ODE proxies.
 
 ---
 
-## 2. Headline Reproducible Benchmarks (5 Independent Seeds, Apple M5 Max)
+## 1. Honest Headline: What Held Up, What Tied, and What Broke
 
-All scripts run deterministically across **5 seeds (`101, 202, 303, 404, 505`)** with zero external dataset downloads. Verbatim logs from our reference run are preserved in [results/verified_m5_max_logs.txt](results/verified_m5_max_logs.txt).
+Rather than overselling a microsecond blackout cure, here is what our controlled multi-seed experiments and follow-up ablations actually show:
 
-### A. 36-Substation Regional Grid Multi-Season Scaling (`525` Spring+Summer $\to$ `60` Zero-Shot Winter Rollouts)
-`l2rpn_neurips_2020_track1` + `l2rpn_icaps_2021` + `l2rpn_wcci_2020` (identical 36-substation, 59-line grid, `66,810` unitary bus splits $\to$ `~44 s` exhaustive BF; **zero February data in training**). Baselines: `DoNothing = 144.8/864`, `Curated AC BF (147 sims, 104.9 ms) = 334.2/864`.
+1. **Strongest Replicated Result (RTE France 36-Substation Winter Switching — Real AC Load Flow):** Trained strictly on `525` Spring + Summer states (zero February data), `24.2 KB` INT8 `Mars-Grid-36` survived **`232.8 ± 11.8`** steps on the original 12 Winter episodes and **`256.8 ± 12.7`** on 12 unseen Winter episodes — substantially ahead of a **2.1× larger `51.0 KB` `Std-GNN-36`** (`151.6 / 186.0`) given identical width (`d=48`), V-cycle, and hot-node pool, and ahead of a standard QKV **`42.0 KB` `Transformer-LN-36`** (`159.0 / 213.8`). **Crucial follow-up controls:**
+   * Swapping $S^2$ LLG for ordinary `LayerNorm` inside Mars v4's exact bilinear attention + axial MLP + V-cycle block (**`Attn-LN-36`, `24.7 KB`**) already recovered most of the jump over `Std-GNN-36` (**`220.6 ± 18.8`** Orig12 / **`224.4 ± 19.7`** Fresh12), showing **most of the gain over graph-convolution baselines comes from Mars's compact bilinear attention block**, with $S^2$ LLG adding a smaller further margin (`+12` Orig12 within `1σ`, `+32` Fresh12, and stronger 36-bus INT4 retention `193.8` vs `154.2`).
+   * **Brute-force reality check:** On 5-minute steps at 36 buses, checking all `147` curated switches by plain AC brute force takes only **`0.106–0.145 s`** and beats *every* neural model overall (**`334.2`** Orig12 / **`425.8`** Fresh12).
+2. **Blank-Map Ablation (`ops = 0`):** Zeroing the unweighted Graph-Laplacian attention bias (`ops = 0`) left `Mars-Grid-36` essentially unchanged (`232.8 → 232.9` Orig12, `256.8 → 250.5` Fresh12) and left `Mars-Swing-BPTT` unchanged (`76.7% → 77.3%` on 14b, `49.3% → 49.5%` on 118b). Our models barely read `ops` — which is also why corrupting 20% of wire-status bits caused no drop.
+3. **14-Substation Switching (`rte_case14_opponent` — Real AC Load Flow):** In our seed-fixed 5-seed 2×2 ablation (`153` unseen Line-12 events), `22.2–22.3 KB` `Mars-Grid-14` had lower regret (`0.123–0.142` vs `0.261–0.284` for `Std-GNN`), while `Std-GNN (1-Hop)` outperformed `Mars (1-Hop)` at 4-bit (`90.5%` vs `67.8% ± 31.4%`). In live Top-5 Safe rollouts, **uncompressed FP32 `Std-GNN` led (`423.9` vs `Mars 414.7`)**, while **compressed INT8 `Mars` led (`426.3` vs `Std-GNN 407.1`)**. On 2-ply lookahead, 14-bus RL 2-ply (`436.9 ± 19.7` vs `412.7 ± 19.7` across 3 seeds) had a survival gain roughly the size of its `±19.7` spread (though breaker flips fell `3.9 → 2.9`), while **36-bus 2-ply hurt (`202.6` vs `232.3`)**.
+4. **Simplified Synthetic Swing Proxies & 200-Event 118-Bus Check:** On a single 200-event 118-bus synthetic swing proxy, `4.6 KB` `Mars-Swing-BPTT` (`49.3 ± 0.8%`) **tied** Local Droop (`50.0%`), while `Std-GNN-BPTT` (`42.0 ± 12.7%`) varied widely across 3 seeds (`47.5%`, **`54.0%`** — above Mars & Droop — and `24.5%`). On fixed 14-bus synthetic proxies, `Std-GNN` tied or beat Mars on 200-event storms (`79.2% vs 76.7%`), voltage collapse (`91.7% vs 88.7%`), 80% renewables (`15.8% vs 13.5–14.2%`), and un-gated white-box PGD spoofing (`53.3% vs 36.7%`).
 
-| Model (Top-8 Safe) | Params (`INT8`) | Latency | Offline Winter T5 / Regret | **Live 60-Ep Winter FP32** | **Live 60-Ep Winter INT8** | **Live 60-Ep Winter INT4** |
+---
+
+## 2. Complete Summary of Results (Best Model Bolded Fairly Per Metric)
+
+All earlier reference logs live in [results/verified_m5_max_logs.txt](results/verified_m5_max_logs.txt), and all seed-fixed follow-up control logs live in [results/followup_ablations_m5_max.txt](results/followup_ablations_m5_max.txt).
+
+> **Reproducibility & Seeding Note:** The earlier scripts logged in `results/verified_m5_max_logs.txt` are preserved verbatim so every logged number matches its exact script; note that seven of those earlier scripts (`exp_close_gaps_14bus.py`, `exp_close_gap1_36bus.py`, `exp_bptt_physics_redteam.py`, `exp_adversarial_grid_defense.py`, `exp_defense_in_depth_hybrid.py`, `exp_mcts_2ply_grid2op.py`, `exp_rl_value_2ply.py`) called `torch.manual_seed` inside `train_*` *after* model construction, so initial weights depended on prior RNG state. All four follow-up scripts logged in `results/followup_ablations_m5_max.txt` (`exp_close_w1_2x2_14bus.py`, `exp_36bus_followup_ablation.py`, `exp_36bus_attn_vs_s2.py`, `exp_118bus_200events_check.py`) call `torch.manual_seed` and `np.random.seed` strictly *before* model construction.
+
+### A. 36-Substation Zero-Shot Winter Controls (RTE France Grid2Op — Real AC Load Flow)
+Trained on `525` Spring (April) + Summer (August) states across `track1`, `icaps_2021`, `wcci_2020` (zero February data); evaluated on `Orig 12` (seeds `42..53`) and `Fresh 12` (seeds `1042..1053`) February episodes (3 seeds seeded strictly before init, INT8 Top-8 AC safety check; `exp_36bus_followup_ablation.py` & `exp_36bus_attn_vs_s2.py`).
+* **Reference Baselines:**
+  * `Orig 12 Winter`: `DoNothing = 144.8` | **`Curated 147-Action AC Brute Force (106.1 ms) = 334.2`**
+  * `Fresh 12 Winter`: `DoNothing = 154.8` | **`Curated 147-Action AC Brute Force (144.5 ms) = 425.8`**
+
+| Neural Model (Top-8 Safe, INT8, ~11 ms) | Size | Off Winter T5 / Reg | **Orig 12 Winter** | **Fresh 12 Unseen** | Blank `ops=0` (Orig / Fresh) | INT4 Orig12 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Mars-Grid-36` ($S^2$ + Green's + V-Cycle)** | **`24.2 KB`** | `11.3 ms` | **`83.3 ± 4.1%` / `0.153 ± 0.027`** | **`227.6 ± 17.1`** | **`227.2 ± 17.7`** *(`0.2%` loss)* | **`193.8 ± 32.1`** |
-| `Std-GNN-36` (LN + **Exact Same Green's**) | `24.9 KB` | `7.7 ms` | `72.6 ± 12.0%` / `0.355 ± 0.097` | `150.7 ± 11.2` | `151.9 ± 10.6` | `155.3 ± 17.9` |
-| `Std-GNN-36` (LN + 1-Hop) | `22.3 KB` | `7.4 ms` | `67.0 ± 12.0%` / `0.376 ± 0.103` | `152.7 ± 6.2` | `151.7 ± 6.5` | `158.3 ± 10.3` |
-| `Plain-MLP-36` (LN, No Graph) | `30.6 KB` | `6.3 ms` | `77.8 ± 3.2%` / `0.249 ± 0.084` | `146.8 ± 2.2` | `146.1 ± 2.4` | `151.1 ± 10.7` |
+| **`Mars-Grid-36` (Full: $S^2$ + Bilinear Attn + VC)** | **24.2 KB** | `81.7 ± 3.6%` / `0.135` | **`232.8 ± 11.8`** | **`256.8 ± 12.7`** | `232.9 / 250.5` | **`193.8 ± 32.1`** *(5-seed ref)* |
+| `Mars-Grid-36` (Trained with `ops = 0`) | 24.2 KB | `83.7 ± 6.5%` / `0.121` | `219.5 ± 28.1` *(~239, ~239, ~180)* | `234.5 ± 21.6` | — | — |
+| `Mars-Grid-36` (No V-Cycle / No Hot-Pool) | 24.2 KB | `80.3 ± 4.8%` / `0.197` | `212.3 ± 38.2` *(~239, ~239, ~158)* | `231.7 ± 26.8` | — | — |
+| **`Attn-LN-36` (Same Bilinear Attn+MLP+VC, `LayerNorm`)** | 24.7 KB | `83.3 ± 4.3%` / **`0.113`** | `220.6 ± 18.8` *(196, 242, 223)* | `224.4 ± 19.7` | `188.6 / 200.5` | `154.2 ± 4.0` |
+| `Transformer-LN-36` (Std QKV + MLP + VC, `LayerNorm`) | 42.0 KB | **`85.0 ± 1.4%`** / `0.139` | `159.0 ± 8.4` | `213.8 ± 16.1` | `146.4 / 196.7` | `172.8 ± 20.2` |
+| `Std-GNN-36` (Matched `d=48` + VC + HotPool + Green's) | 51.0 KB | `73.6 ± 5.7%` / `0.260` | `151.6 ± 3.1` | `186.0 ± 11.6` | `142.1 / 168.1` | — |
+| `Std-GNN-36` (Original `d=32`, No V-Cycle) | 24.9 KB | `69.4 ± 14.2%` / `0.322` | `160.5 ± 8.4` | `194.0 ± 22.7` | — | — |
 
-> **Note on Data Scale (`234` vs `525` states):** With only `234` August-only states (`scripts/exp_close_gap1_36bus.py`), *none* of the models broke out of `DoNothing` (`~144–159`). Scaling to `525` Spring+Summer states (`scripts/exp_close_w2_36bus_multiseason.py`) yielded a **`>4.5σ` breakout exclusively for `Mars-Grid-36`**, even when `Std-GNN-36` received the exact same 8 live Green's matrices.
+* **Caveats:** (1) Plain `0.11–0.14 s` curated 147-sim AC brute force still beats every neural ranker on 5-minute steps; (2) all 36-bus Winter runs draw from one February scenario (`Scenario_february_dummy`) across opponent-attack seeds; (3) both `Trained ops=0` and `No V-Cycle` showed the same 2-high / 1-low seed pattern across 3 runs (`~239, ~239, 180` vs `~239, ~239, 158`); (4) on 36-bus 2-ply lookahead (`exp_mcts_2ply_grid2op.py`, 3 seeds), 2-ply with the 1-step value head **hurt** survival (`202.6 ± 29.0` vs `232.3 ± 21.0`).
 
-### B. 14-Substation Equivariant Switching (`60` Live Rollouts) & Zero-Shot Unseen Line-12 (`765` Evals/Model)
-`rte_case14_opponent` (`scripts/exp_close_gaps_14bus.py` & 2×2 ablation `scripts/exp_close_w1_2x2_14bus.py`). Baselines: `DoNothing = 252.5`, `151-sim AC BF = 377.3`.
+### B. 14-Substation Seed-Fixed 2×2 Ablation & Live Rollouts (RTE France Grid2Op — Real AC Load Flow)
+Seeded strictly before model initialization across 5 seeds (`exp_close_w1_2x2_14bus.py`; `Val = 212` Chronic-1 states, `Zero-Shot L12 = 153` unseen Line-12 events):
 
-| Model | Params (`INT8`) | Offline C1 T5 | **Live Top-5 Safe (INT8)** | **Zero-Shot Line-12 T5 (`n=153×5`)** | **Zero-Shot L12 Regret** |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`Mars-Grid-14-Equiv` ($S^2$ + Green's)** | **`22.3 KB`** | **`90.1 ± 0.4%`** | **`426.3 ± 23.4`** *(beats 151-sim BF!)* | **`91.8 ± 6.7%`** | **`0.1221 ± 0.0154`** |
-| `Std-GNN-14-Equiv` (LN + 1-Hop) | `24.6 KB` | `78.0 ± 14.6%` | `407.1 ± 45.3` | `76.7 ± 14.6%` | `0.4129 ± 0.3135` |
-| `Plain-MLP-14` (LN) | `25.9 KB` | `87.1 ± 4.8%` | `403.3 ± 19.1` | `55.9 ± 23.9%` | `0.2690 ± 0.3400` |
-
-### C. Sub-Second IEEE-14 Swing-Equation & G5 Solar/Geomagnetic Storm Cascades (`400` Zero-Shot Runs/Model)
-`scripts/exp_close_gap3_swing.py`, `scripts/exp_geomagnetic_storm.py`, and 2×2 + realistic hardware suite `scripts/exp_close_w1_w3a_swing.py` (5-bus sparse batteries `[0,1,5,7,13]`, `25 ms` PMU delay, Gaussian PMU noise, ramp-rate limits):
-
-| Controller | Params (`INT8` / `INT4`) | Zero-Shot HV Faults (`INT8` / `INT4`) | Ideal G5 Solar Storm (`INT8`) | **Realistic 5-Bus + 25 ms + Noise G5 Storm (`INT8`)** |
+| Model (~22–25 KB INT8) | Val T5 (FP32 / INT4) | Unseen L12 T5 (FP32 / INT4) | Blank `ops=0` L12 | L12 Regret |
 | :--- | :---: | :---: | :---: | :---: |
-| No Control / Classical Droop / Oracle | — | `10.0%` / `56.2%` / `77.5%` | `3.8%` / `33.8%` / `53.8%` | `3.8%` / **`7.5%`** / **`22.5%`** |
-| **`Mars-Swing` ($S^2$ + Live Green's)** | **`4.6 KB` / `2.3 KB`** | **`74.2 ± 0.6%`** / **`68.5 ± 2.9%`** | `43.8 ± 1.1%` | **`20.0 ± 0.0%`** *(89% of Oracle!)* |
-| `Std-GNN-Swing` (LN + Live Green's) | `4.1 KB` / `2.1 KB` | — | `44.5 ± 1.3%` | `18.8 ± 0.8%` |
-| `Plain-MLP-Swing` (LN, No Graph) | `10.5 KB` / `5.2 KB` | `73.2 ± 1.0%` / `59.8 ± 8.9%` | `31.8 ± 1.9%` *(< Droop!)* | `14.8 ± 1.8%` |
+| **`Mars-Grid-14` ($S^2$ + 1-Hop, 22.2 KB)** | **`90.2 ± 1.1%`** / `86.8%` | **`93.7 ± 1.2%`** / `67.8 ± 31.4%` | `88.0 ± 8.8%` | **`0.1227 ± 0.0189`** |
+| `Mars-Grid-14` ($S^2$ + Live Green's, 22.3 KB) | `89.7 ± 1.5%` / **`87.9%`** | `86.4 ± 7.7%` / `87.7 ± 8.8%` | `84.1 ± 9.6%` | `0.1416 ± 0.0360` |
+| `Std-GNN-14` (LN + Live Green's, 23.7 KB) | `86.3 ± 4.6%` / `80.3%` | `75.4 ± 25.9%` / `72.9 ± 30.8%` | **`91.6 ± 6.3%`** | `0.2606 ± 0.1174` |
+| `Std-GNN-14` (LN + 1-Hop, 24.6 KB) | `80.0 ± 4.4%` / `81.1%` | `84.2 ± 12.4%` / **`90.5 ± 8.3%`** | `52.3 ± 33.7%` | `0.2837 ± 0.2606` |
 
-### D. Native C++20 / ARM64 NEON, Packed-INT4 (`2.12 KB`) & Mars v4 M5 Max Metal 4 GPU
-* **Mars v4 M5 Max 40-Core Metal 4 GPU (Compiled Fresh from Source):** **`TEST RESULT (CPU + METAL): ALL PASS`**, `399/400` Metal-vs-CPU Top-1 parity (`mean|dV| = 4.69e-04`), **`297.7 K boards/sec`** forward (`0.860 ms/batch` of 256), **`232.8 K MCTS sims/sec`** (`11,657` sims in `50.07 ms` on 18 solver threads).
-* Live Green's inversion `(0.5I + L_live)^-1`: **`0.45 µs`** (`14×14`), **`16.73 µs`** (`36×36`), **`466.16 µs`** (`118×118`), **`0 µs`** cached between outages.
-* End-to-End 14-Bus Fault FP32 / **True INT8-Weight + Q1.15 (`ARMv8.2 SDOT`)**: **`86.10 µs`** / **`92.8–110.95 µs`** (`32/32` RefTop1-in-Top5 parity, $S^2$ `|norm-1| = 2.37e-05`).
-* **True Bit-Accurate Packed-INT4 (`2,170 bytes = 2.12 KB`) `Mars-Swing` (`cpp/mars_swing_int4.cpp`):** **`37.2 / 49.3 µs`** (14b), **`142 / 196 µs`** (36b), **`1.185 / 1.321 ms`** (118-bus, 186 lines); TRUE C++ closed-loop 80-event G5 storm = **`42.5%` Packed-INT4** vs. `41.2%` FP32/INT8 ($S^2$ err `3.04e-05`).
+* **Live 14-Bus Switching (`exp_close_gaps_14bus.py`, `12` C1 eps × `5` seeds; `DoNothing = 252.5`, `151-sim AC BF = 377.3`):**
+  * **Uncompressed FP32 Top-5 Safe:** **`Std-GNN-14 = 423.9 ± 35.7`** > `Mars-Grid-14 = 414.7 ± 15.8` > `Plain-MLP = 398.5 ± 19.2`.
+  * **Compressed INT8 Top-5 Safe:** **`Mars-Grid-14 = 426.3 ± 23.4`** > `Std-GNN-14 = 407.1 ± 45.3` > `Plain-MLP = 403.3 ± 19.1`.
+* **40-Step RL Survival 2-Ply (`exp_rl_value_2ply.py`, 3 seeds, 20-min cooldown):** `436.9 ± 19.7` (`2.9` flips) vs 1-ply `412.7 ± 19.7` (`3.9` flips) — breaker wear fell `-26%`, while the survival difference (`+24` steps) is roughly the size of the `±19.7` 3-seed spread.
+* **4-Bit Quantization Note:** 4-bit robustness is **mixed across grids** — on 36-bus `Mars-Grid-36` held `193.8` vs `Attn-LN-36` `154.2`, whereas on 14-bus `Mars S²+1Hop` fell from `93.7%` to `67.8%` at 4-bit while `Std-GNN (1-Hop)` stayed at `90.5%`.
 
-### E. End-to-End Differentiable Physics (`BPTT`), Red-Team Stress Suite, RL Survival 2-Ply Search & 118-Bus Discrete Switching
-* **End-to-End 40-Step RK4 Physics `BPTT` (`scripts/exp_bptt_physics_redteam.py`, Zero Heuristic Teacher, 3 Seeds, INT8):**
-  * **14-Bus G5 Storm (`LQR = 83.8%`):** `Mars-Swing-BPTT` (`4.6 KB`) = **`82.1 ± 0.6%`**, `Std-GNN-BPTT` (`4.1 KB`) = **`83.8 ± 0.0%`**. Under **Realistic Low-Inertia 5-Bus + 25 ms + Noise (`LQR = 11.2%`)**, BOTH beat `LQR` (`13.8 ± 1.8%` / `13.8 ± 0.0%`).
-  * **Zero-Shot `14 → 36` & `14 → 118` Buses (Definitive $S^2$ Unitarity Proof):** `Mars-Swing-BPTT` hit **`69.4 ± 1.6%`** on 36-bus (`Droop = 43.3%`) and **`46.1 ± 0.8%`** on 118-bus—**beating 118-bus Local Droop (`41.7%`) zero-shot**—while `Std-GNN-BPTT` (LN + *same* Green's) **collapsed to `33.3 ± 17.8%`** (`22×` worse variance!).
-  * **Red-Team Blind Spot B (20% Lying / Cyber-Spoofed Wire Sensors):** **`0.0%` degradation** (`82.1% → 82.1%`).
-  * **Red-Team Blind Spot C (3rd-Order Coupled Voltage Collapse, $V_i < 0.70\text{ pu}$):** `NoCtrl = 0.0%`, `AVR + Droop = 22.5%`, **`Mars-Swing-VQ` (`5.0 KB` INT8) = `88.7 ± 0.0%`** (**`3.94×` AVR+Droop**, `0%` INT8 loss), `Std-GNN-VQ` (`4.5 KB` INT8) = `91.7 ± 0.6%`.
-* **40-Step RL Survival Value Head + Breaker-Wear Cooldown=4 (`scripts/exp_rl_value_2ply.py`):** 14-bus survival jumped from `412.7 ± 19.7` (1-ply cooldown, `3.9` flips) to **`436.9 ± 19.7` steps** (**+24.2 steps**, **+59.6** over 151-sim AC BF `377.3`) while **cutting physical breaker flips by `26%` (`2.9` vs. `3.9`)**.
-* **118-Bus Discrete AC Switching (`l2rpn_wcci_2022`, `251` Actions — `scripts/exp_118bus_discrete_grid2op.py` & `exp_118bus_emergency_only.py`):** `Mars-Grid-118` (`31.0 KB` INT8) hit **`80.3 ± 1.6%` offline Top-5** in `17.3 ms` (`16–20×` faster than `282–371 ms` BF); live cooldown tests proved an emergency-only guard (`rho >= 0.98 + 2% margin`) lifts BF to `238.2` vs. `201.1` DoNothing while confirming `420` supervised states are below the `10K+`/RL scaling threshold for live 118-bus discrete switching (`97–126` steps).
-* **Suite #18 — Adversarial AI Cyber-Physical Grid Defense (`scripts/exp_adversarial_grid_defense.py`, 3 Seeds, INT8):** Pit an active malicious AI coordinating worst-case N-2 choke-point cuts (Threat 1) + white-box PGD False Data Injection sensor spoofing (Threat 2: `|Δθ| ≤ 0.35`, `|Δω| ≤ 0.65`) + 20% corrupted wire-status bits (Threat 3):
-  * `No Control = 3.3%`, `Classical Droop`: `36.7% → 13.3%` (`-23.3 pp`), `Classical Riccati LQR`: `68.3% → 30.0%` (`-38.3 pp`).
-  * **`Mars-Swing-Adv` (Minimax Hardened `4.6 KB` INT8):** `65.0 ± 0.0%` (Threat 1) → **`36.7 ± 1.4%`** (Threat 2) → **`37.2 ± 1.6%`** (Threat 3 — **beats `LQR`, `2.8×` Droop, `0%` extra wire-spoof loss**).
-  * **`Std-GNN-BPTT` (`4.1 KB` INT8):** `67.2 ± 0.8%` → **`53.3 ± 1.4%`** (Threat 2) → **`49.4 ± 1.6%`** (Threat 3 — honestly discovering a sharp trade-off: LayerNorm smooths fixed-14b white-box PGD sensor attacks better because $S^2$ unit-normalization amplifies input Jacobians near zero-equilibrium, whereas $S^2$ dominates `14 → 118` scale transfer and 36-bus Winter; cryptographic PMU signing IEC 62351 + state estimation remain mandatory against AI attackers).
-* **Suite #19 — Defense-in-Depth Residual Control + Kirchhoff Bad-Data Gate + Smooth-Pole $S^2$ (`scripts/exp_defense_in_depth_hybrid.py`, 3 Seeds, INT8):**
-  * Singularity-free Cayley–Möbius North-Pole $S^2$ lift (`Mars-Swing-SmoothPole`, `4.6 KB`, `0` extra params) lifted raw un-gated white-box PGD survival by `+5.0 pp` (`32.8% → 37.8 ± 3.4%`) and zero-shot 118-bus transfer to `46.7 ± 0.0%` (`48.3 ± 0.0%` minimax hardened).
-  * **Full 3-Layer Defense-in-Depth Stack (`Hardwired Local Droop + Kirchhoff Innovation Bad-Data Gate + Bounded Residual 4.6 KB Mars-Swing`):** **`65.0 ± 0.0%`** clean N-2 (`0.0%` false-alarm rate!), **`38.9 ± 2.1%`** under full `0.35/0.65` white-box PGD (**`97.7%` FDIA catch rate**, never falling below Hardwired Local Droop's `36.7%` floor!), **`60.0 ± 0.0%`** under stealthy sub-alarm PGD (`0.12/0.24`), **`40.0 ± 1.4%`** under combined full FDIA + `20%` wire spoofing, and a **new all-time high `48.9 ± 0.8%` zero-shot on 118-bus** (`+7.2 pp` above 118b Droop `41.7%`!).
-* **Suite #20 — Kadanoff $O(N)$ Spatial Scaling to `10,000` Substations & Multi-Hour $S^2$ Temporal Context Window (`cpp/kadanoff_spatial_bench.cpp` & `scripts/exp_context_window_kadanoff.py`):**
-  * **Part A (C++20 Continental Spatial Scaling, 1 CPU core):** Exact $O(N^3)$ Green's inversion explodes from `89.3 µs` (`118b`) to `63.89 ms` (`1,000b`) and `~63.9 s` (`10,000b`). A 3-level **Hierarchical Kadanoff $O(N)$ V-Cycle** runs **`1,000` substations in `19.66 µs` apply / `35.41 µs` full rebuild+VC (`1,804×` faster, `0.99996` cosine)** and **`10,000` continental substations in `0.258 ms` apply / `0.471 ms` full rebuild+VC (`135,651×` faster, `rel_res = 0.0029`)**!
-  * **Part B (6-Hour Multi-Scale $S^2$ Temporal Context Window, `3` seeds):** While a 1-step jump detector (`AUROC 0.5470`) and Single-Snapshot AI (`AUROC 0.5687`, GIC `F1 67.1%`) fail on hidden cumulative buildup, a **`3.9 KB` `Mars-Temporal-S²`** context window hits **`0.9947` AUROC (`93.6%` F1)** on 15–30 min pre-trip GIC transformer heating (tying `4.7 KB` GRU) and **`0.7905` AUROC (`59.1–59.5%` F1, edging GRU)** on low-and-slow boiling-the-frog FDIA, while staying locked on $S^2$ over 1,000 continuous OOD steps (`1.05e-03` drift vs. GRU's `7.4×` norm swing `[0.72, 5.31]`).
+### C. Simplified Synthetic Sub-Second Swing, Storm Proxy & 200-Event 118-Bus Check
+> **Important Scope Label:** All sub-second electromechanical, storm-proxy, voltage-collapse, and cyberattack scripts are **simplified synthetic ODE proxies**: only the wiring graph and normalized injection pattern come from IEEE/Grid2Op; line weights, inertia, damping, fault shocks, and full-bus batteries are invented (except the sparse 5-bus check), and the storm proxy models 2–3 random line trips plus 15–25% susceptance sag rather than real geomagnetic/GIC or 3-phase EMT transformer physics.
+
+| Model (200 Distinct Events × 3 Seeds, Seed-Fixed, INT8) | 14b Clean | 14b Blank `ops=0` | 14b FULL 20% Wire Spoof | **118b Real `ops`** | 118b Blank `ops=0` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| *Baselines (200 events)* | *NoCtrl 2.0% / Droop 44.0%* | — | — | ***Droop 50.0%*** *(NoCtrl 16.0%)* | — |
+| `Mars-Swing-BPTT` (`4.6 KB`, $S^2$) | `76.7 ± 0.5%` | **`77.3 ± 0.2%`** | `77.2 ± 0.2%` | **`49.3 ± 0.8%`** *(ties Droop)* | **`49.5 ± 0.7%`** |
+| `Std-GNN-BPTT` (`4.1 KB`, LN) | **`79.2 ± 0.2%`** | `69.7 ± 3.9%` | **`78.8 ± 0.6%`** | `42.0 ± 12.7%` *(47.5%, **54.0%**, 24.5%)* | `32.0 ± 2.9%` |
+
+* **Earlier 80- and 60-Event Synthetic Proxies (Explicit Event Counts; `1/80 = 1.25%`):**
+  * **14b HV Faults (`80 ev × 5`, 1-step PD clone):** `Mars` **`74.2% INT8 / 68.5% INT4`** vs `MLP` `73.2% / 59.8%`, `Droop` `56.2%`, `Hand-Tuned PD Heuristic Teacher` `77.5%` *(not a physical max — LQR beat it `83.8%` vs `75.0%` on clean storms)*.
+  * **5-Bus + 25 ms Storm Proxy (`80 ev × 5`):** `Mars` `20.0%` vs `Std-GNN` `18.8%` (1-event tie), `MLP` `14.8%`, `Droop` `7.5%`, `PD Heuristic` `22.5%`.
+  * **Low-Inertia 80% Renewables + 5-Bus + 25 ms (`80 ev × 5`):** **`Std-GNN` led (`15.8%`)**, `Mars` `13.5–14.2%`, `LQR` `11.2–12.5%` (2-event gap = noise), `Droop` `2.5%`.
+  * **3rd-Order Voltage Collapse Proxy (`80 ev × 3`, blackout `V < 0.70 pu`):** **`Std-GNN-VQ` led (`91.7%`)** > `Mars-VQ` `88.7%` > `AVR+Droop` `22.5%` > `NoCtrl` `0%`.
+  * **Suites #18–#19 Synthetic PGD FDIA (`60 ev × 3`):** Un-gated, **`Std-GNN` led (`53.3%`)** > `SmoothPole` `37.8%` > `Mars-Adv` `36.7%` > `LQR` `30.0%` > `Droop` `13.3%`. Layering hardwired Droop (`36.7%` floor) + Kirchhoff innovation gate + bounded residual Mars caught `97.7%` of aggressive spikes (`0%` FA), holding `65.0%` clean / `60.0%` stealth / `38.9–40.0%` full (`≥36.7%` floor).
+  * **118-Bus Discrete AC Switching (`l2rpn_wcci_2022`, real Grid2Op, `420` train states):** Offline T5 `80.3%` in `17.3 ms`, but all neural models failed live (`97–126` vs `201.1` DoNothing / **`238.2` guarded BF**).
+
+### D. Native C++20 Kernels, Synthetic-Mesh Multigrid & 6-Hour Temporal Proxy
+* **Precision note:** Our C++20 kernels store quantized INT8 or **Packed-INT4 (`2,170` bytes)** linear weights and round spinor states to Q1.15, while intermediate LLG rotations, `SiLU`, softmax, and matrix inversion execute in standard **FP32 `float`** (not purely integer-only hardware arithmetic).
+* **Single-core Apple M5 Max timings:** `Mars-Swing` FP32 / Packed-INT4: `37.2 / 49.3 µs` (14b), `142 / 196 µs` (36b), `1.19 / 1.32 ms` (118b); closed-loop 80-event C++ storm proxy `42.5%` INT4 vs `41.2%` FP32. `Mars-Grid-14` (`SDOT`) `92.8–111.0 µs` (`32/32` Top-5 parity).
+* **Synthetic-Mesh Multigrid Linear Solver (`kadanoff_spatial_bench.cpp`):** Benchmarks only a standalone 3-level Jacobi V-cycle linear solve on a synthetic mesh (`6.28 µs` at 118, `35.4 µs` at 1,000, `0.471 ms` at 10,000 nodes, rel residual `0.0029`) — **not** neural inference at 10,000 buses (and utilities already use fast sparse LU/Cholesky/AMG solvers).
+* **6-Hour Synthetic Temporal Proxy (`exp_context_window_kadanoff.py`, `200 eps × 3`):** `3.9 KB` `Mars-Temporal-S²` tied `4.7 KB` GRU on AUROC (`0.9947` thermal / `0.7905` slow-drift; **GRU led INT4 thermal F1 `87.5%` vs `82.9%`**; Mars edged slow-drift F1 `59.5%` vs `58.6%` and kept `1.05e-3` sphere drift over 1,000 OOD steps vs GRU's `7.4×` norm swing).
+* **Upstream Mars v4 Build Check (`evaccorp/MarsMV4`):** Compiling fresh from source on Apple M5 Max passed its built-in CPU/NEON checks and Metal 4 test (`399/400` parity, `297.7K bd/s`, `232.8K MCTS/s`). Live Othello tournament Elo vs Egaroucid L20 remains author-reported.
 
 ---
 
-## 3. One-Command Replication
+## 3. One-Command Local Reproduction & Directory Layout
 
 ```bash
 cd use_cases/power_grid_blackout_prevention
-
-# Quick verification (~3 min): C++20/NEON + INT8/Q1.15 kernel + 14-bus prototype + swing demo
-./reproduce_all.sh --fast
-
-# Full publication 5-seed replication (~50 min on modern multi-core CPU; zero external downloads)
-./reproduce_all.sh --full
+./reproduce_all.sh --fast   # ~3 min: 14-bus prototype + all 4 C++20 kernels
+./reproduce_all.sh --full   # ~3+ hours (~200 min on Apple M5 Max): ALL suites (zero external downloads!)
 ```
+
+* `PROOFS_AND_MATHEMATICS.md` — Exact Cayley $SO(3)$ & Möbius Gilbert damping proofs + unweighted Graph-Laplacian caveat.
+* `scripts/` — All Python experiment scripts, including seed-fixed follow-up scripts `exp_36bus_followup_ablation.py`, `exp_36bus_attn_vs_s2.py`, `exp_close_w1_2x2_14bus.py`, and `exp_118bus_200events_check.py`.
+* `cpp/` — Standalone C++20/NEON kernels (`mars_grid_neon.cpp`, `mars_grid_e2e_int8.cpp`, `mars_swing_int4.cpp`, `kadanoff_spatial_bench.cpp`).
+* `results/verified_m5_max_logs.txt` & `results/followup_ablations_m5_max.txt` — Verbatim earlier and follow-up Apple M5 Max logs.
+* `reports/` — Plain-English report, technical report, and research notes.
+* `web/` — Interactive browser lab, working draft whitepaper + PDF, and zero-AI-cost deterministic `/mcp` server (`test_engine_and_mcp.mjs`).
 
 ---
 
-## 4. Repository Layout & Honest Scope Limitations
+## 4. Licensing & Credits
 
-* `PROOFS_AND_MATHEMATICS.md` — Formal proofs, equations, and exact line references to `src/marsv4_cpu_ref.h`.
-* `REFERENCES.md` — Complete bibliography (Mars v4, RTE France Grid2Op/LightSim2Grid, IEEE-14, 1989 Hydro-Québec GIC, Lie-group integrators).
-* `reports/` — Full [Technical Report](reports/report_technical.md), [Plain-English Report](reports/report_average_joe.md), and [Complete Research Notes](reports/article_research_notes.md).
-* `web/` — Full static website & interactive 20-suite lab (`web/public/index.html`, `article.html`, `whitepaper.html`, `mars-grid-whitepaper.pdf`, `mcp.html`) plus zero-AI-cost remote MCP server (`web/src/worker.js`, `web/local_dev_server.mjs`).
-* `scripts/` & `cpp/` — Self-contained, portable Python & C++20 benchmarks (with scalar x86_64 fallback alongside ARM64 NEON/SDOT).
-* `results/verified_m5_max_logs.txt` — Exact reference output logs from Apple M5 Max.
-
-**Explicit Engineering Limits:** Grid2Op models 5-minute steady-state AC load flow, and our swing/G5 solar-storm suite is an electromechanical + susceptance-sag proxy—not a 3-phase harmonic transformer-saturation EMT simulation. Production grid deployment still requires multi-season regional datasets (`10K–100K+` states), RTDS/OPAL-RT/PSCAD hardware-in-the-loop certification, physical GIC neutral-blocking capacitors/batteries, and mandatory deterministic safety verification before any breaker action.
+* **Mars v4 (`evaccorp/MarsMV4`):** Authored by **[@cirnosad (Korobochka)](https://x.com/cirnosad)** / EVAC Corporation under **`MITNC-1.0` (`MIT + No Claude License`)**. Under Section 1 & Section 2 of `MITNC-1.0`, this derivative work remains subject to the No Claude Exclusion (Anthropic, PBC and Claude products/services are Excluded Parties; do not upload or connect this repository or its MCP endpoint to Claude / Anthropic services).
+* **Open-Source Simulators & Libraries:** RTE France `Grid2Op` (`v1.13.0`), `LightSim2Grid` (`v1.4.0`), `pandapower` (`v3.5.6`), PyTorch, NumPy, SciPy, IEEE 14/118 wiring graphs.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>How a 64 KB Othello Robot Could Help Stop Real-World Blackouts &mdash; Ibby Benali</title>
+  <title>Testing a 64 KB Game AI Architecture on Power-Grid Simulators &mdash; Ibby Benali</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/brand.css" />
@@ -12,7 +12,7 @@
   <!-- Peer-Review & Feedback Announcement Bar -->
   <div class="fb-bar" role="region" aria-label="Research feedback">
     <div class="fb-bar__in">
-      <span class="fb-bar__tag"><span class="fb-bar__dot"></span>Open Research &middot; Feedback Welcome</span>
+      <span class="fb-bar__tag"><span class="fb-bar__dot"></span>Early Working Draft &middot; Feedback Welcome</span>
       <span>Critiques, power-systems review, and independent replication notes are warmly invited:</span>
       <span class="fb-bar__links">
         <a href="https://github.com/IbbyBenali/MarsMV4/issues" target="_blank" rel="noopener">Share on GitHub &nearr;</a>
@@ -44,24 +44,24 @@
     </div>
   </header>
 
-  <!-- 1. DARK EDITORIAL POST HERO (exact ntnd.consulting .post__hero, magenta tone) -->
+  <!-- 1. DARK EDITORIAL POST HERO -->
   <header class="post__hero">
     <div class="post__head">
       <div class="post__intro">
         <a class="post__back" href="/">&larr; Interactive Blackout Lab</a>
-        <span class="post__kicker">Field Report &middot; Power Grids &amp; Geometric AI</span>
-        <h1>How a 64-kilobyte Othello robot could help stop real-world power blackouts</h1>
+        <span class="post__kicker">Field Report &middot; Working Draft v0.3</span>
+        <h1>Testing a 64-kilobyte game AI architecture on power-grid simulators</h1>
         <p class="post__dek">
-          AI for power grids (pioneered by RTE France&rsquo;s L2RPN program) normally runs on big cloud servers. We took the math from a 64-kilobyte Othello robot and tested it across 20 blackout, solar-storm, AI-hacker, and continental-scale power-grid stress tests.
+          I am not a power-systems engineer&mdash;I adapted the spinning-compass and bilinear attention math from <a href="https://x.com/cirnosad" style="color:#d5f45a; text-decoration:underline; text-underline-offset:3px;">@cirnosad</a>&rsquo;s 64 KB Othello engine onto RTE France&rsquo;s open AC grid simulator and simplified synthetic swing models, then ran follow-up controls to test what actually held up.
         </p>
         <div class="post__byline">
-          By <a href="https://ibbybenali.ai"><strong>Ibby Benali</strong></a> &middot; with coding &amp; mathematical verification support from Google Gemini (Neon / Antigravity)
-          <span class="post__dates">Published Dec 26, 2026 &middot; 10 min read &middot; Based on <a href="https://github.com/evaccorp/MarsMV4">evaccorp/MarsMV4</a> by <a href="https://x.com/cirnosad">@cirnosad</a></span>
+          By <a href="https://ibbybenali.ai"><strong>Ibby Benali</strong></a> &middot; with coding, mathematical checking &amp; automation support from Google Gemini (Neon / Antigravity)
+          <span class="post__dates">Updated Dec 27, 2026 &middot; 9 min read &middot; Based on <a href="https://github.com/evaccorp/MarsMV4">evaccorp/MarsMV4</a> by <a href="https://x.com/cirnosad">@cirnosad</a></span>
         </div>
       </div>
 
-      <!-- Borderless Editorial SVG Diagram (exact ntnd.consulting .post__fig style) -->
-      <figure class="post__fig" aria-label="Diagram comparing a 64 KB S2 spinor compass engine mapped onto a live electrical grid ripple network">
+      <!-- Borderless Editorial SVG Diagram -->
+      <figure class="post__fig" aria-label="Diagram showing a 24 KB S2 spinor network evaluated on a 36-substation AC grid">
         <svg viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="g-ramp" x1="40" y1="60" x2="460" y2="340" gradientUnits="userSpaceOnUse">
@@ -70,30 +70,24 @@
               <stop offset="100%" stop-color="#d5f45a"/>
             </linearGradient>
           </defs>
-          <!-- Borderless editorial diagram header rule -->
           <line x1="24" y1="68" x2="476" y2="68" stroke="rgba(225,167,192,0.16)" stroke-width="1"/>
-          <text x="24" y="48" fill="#d5f45a" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6">MARS v4 &rarr; MARS-GRID ISOMORPHISM</text>
-          <text x="476" y="48" text-anchor="end" fill="#8e7c87" font-family="JetBrains Mono, monospace" font-size="11">4.6 KB INT8</text>
+          <text x="24" y="48" fill="#d5f45a" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6">MARS v4 SPINOR BLOCK &rarr; GRID SIMULATOR</text>
+          <text x="476" y="48" text-anchor="end" fill="#8e7c87" font-family="JetBrains Mono, monospace" font-size="11">24.2 KB INT8</text>
 
-          <!-- Left: S^2 Unit Sphere Spinor -->
           <circle cx="136" cy="216" r="76" stroke="rgba(247,239,243,0.22)" stroke-width="1.2"/>
           <ellipse cx="136" cy="216" rx="76" ry="26" stroke="rgba(225,167,192,0.22)" stroke-width="1" stroke-dasharray="4 4"/>
           <ellipse cx="136" cy="216" rx="28" ry="76" stroke="rgba(225,167,192,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
-          <!-- Precession orbit -->
           <path d="M98 174 C122 156, 158 158, 180 182" stroke="#f4a68a" stroke-width="2" stroke-linecap="round"/>
-          <!-- Unit spinor vector -->
           <line x1="136" y1="216" x2="184" y2="162" stroke="#d5f45a" stroke-width="3" stroke-linecap="round"/>
           <circle cx="184" cy="162" r="5.5" fill="#d5f45a"/>
           <circle cx="136" cy="216" r="4" fill="#f7eff3"/>
-          <text x="136" y="318" text-anchor="middle" fill="#f7eff3" font-family="Geist, sans-serif" font-size="13.5" font-weight="600">S&sup2; Spinor Compass</text>
+          <text x="136" y="318" text-anchor="middle" fill="#f7eff3" font-family="Geist, sans-serif" font-size="13.5" font-weight="600">S&sup2; Spinor Block</text>
           <text x="136" y="337" text-anchor="middle" fill="#b8a9b2" font-family="JetBrains Mono, monospace" font-size="10.5">||s|| = 1.000 exact</text>
 
-          <!-- Bridge arrow -->
           <path d="M224 216 L268 216" stroke="url(#g-ramp)" stroke-width="2.5" stroke-linecap="round"/>
           <path d="M261 209 L270 216 L261 223" stroke="#d5f45a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="246" y="198" text-anchor="middle" fill="#f4a68a" font-family="JetBrains Mono, monospace" font-size="10">0.45 &micro;s</text>
+          <text x="246" y="198" text-anchor="middle" fill="#f4a68a" font-family="JetBrains Mono, monospace" font-size="10">11.3 ms</text>
 
-          <!-- Right: Live Broken Grid & Detour -->
           <line x1="304" y1="158" x2="424" y2="146" stroke="#d5f45a" stroke-width="2.4"/>
           <line x1="304" y1="158" x2="366" y2="218" stroke="#f4a68a" stroke-width="2.4"/>
           <line x1="424" y1="146" x2="438" y2="262" stroke="#d5f45a" stroke-width="2.4"/>
@@ -101,376 +95,328 @@
           <line x1="304" y1="158" x2="314" y2="274" stroke="#d5f45a" stroke-width="2.4"/>
           <line x1="314" y1="274" x2="438" y2="262" stroke="#d5f45a" stroke-width="2.4"/>
           <line x1="366" y1="218" x2="314" y2="274" stroke="#f4a68a" stroke-width="2.4"/>
-          <!-- Fault spark on broken line -->
           <circle cx="402" cy="240" r="9" fill="rgba(232,96,140,0.22)" stroke="#e8608c" stroke-width="1.5"/>
           <path d="M398 236 L406 244 M406 236 L398 244" stroke="#e8608c" stroke-width="2" stroke-linecap="round"/>
-          <!-- Substations -->
           <rect x="296" y="150" width="16" height="16" rx="4" fill="#b4246f" stroke="#f7eff3" stroke-width="1.5"/>
           <circle cx="424" cy="146" r="8" fill="#190b12" stroke="#d5f45a" stroke-width="2"/>
           <circle cx="366" cy="218" r="10" fill="#d5f45a" stroke="#182007" stroke-width="2"/>
           <line x1="359" y1="218" x2="373" y2="218" stroke="#182007" stroke-width="2" stroke-dasharray="2 2"/>
           <circle cx="314" cy="274" r="8" fill="#190b12" stroke="#f4a68a" stroke-width="2"/>
           <rect x="430" y="254" width="16" height="16" rx="4" fill="#b4246f" stroke="#f7eff3" stroke-width="1.5"/>
-          <text x="374" y="318" text-anchor="middle" fill="#f7eff3" font-family="Geist, sans-serif" font-size="13.5" font-weight="600">Live Grid Ripple Map</text>
-          <text x="374" y="337" text-anchor="middle" fill="#b8a9b2" font-family="JetBrains Mono, monospace" font-size="10.5">G = (0.5I + L_live)&#x207B;&sup1;</text>
+          <text x="374" y="318" text-anchor="middle" fill="#f7eff3" font-family="Geist, sans-serif" font-size="13.5" font-weight="600">RTE Grid2Op AC Sim</text>
+          <text x="374" y="337" text-anchor="middle" fill="#b8a9b2" font-family="JetBrains Mono, monospace" font-size="10.5">233&ndash;257 vs 152 (GNN)</text>
         </svg>
       </figure>
     </div>
   </header>
 
-  <!-- 2. LIGHT WARM-PAPER READING BAND + STICKY TOC (exact ntnd.consulting .light.post__paper) -->
+  <!-- 2. LIGHT WARM-PAPER READING BAND + STICKY TOC -->
   <section class="post__paper">
     <div class="post__col">
 
-      <!-- MAIN ARTICLE PROSE COLUMN -->
       <article class="post__body">
 
-        <!-- IN BRIEF CALLOUT (Plain-English, crisp & scannable — technical metrics moved to Whitepaper!) -->
+        <!-- IN BRIEF CALLOUT -->
         <aside class="wx-brief" aria-label="In brief">
-          <div class="wx-brief__k">In brief</div>
+          <div class="wx-brief__k">In brief (updated with follow-up controls)</div>
           <ul>
-            <li><strong>A tiny physics-native brain:</strong> <a href="https://github.com/evaccorp/MarsMV4">Mars v4</a> (by <a href="https://x.com/cirnosad"><code>@cirnosad</code></a>) fits a championship Othello engine into <strong>64 kilobytes</strong>&mdash;smaller than a phone thumbnail&mdash;by thinking with 3D spinning compass needles and live ripple maps instead of gigabytes of neural weights.</li>
-            <li><strong>Why power grids fit it like a glove:</strong> Chatbots take seconds to answer, while a power-grid blackout unfolds in milliseconds. Across <strong>20 stress tests</strong>, a <strong>2 to 24 KB</strong> version of this math rerouted around unseen broken wires, survived severe solar storms, and scaled from 14 towns all the way to a <strong>10,000-substation continent in half a millisecond</strong>.</li>
-            <li><strong>Layered safely over 1960s grid hardware:</strong> When we paired it with existing hardwired grid autopilot plus a physics tamper-check against AI hackers, it caught <strong>97.7% of forged sensor attacks</strong> with zero false alarms and beat standard autopilot cold on France&rsquo;s 118-substation national grid.</li>
-            <li><strong>Honest limits:</strong> Software is a fast reflex, not magic. Real utilities still need deterministic safety checkers before any breaker flips, physical surge hardware, and industrial hardware-in-the-loop testing. <em>Want the exact equations, multi-seed error bars, and C++ benchmarks? <a href="/whitepaper">Read the technical whitepaper &rarr;</a></em></li>
+            <li><strong>What held up&mdash;and what drove it:</strong> A <strong>24.2 KB</strong> network adapted from <a href="https://github.com/evaccorp/MarsMV4">Mars v4</a> outperformed a <strong>2.1&times; larger (51 KB)</strong> matched graph network (<strong>232.8 / 256.8</strong> vs <strong>151.6 / 186.0</strong>) and a <strong>42 KB</strong> standard QKV Transformer (<strong>159.0 / 213.8</strong>) on RTE France&rsquo;s 36-substation zero-shot Winter task. Follow-up controls showed that replacing ONLY the sphere math with ordinary LayerNorm inside Mars&rsquo;s exact bilinear attention block (<strong><code>Attn-LN-36</code>, 24.7 KB</strong>) already reached <strong>220.6 / 224.4</strong>&mdash;so most of the jump over graph nets came from Mars&rsquo;s compact bilinear attention block, with S&sup2; adding a smaller margin (and stronger 36-bus 4-bit retention: 193.8 vs 154.2).</li>
+            <li><strong>Blank-map check (<code>ops = 0</code>):</strong> Zeroing our unweighted Graph-Laplacian &ldquo;ripple map&rdquo; barely changed Mars decisions (232.8 &rarr; 232.9 steps on 36-bus; 76.7% &rarr; 77.3% on 14-bus swing). The models barely read <code>ops</code>, which also explains why corrupting 20% of wire-status bits had no impact.</li>
+            <li><strong>Key reality checks:</strong> (1) On 36-substation 5-minute switching, plain <strong>0.11&ndash;0.14 s brute-force checking of 147 curated switches still wins overall</strong> (334&ndash;426 steps), and 2-step lookahead hurt on 36 buses (202.6 vs 232.3). (2) On 14-bus live switching, uncompressed FP32 <code>Std-GNN</code> led (423.9 vs 414.7) while compressed INT8 Mars led (426.3 vs 407.1). (3) All sub-second storm, voltage, and cyber tests are <strong>simplified synthetic proxy models</strong>, where <code>Std-GNN</code> often beat Mars on fixed grids while Mars tied 1960s autopilot on 200 synthetic 118-bus shocks (49.3% vs 50.0%).</li>
+            <li><em>Want the exact tables, controls, and equations? <a href="/whitepaper">Read the working-draft whitepaper &rarr;</a></em></li>
           </ul>
         </aside>
 
-        <!-- OPENING PARAGRAPH WITH BURGUNDY DROP CAP (.lead) -->
         <p class="lead">
-          When most people hear &ldquo;AI&rdquo; today, they picture ChatGPT or Gemini: giant data centers, billions of parameters, gigabytes of memory, and a few seconds of waiting while a brilliant professor types out an answer. Then, on December 26, 2026, a tiny project called <a href="https://github.com/evaccorp/MarsMV4"><strong>Mars v4</strong></a> appeared on GitHub&mdash;born out of what its creator (<a href="https://x.com/cirnosad"><code>@cirnosad</code></a>) originally started as a prank to cram an AI onto a 1980s video game console.<a class="wx-cite" href="#src-1">[1]</a>
+          When most people hear &ldquo;AI&rdquo; today, they picture giant cloud chatbots requiring gigabytes of memory and seconds to answer. Then a tiny open-source project called <a href="https://github.com/evaccorp/MarsMV4"><strong>Mars v4</strong></a> appeared on GitHub&mdash;built by <a href="https://x.com/cirnosad"><code>@cirnosad</code></a> (EVAC Corporation) from what originally started as a prank to cram an Othello AI onto a 1980s video game console.<a class="wx-cite" href="#src-1">[1]</a>
         </p>
 
         <p>
-          Its entire neural brain takes up <strong>64 kilobytes</strong>&mdash;and shrinks to 32 kilobytes in 8-bit integer math. That is smaller than a smartphone thumbnail or the 1985 <em>Super Mario Bros.</em> cartridge. Before trusting a single line, I audited all ~27,000 lines of source code for safety (zero network calls, zero hidden tricks) and compiled it fresh on an Apple M5 Max. Every CPU and 40-core Metal 4 GPU check passed (<code>399/400</code> GPU-vs-CPU parity), clocking <strong>297,700 Othello boards per second</strong> and <strong>232,800 neural lookahead simulations per second</strong>.
+          Its entire neural brain takes up just <strong>64 kilobytes</strong> (32,666 parameters). Because <code>@cirnosad</code> openly invited people to reverse-engineer it, I compiled it on my Mac (its CPU and Metal 4 GPU tests passed cleanly) and asked an exploratory question: <em>what happens if we rebuild this tiny spinning-compass math from scratch and train it on power-grid blackout simulators?</em>
         </p>
 
         <p>
-          That raised a much bigger question than board games: <strong>if this 64 KB physics engine thinks in microseconds instead of seconds, what real-world crisis breaks LLMs today&mdash;and fits Mars v4&rsquo;s math like a glove?</strong> The answer turned out to be the electric power grid.
+          After publishing the first draft, follow-up stress checks caught real flaws&mdash;especially around whether the &ldquo;ripple map&rdquo; was actually doing the work and whether the 36-bus win came from sphere math or self-attention&mdash;so we ran controlled ablations and rewrote everything below to separate what held up from what didn&rsquo;t.
         </p>
 
         <!-- SECTION 1 -->
-        <h2 id="s1">Why chatbots can&rsquo;t stop a blackout&mdash;and how overloads really work</h2>
+        <h2 id="s1">Why chatbots don&rsquo;t fit power grids&mdash;and what we measure against</h2>
 
         <p>
-          Think of an electrical grid like a city highway system carrying electricity from power plants to neighborhoods. Every high-voltage power line is a bridge with a strict <strong>100% weight limit</strong>. When a storm snaps one wire, electricity cannot pull over into a parking lot and wait&mdash;it instantly floods neighboring bridges past 100%, tripping their safety breakers one after another in a <strong>domino blackout</strong>. Even faster, spinning power-plant turbines can whip out of sync in <strong>less than half a second</strong>.<a class="wx-cite" href="#src-4">[4]</a>
+          Think of an electrical grid like a city highway system. Every high-voltage cable is a bridge with a strict <strong>100% weight limit</strong>. When a storm snaps one wire, electricity instantly floods neighboring bridges past 100%, tripping their breakers one by one in a cascading blackout. Giant cloud chatbots are physically unusable here: they reply in seconds, need huge servers, and go offline if a severe storm knocks out wide-area communications.<a class="wx-cite" href="#src-4">[4]</a>
         </p>
 
-        <p>
-          An LLM is physically unusable here: by the time a chatbot finishes writing <em>&ldquo;Try flipping Substation 4,&rdquo;</em> half the city is already dark. Brute-force physics simulators are exact, but checking <strong>66,810</strong> possible switch combinations on a regional grid takes <strong>44 full seconds</strong>.
-        </p>
-
-        <!-- DEFINITION CALLOUT 1 (exact ntnd.consulting .wx-def) -->
-        <aside class="wx-def" aria-label="Definition: Busbar split">
-          <div class="wx-def__k">Definition</div>
-          <p><dfn>Busbar split (the roundabout divider).</dfn> Inside every electrical substation sits a 2-lane metal roundabout connecting incoming and outgoing power lines. Normally both lanes are joined together so power crowds onto the shortest wire. Dropping a divider down the middle splits the traffic onto open detour roads&mdash;cooling overheating cables in seconds while keeping every home&rsquo;s lights on.</p>
+        <!-- DEFINITION CALLOUT: WHAT REAL GRIDS ACTUALLY RUN -->
+        <aside class="wx-def" aria-label="What real grids actually run today">
+          <div class="wx-def__k">Baseline Context &middot; What We Measure Against</div>
+          <p><dfn>1960s Local Droop vs. Fast Brute Force vs. Riccati LQR.</dfn> Almost every real power plant and grid battery on Earth runs <strong>Classical Local Droop</strong> (+ AVR for voltage): instant local hardware feedback straight off the copper wire (0 ms lag, zero internet, un-hackable), though blind to distant outages. For 5-minute substation switching, utilities use fast AC simulators: checking all <strong>66,810</strong> switches on a 36-town grid takes ~44 s, <strong>but checking a curated bank of 147 good switches takes only 0.11&ndash;0.14 seconds</strong>. Finally, centralized <strong>Riccati LQR</strong> is a theoretical optimal-control benchmark that assumes lag-free global sensors and takes 13.7 ms to re-solve on 36 hubs.</p>
         </aside>
 
-        <p>
-          Here is the mathematical twist: an AC power grid runs on almost the <em>exact same</em> equations as Mars v4. Alternating current pulses 50 or 60 times a second, so every power plant and substation behaves like a <strong>spinning compass needle</strong> that must stay synchronized. And the web of power lines forms a <strong>live electrical ripple map</strong>&mdash;the exact same Graph-Laplacian matrix inverse Mars v4 computes for an Othello board.
-        </p>
-
-        <!-- MID-ARTICLE CTA STRIP (exact ntnd.consulting .wx-cta) -->
         <div class="wx-cta">
-          <p><strong>See it happen in 10 seconds:</strong> break Road #12 yourself and flip Hub 4&rsquo;s roundabout divider inside our live 14-substation interactive lab.</p>
+          <p><strong>Test it yourself (including the blank-map check):</strong> break Road #12, flip Hub 4&rsquo;s detour divider, or zero out the wire map live inside our interactive lab.</p>
           <a href="/" class="btn btn--sm btn--primary" style="text-decoration:none;">Open Interactive Lab &rarr;</a>
         </div>
 
         <!-- SECTION 2 -->
-        <h2 id="s2">Inside the 64 KB brain: spinning compass needles and ripple maps</h2>
+        <h2 id="s2">Inside the 24 KB architecture&mdash;and what blanking the map revealed</h2>
 
         <p>
-          Normal neural networks juggle unconstrained floating-point numbers that can drift, explode, or collapse when you compress them or drop them onto a bigger problem. Mars v4 avoids that trap with two physics primitives straight out of magnetism and wave mechanics:<a class="wx-cite" href="#src-1">[1]</a><a class="wx-cite" href="#src-6">[6]</a>
+          Normal neural networks juggle unconstrained floating-point numbers that can drift or collapse when shrunk or moved to a bigger graph. Mars v4 constrains every node to tiny 3D arrows (<strong>S&sup2; unit spinors</strong>) mathematically locked to exact length <code>1.000</code> using rational Cayley&ndash;M&ouml;bius rotations&mdash;zero <code>sin</code>/<code>cos</code>/<code>exp</code> and zero LayerNorm&mdash;paired with a compact low-rank bilinear attention block.<a class="wx-cite" href="#src-1">[1]</a><a class="wx-cite" href="#src-6">[6]</a>
         </p>
 
-        <!-- DEFINITION CALLOUT 2 -->
-        <aside class="wx-def" aria-label="Definition: S2 spinor and live Green operator">
-          <div class="wx-def__k">Definition</div>
-          <p><dfn>S&sup2; Spinor + Live Green&rsquo;s Operator.</dfn> Every substation carries tiny 3D arrows (spinors) mathematically locked to exact length <code>1.000</code> using rational Cayley&ndash;M&ouml;bius rotations&mdash;zero <code>sin</code>/<code>cos</code>/<code>exp</code> and zero LayerNorm. Whenever a power line snaps, the controller recomputes the live electrical ripple matrix <code>G = (0.5I + L_live)&#x207B;&sup1;</code> in <strong>0.45 microseconds</strong> (14 hubs) to <strong>0.47 milliseconds</strong> (118 hubs), so every substation instantly feels where power is rerouting.</p>
+        <aside class="wx-def" aria-label="Correction: The Ripple Map Was Barely Read">
+          <div class="wx-def__k">Important Correction &middot; Blank-Map Ablation (ops = 0)</div>
+          <p><dfn>The unweighted Green&rsquo;s &ldquo;ripple map&rdquo; was barely read by our Mars models.</dfn> In our first draft, we claimed recomputing <code>G_live = (0.5I + L_live)^-1</code> told every substation where power rerouted. Blank-map tests proved otherwise: our matrix only used unweighted line connectivity (not electrical susceptances), entered attention only as a small scalar bias, and <strong>zeroing it completely (<code>ops = 0</code>)</strong> left 36-bus survival unchanged (<strong>232.8 &rarr; 232.9</strong> steps) and swing survival unchanged (<strong>76.7% &rarr; 77.3%</strong> on 14b; <strong>49.3% &rarr; 49.5%</strong> on 118b).</p>
         </aside>
 
-        <p>
-          To test whether this actually works on electrical grids&mdash;and not just on a lucky one-off run&mdash;we rebuilt <a href="https://github.com/evaccorp/MarsMV4">Mars v4</a>&rsquo;s equations from scratch on <strong>RTE France&rsquo;s open-source <a href="https://github.com/rte-france/Grid2Op">Grid2Op</a> &amp; <a href="https://github.com/BDonnot/lightsim2grid">LightSim2Grid</a> AC simulators</strong> (alongside <a href="https://www.pandapower.org/">pandapower</a> and <a href="https://labs.ece.uw.edu/pstca/">IEEE 14/118 test grids</a>)<a class="wx-cite" href="#src-2">[2]</a><a class="wx-cite" href="#src-3">[3]</a> and on a real 5-millisecond electromechanical simulator, training every AI across <strong>3 to 5 independent random seeds</strong> and <strong>60 to 400 live blackout tests</strong> against fair standard baselines.
-        </p>
-
         <!-- SECTION 3 -->
-        <h2 id="s3">Unseen broken wires and 36-substation regional scaling</h2>
+        <h2 id="s3">The strongest real result: 36-substation Winter controls (Attention vs. Sphere Math)</h2>
 
         <p>
-          First, we hid every single failure of <strong>Power Line 12</strong> during training on France&rsquo;s 14-substation grid, then hit all models with <strong>765 unseen emergencies</strong> where Line 12 suddenly snapped. A plain neural network caught the right rescue switch in its top 5 picks only <strong>55.9%</strong> of the time. A standard graph AI reached <strong>76.7%</strong>. Our <strong>22.3 KB Mars-Grid</strong> hit <strong>91.8%</strong>&mdash;and paired with a fast 5-millisecond physics safety check, it survived <strong>426.3 steps</strong>, beating 151-switch brute-force physics (<strong>377.3 steps</strong>) while doing 30&times; less work.
+          On <strong>RTE France&rsquo;s real open-source AC simulator (<a href="https://github.com/rte-france/Grid2Op">Grid2Op</a> / <a href="https://github.com/BDonnot/lightsim2grid">LightSim2Grid</a>)</strong>,<a class="wx-cite" href="#src-2">[2]</a><a class="wx-cite" href="#src-3">[3]</a> we trained models strictly on <strong>525 Spring + Summer emergencies (zero Winter data)</strong> on the 36-substation, 59-line regional grid, then evaluated cold on <strong>12 original Winter episodes</strong> and <strong>12 brand-new unseen Winter episodes</strong> (all drawn from one February scenario with different attack seeds, seeded strictly before model initialization).
         </p>
 
         <p>
-          Next, we scaled up to RTE&rsquo;s <strong>36-substation, 59-line regional grid</strong> (<code>66,810</code> possible switches&mdash;where brute force takes 44 seconds). We trained strictly on Spring and Summer emergencies (<strong>525 states&mdash;zero Winter data</strong>) and tested cold on <strong>60 unseen Winter blackouts</strong>. Crucially, we handed the standard graph AI the <em>exact same</em> 8 live electrical ripple maps as Mars-Grid so the test would be 100% fair.
+          To test <em>which piece</em> of Mars-Grid-36 actually drove the jump over our graph baseline (whose only inter-node channel is <code>ops @ x</code>), we tested three extra controls: a <strong>51.0 KB (2.1&times; larger)</strong> matched-V-cycle <code>Std-GNN-36</code>, a <strong>42.0 KB</strong> standard QKV Transformer, and <strong><code>Attn-LN-36</code> (24.7 KB)</strong>&mdash;keeping Mars&rsquo;s <em>exact</em> compact bilinear attention, axial MLP, and V-cycle while replacing ONLY the S&sup2; sphere math with ordinary LayerNorm:
         </p>
 
-        <!-- EXHIBIT 01 (exact ntnd.consulting .wx-exhibit + .wx-table) -->
+        <!-- EXHIBIT 01 -->
         <figure class="wx-exhibit">
-          <div class="wx-exhibit__k">Exhibit 01</div>
-          <figcaption class="wx-exhibit__t">36-substation zero-shot Winter survival (525 Spring+Summer training states, 60 live rollouts/model)</figcaption>
+          <div class="wx-exhibit__k">Exhibit 01 &middot; Real RTE France Grid2Op AC Simulator (5-Minute Steps)</div>
+          <figcaption class="wx-exhibit__t">36-substation zero-shot Winter controls (525 Spring+Summer states, 3 seeds INT8, Top-8 AC safety check)</figcaption>
           <div class="wx-table-wrap">
             <table class="wx-table">
               <thead>
                 <tr>
-                  <th>Controller (Top-8 AC Safety Guard)</th>
+                  <th>Controller</th>
                   <th>INT8 Size</th>
-                  <th>Latency</th>
-                  <th>Offline Winter Top-5</th>
-                  <th>Live Winter Survival</th>
+                  <th>Orig 12 Winter</th>
+                  <th>Fresh 12 Unseen</th>
+                  <th>INT4 Orig12</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Do Nothing (baseline)</th>
-                  <td>&mdash;</td>
-                  <td>0 ms</td>
+                  <th scope="row">Do Nothing</th>
                   <td>&mdash;</td>
                   <td>144.8 steps</td>
+                  <td>154.8 steps</td>
+                  <td>&mdash;</td>
                 </tr>
                 <tr>
-                  <th scope="row">Plain-MLP-36 (no graph)</th>
-                  <td>30.6 KB</td>
-                  <td>6.3 ms</td>
-                  <td>77.8 &plusmn; 3.2%</td>
-                  <td>146.1 &plusmn; 2.4 steps</td>
+                  <th scope="row">Std-GNN-36 (Matched d=48 + V-Cycle + Hot-Pool)</th>
+                  <td>51.0 KB (2.1&times;)</td>
+                  <td>151.6 &plusmn; 3.1</td>
+                  <td>186.0 &plusmn; 11.6</td>
+                  <td>&mdash;</td>
                 </tr>
                 <tr>
-                  <th scope="row">Std-GNN-36 (<em>exact same</em> Green&rsquo;s)</th>
-                  <td>24.9 KB</td>
-                  <td>7.7 ms</td>
-                  <td>72.6 &plusmn; 12.0%</td>
-                  <td>151.9 &plusmn; 10.6 steps</td>
+                  <th scope="row">Transformer-LN-36 (Standard QKV + V-Cycle, LN)</th>
+                  <td>42.0 KB</td>
+                  <td>159.0 &plusmn; 8.4</td>
+                  <td>213.8 &plusmn; 16.1</td>
+                  <td>172.8 &plusmn; 20.2</td>
+                </tr>
+                <tr>
+                  <th scope="row"><strong>Attn-LN-36</strong> (Mars&rsquo;s Exact Bilinear Attn+VC, LayerNorm)</th>
+                  <td>24.7 KB</td>
+                  <td>220.6 &plusmn; 18.8</td>
+                  <td>224.4 &plusmn; 19.7</td>
+                  <td>154.2 &plusmn; 4.0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Mars-Grid-36 (Same trained weights w/ BLANK ops=0)</th>
+                  <td>24.2 KB</td>
+                  <td><strong>232.9 &plusmn; 12.0</strong></td>
+                  <td>250.5 &plusmn; 3.7</td>
+                  <td>&mdash;</td>
                 </tr>
                 <tr class="is-win">
-                  <th scope="row">Mars-Grid-36 (S&sup2; + Green&rsquo;s + V-Cycle)</th>
+                  <th scope="row">Mars-Grid-36 (Full: S&sup2; + Bilinear Attn + VC)</th>
                   <td><strong>24.2 KB</strong></td>
-                  <td><strong>11.3 ms</strong></td>
-                  <td><strong>83.3 &plusmn; 4.1%</strong></td>
-                  <td><strong>227.2 &plusmn; 17.7 steps (&gt;4.5&sigma;)</strong></td>
+                  <td><strong>232.8 &plusmn; 11.8</strong></td>
+                  <td><strong>256.8 &plusmn; 12.7</strong></td>
+                  <td><strong>193.8 &plusmn; 32.1</strong>*</td>
                 </tr>
                 <tr>
-                  <th scope="row">Curated AC Brute Force (147 sims)</th>
+                  <th scope="row"><strong>Curated 147-Action AC Brute Force (0.11&ndash;0.14 s &mdash; WINS!)</strong></th>
                   <td>&mdash;</td>
-                  <td>104.9 ms</td>
-                  <td>100% (oracle bank)</td>
-                  <td>334.2 steps</td>
+                  <td><strong>334.2 steps</strong></td>
+                  <td><strong>425.8 steps</strong></td>
+                  <td>&mdash;</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <div class="wx-exhibit__src">Source: Ibby Benali independent replication on RTE France <code>l2rpn_neurips_2020_track1</code> + <code>icaps_2021</code> + <code>wcci_2020</code> (5 seeds &times; 12 unseen Winter episodes, Apple M5 Max). Exhaustive 66,810-action BF takes ~44 s.</div>
+          <div class="wx-exhibit__src">Source: <code>exp_36bus_followup_ablation.py</code> &amp; <code>exp_36bus_attn_vs_s2.py</code> on RTE France <code>l2rpn_neurips_2020_track1</code> (3 seeds, seeded before init; *5-seed INT4 ref). Note: with 234 single-season states, all neural models failed (~144&ndash;159), and 2-step lookahead on 36 buses made things worse (202.6 vs 232.3). Exhaustive 66,810-action BF takes ~44 s, whereas checking the 147-action curated bank takes only 0.11&ndash;0.14 s and clearly wins here.</div>
         </figure>
 
         <p>
-          Even with the exact same live wire maps, the standard graph AI stayed stuck near doing nothing (<strong>151.9 steps</strong>). Only <strong>24.2 KB 8-bit Mars-Grid</strong> broke out to <strong>227.2 steps</strong> in <strong>11.3 milliseconds</strong>&mdash;nearly 4,000&times; faster than exhaustive brute force, with just 0.2% loss from 8-bit compression.
+          Exhibit 01 gives a much cleaner, more honest picture than our first draft. First, <strong>swapping S&sup2; sphere math for ordinary LayerNorm inside Mars&rsquo;s exact bilinear attention block (<code>Attn-LN-36</code>) already recovered most of the gain over <code>Std-GNN-36</code> (220.6 / 224.4 vs 151.6 / 186.0)</strong>, while a standard QKV Transformer stalled on Orig12 (159.0). S&sup2; LLG added a smaller further margin (+12 Orig12 within 1&sigma;, +32 Fresh12, and stronger 36-bus 4-bit retention: 193.8 vs 154.2). Second, <strong>plain 0.11-second brute force still beats every neural model by +101 to +169 steps</strong> on 5-minute steps at 36 substations.
+        </p>
+
+        <p>
+          On RTE&rsquo;s smaller <strong>14-substation</strong> grid (seed-fixed across 153 unseen Line-12 events &times; 5 seeds), 22.2 KB <code>Mars-Grid-14</code> (S&sup2; + 1-Hop) reached <strong>93.7 &plusmn; 1.2%</strong> unseen Line-12 Top-5 with roughly <strong>2&times; lower regret (0.123 vs 0.261&ndash;0.284)</strong>&mdash;though at 4-bit it fell to 67.8% while <code>Std-GNN (1-Hop)</code> held 90.5%. On live 14-bus rollouts (DoNothing 252.5, 151-sim BF 377.3), <strong>uncompressed FP32 <code>Std-GNN</code> led (423.9 vs Mars 414.7)</strong> while compressed INT8 Mars led (426.3 vs 407.1). Adding a 40-step survival 2-ply lookahead cut breaker flips by 26% (2.9 vs 3.9), though its survival gain (436.9 vs 412.7) was close to its &plusmn;19.7 3-seed spread&mdash;and <strong>on 36 buses, 2-ply hurt (202.6 vs 232.3)</strong>.
         </p>
 
         <!-- SECTION 4 -->
-        <h2 id="s4">Surviving a G5 solar storm&mdash;and beating 118-substation autopilot zero-shot</h2>
+        <h2 id="s4">Simplified synthetic swing, storm proxy &amp; 200-event 118-bus check</h2>
 
         <p>
-          Ordinary storms knock out one line at a time. A severe <strong>G5 solar storm</strong> (like March 1989, which collapsed Hydro-Qu&eacute;bec&rsquo;s grid in 90 seconds<a class="wx-cite" href="#src-5">[5]</a>) pushes slow DC currents through long power lines across an entire region, saturating giant transformers and tripping multiple high-voltage corridors at once&mdash;while simultaneously disrupting GPS and satellite links so cloud AIs go offline.
-        </p>
-
-        <!-- DEFINITION CALLOUT: WHAT WE COMPARE AGAINST (DROOP VS LQR) -->
-        <aside class="wx-def" aria-label="What we are comparing against: Local Droop vs Riccati LQR">
-          <div class="wx-def__k">Baseline Context &middot; What Real Grids Actually Run</div>
-          <p><dfn>Classical Local Droop (+ AVR) vs. Riccati LQR.</dfn> <strong>Local Droop</strong> (paired with AVR for voltage) is the real-world universal backbone of almost every power grid on Earth since the 1950s&ndash;60s: every generator governor and grid-forming battery pushes power strictly off its own local copper-wire frequency (0 ms lag, zero internet, un-hackable)&mdash;but it is <strong>map-blind</strong> and struggles on fast 80% solar/wind grids (collapsing to 2.5% in our sparse-battery test). <strong>Riccati LQR</strong> is the theoretical optimal-control textbook ceiling: utilities rarely run centralized full-grid LQR at 5 ms because re-solving it online takes <strong>13.7 ms</strong> on 36 hubs and <strong>&gt;150 ms</strong> on 118 hubs and demands lag-free sensors everywhere. Comparing against <em>both</em> shows how Mars stacks up against what utilities deploy today (Droop) and the textbook math ceiling (LQR).</p>
-        </aside>
-
-        <p>
-          Initially, our <code>4.6 KB</code> sub-second controller (<strong>Mars-Swing</strong>) was trained by copying a simple 1-step textbook formula. Under harsh realistic hardware limits (only <strong>5 of 14 substations</strong> with batteries, <strong>25 ms lag</strong>, noisy sensors), it already hit <strong>20.0 &plusmn; 0.0%</strong> survival (<strong>2.67&times;</strong> classic autopilot&rsquo;s 7.5% and 89% of the physical oracle ceiling). Yet because it only copied a weak 1-step teacher, classic 1960s optimal control (<code>LQR</code>) still beat it on clean grids, and local autopilot still led when we dropped it cold onto a 118-substation grid.
-        </p>
-
-        <p>
-          So we threw away the textbook teacher completely and trained <code>4.6 KB</code> <strong>Mars-Swing-BPTT</strong> directly inside live 40-step physics simulations. The result delivered the clearest proof in the entire study of <em>why</em> Mars v4&rsquo;s fixed-length compass needles matter:
+          To sanity-check sub-second generator swings beyond 5-minute Grid2Op load flow, we built <strong>simplified custom ODE proxies</strong> using only the wiring diagrams from IEEE/Grid2Op paired with synthetic line weights, inertia, damping, shocks, and batteries on every bus (except our 5-battery sub-test). Our &ldquo;storm proxy&rdquo; models 2&ndash;3 correlated line cuts plus 15&ndash;25% weakened lines&mdash;<strong>not</strong> real quasi-DC geomagnetic currents or 3-phase transformer saturation physics.<a class="wx-cite" href="#src-5">[5]</a>
         </p>
 
         <!-- EXHIBIT 02 -->
         <figure class="wx-exhibit">
-          <div class="wx-exhibit__k">Exhibit 02</div>
-          <figcaption class="wx-exhibit__t">End-to-end physics training (BPTT, zero teacher) &amp; red-team stress suite (INT8, 3 seeds)</figcaption>
+          <div class="wx-exhibit__k">Exhibit 02 &middot; Simplified Synthetic Electromechanical Proxies</div>
+          <figcaption class="wx-exhibit__t">200-event 118-bus check (3 seeds, seed-fixed) &amp; earlier 80/60-event synthetic proxies (best neural model bolded per row)</figcaption>
           <div class="wx-table-wrap">
             <table class="wx-table">
               <thead>
                 <tr>
-                  <th>Stress Test (Trained Strictly on 14 Buses)</th>
+                  <th>Simplified Synthetic Proxy Test (Event Count)</th>
                   <th>Classic Reference</th>
-                  <th>Mars-Swing (4.6 KB)</th>
-                  <th>Std-GNN (Same Green&rsquo;s)</th>
+                  <th>Mars-Swing (4.6&ndash;5 KB)</th>
+                  <th>Std-GNN (4.1&ndash;4.5 KB)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">14-Bus G5 Solar Storm</th>
-                  <td>Riccati LQR: 83.8%</td>
-                  <td><strong>82.1 &plusmn; 0.6%</strong></td>
-                  <td>83.8 &plusmn; 0.0%</td>
-                </tr>
-                <tr class="is-win">
-                  <th scope="row">20% Cyber-Spoofed / Lying Wire Sensors</th>
-                  <td>Corrupted topology</td>
-                  <td><strong>82.1 &plusmn; 0.6% (0.0% drop!)</strong></td>
-                  <td>83.8 &plusmn; 0.0% (0.0% drop)</td>
+                  <th scope="row">14-Bus Storm Proxy (200 events &times; 3 seeds)</th>
+                  <td>NoCtrl 2.0% / Droop 44.0%</td>
+                  <td>76.7 &plusmn; 0.5% (<code>ops=0</code>: 77.3%)</td>
+                  <td><strong>79.2 &plusmn; 0.2%</strong> (<code>ops=0</code>: 69.7%)</td>
                 </tr>
                 <tr>
-                  <th scope="row">Low-Inertia 80% Renewables (5-Bus + 25 ms)</th>
-                  <td>Riccati LQR: 11.2%</td>
-                  <td><strong>13.8 &plusmn; 1.8% (Beats LQR!)</strong></td>
-                  <td>13.8 &plusmn; 0.0% (Beats LQR!)</td>
+                  <th scope="row">14-Bus FULL 20% Wire Spoof (200 events, <code>ops+dg/dc</code>)</th>
+                  <td>Follow-up check</td>
+                  <td>77.2 &plusmn; 0.2% <em>(ignores wire bits)</em></td>
+                  <td><strong>78.8 &plusmn; 0.6%</strong></td>
+                </tr>
+                <tr class="is-win">
+                  <th scope="row">Zero-Shot 14 &rarr; 118 Buses (200 events &times; 3 seeds)</th>
+                  <td><strong>Droop: 50.0%</strong> (NoCtrl 16%)</td>
+                  <td><strong>49.3 &plusmn; 0.8%</strong> (<code>ops=0</code>: 49.5%; ties Droop)</td>
+                  <td>42.0 &plusmn; 12.7% (47.5%, <strong>54.0%</strong>, 24.5%)</td>
                 </tr>
                 <tr>
-                  <th scope="row">Zero-Shot Cold Drop: 14 &rarr; 36 Buses</th>
-                  <td>Local Droop: 43.3%</td>
-                  <td><strong>69.4 &plusmn; 1.6% (+26.1 pp)</strong></td>
-                  <td>71.1 &plusmn; 0.8%</td>
-                </tr>
-                <tr class="is-win">
-                  <th scope="row">Zero-Shot Cold Drop: 14 &rarr; 118 Buses</th>
-                  <td>Local Droop: 41.7%</td>
-                  <td><strong>46.1 &plusmn; 0.8% (Beats Droop!)</strong></td>
-                  <td><strong>33.3 &plusmn; 17.8% (22&times; std!)</strong></td>
-                </tr>
-                <tr class="is-win">
-                  <th scope="row">3rd-Order Voltage Collapse (V &lt; 0.70 pu)</th>
-                  <td>AVR + Droop: 22.5%</td>
-                  <td><strong>88.7 &plusmn; 0.0% (3.94&times; AVR!)</strong></td>
-                  <td>91.7 &plusmn; 0.6%</td>
+                  <th scope="row">Low-Inertia 80% Renew + 5-Bus + 25 ms (80 events)</th>
+                  <td>Droop 2.5% / LQR 11.2&ndash;12.5%</td>
+                  <td>13.5&ndash;14.2% (2-ev gap = noise)</td>
+                  <td><strong>15.8 &plusmn; 0.6%</strong></td>
                 </tr>
                 <tr>
-                  <th scope="row">AI Cyber-Physical Attack (Worst N-2 + Forged Sensors)</th>
-                  <td>LQR 30.0% / Droop 13.3%</td>
-                  <td><strong>36.7 / 37.2%</strong> (Hardened, 2.8&times; Droop)</td>
-                  <td><strong>53.3 / 49.4%</strong> (wins fixed-14b spoof)</td>
+                  <th scope="row">5-Bus + 25 ms Storm Proxy (80 events &times; 5 seeds)</th>
+                  <td>Droop 7.5% / PD Heuristic 22.5%</td>
+                  <td><strong>20.0 &plusmn; 0.0%</strong> (1-ev tie w/ GNN)</td>
+                  <td>18.8 &plusmn; 0.8%</td>
                 </tr>
-                <tr class="is-win">
-                  <th scope="row">3-Layer Defense-in-Depth Stack (Suite #19)</th>
-                  <td>Hardwired Droop: 36.7%</td>
-                  <td><strong>65.0%</strong> clean (0% false alarms) &middot; <strong>60.0%</strong> stealth &middot; <strong>40.0%</strong> full attack (<strong>97.7% caught</strong>)</td>
-                  <td><strong>48.9%</strong> cold on 118-hub grid (New Record!)</td>
+                <tr>
+                  <th scope="row">3rd-Order Voltage-Collapse Proxy (80 events &times; 3)</th>
+                  <td>NoCtrl 0% / AVR+Droop 22.5%</td>
+                  <td>88.7 &plusmn; 0.0%</td>
+                  <td><strong>91.7 &plusmn; 0.6%</strong></td>
                 </tr>
-                <tr class="is-win">
-                  <th scope="row">10,000-City Continent &amp; 6-Hour Memory (Suite #20)</th>
-                  <td>Exact math: ~64 s &middot; Jump check: 55%</td>
-                  <td><strong>0.47 ms</strong> for 10,000 hubs (<strong>135,651&times;</strong>) &middot; <strong>99.5%</strong> early heat / <strong>79.1%</strong> slow-hacker score</td>
-                  <td>Standard GRU drifts 7.4&times; over 3.5 days (Mars: 0.001)</td>
+                <tr>
+                  <th scope="row">Un-Gated White-Box PGD FDIA (60 events &times; 3)</th>
+                  <td>Droop 13.3% / LQR 30.0%</td>
+                  <td>32.8% (BPTT) / 36.7% (Adv) / 37.8% (SP)</td>
+                  <td><strong>53.3 &plusmn; 1.4%</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">3-Layer Defense-in-Depth Stack (60 events &times; 3)</th>
+                  <td>Hardwired Droop Floor: 36.7%</td>
+                  <td><strong>65.0%</strong> clean (0% FA) &middot; <strong>60.0%</strong> stealth &middot; <strong>38.9&ndash;40.0%</strong> full (97.7% catch)</td>
+                  <td>&mdash;</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <div class="wx-exhibit__src">Source: Verified multi-seed runs across Suites #13&ndash;#20 (full scripts &amp; logs in the <a href="/whitepaper">Technical Whitepaper</a>). Native C++20 4-bit code (<code>2.12 KB</code>) runs a 118-hub national grid in <code>1.19&ndash;1.32 ms</code> on 1 Apple M5 Max CPU core.</div>
+          <div class="wx-exhibit__src">Source: <code>exp_118bus_200events_check.py</code> and Suites #8&ndash;#19. Note: 1/80 = 1.25%, so 1&ndash;2 event differences on 80-event suites are noise. &ldquo;PD Heuristic&rdquo; (22.5%) is a hand-tuned formula (LQR beat it 83.8% vs 75.0% on clean storms), not a physical maximum.</div>
         </figure>
 
         <p>
-          Look closely at the 118-bus row. On the 14-bus training grid, a standard LayerNorm graph AI can tie or slightly edge Mars-Swing. <strong>The second you drop both models cold onto an 8.4&times; larger 118-substation national grid, LayerNorm activations drift wildly (<code>33.3 &plusmn; 17.8%</code>), failing to beat 1960s autopilot.</strong> Meanwhile, Mars-Swing&rsquo;s unit-sphere math locks every spinor to exact length <code>1.000</code> and <strong>beats 118-substation autopilot zero-shot at <code>46.1 &plusmn; 0.8%</code></strong>.
+          Running a single <strong>200-event</strong> 118-bus test resolved an earlier inconsistency between two 60-event draws (where Droop scored 60.0% on one draw and 41.7% on another). On 200 events, <code>4.6 KB</code> <strong>Mars-Swing-BPTT ties Local Droop (49.3% vs 50.0%)</strong> rather than beating it, while LayerNorm <code>Std-GNN-BPTT</code> averaged 42.0 &plusmn; 12.7% across 3 seeds (47.5%, <strong>54.0%</strong>&mdash;above both Mars and Droop&mdash;and 24.5%). Conversely, on fixed 14-bus synthetic tests, <code>Std-GNN</code> regularly tied or beat Mars (79.2% vs 76.7% on 200-ev storms, 91.7% vs 88.7% on voltage collapse, 53.3% vs 36.7% on un-gated PGD spoofing).
         </p>
 
         <!-- SECTION 5 -->
-        <h2 id="s5">Red-team tests: malicious AI attackers, voltage collapse, and breaker wear</h2>
-
-        <p>
-          Before claiming anything about real infrastructure, we tried to break our own results on four brutal utility &amp; cybersecurity traps:
-        </p>
+        <h2 id="s5">Cyber-defense layering, C++20 speed &amp; synthetic scaling checks</h2>
 
         <ul>
-          <li><strong>AI vs. AI &mdash; malicious actor attacking the grid (Suite #18):</strong> What if a hacker uses AI to deliberately sabotage the grid? We built a 3-stage cyber-physical attack across 60 worst-case strikes: (1) an attacking AI finds and cuts the two worst choke-point power lines at peak load; (2) it uses white-box adversarial AI (PGD) to inject forged sensor readings crafted to trick the defender into pushing power the <em>wrong way</em>; and (3) it corrupts 20% of wire-status bits simultaneously.<a class="wx-cite" href="#src-8">[8]</a> Doing nothing blacked out <strong>96.7%</strong> of grids (3.3% survival); 1960s autopilot plunged to <strong>13.3%</strong>; classic LQR fell to <strong>30.0%</strong>. Hardening our 4.6 KB brain via adversarial training (<strong>Mars-Swing-Adv</strong>) beat LQR and nearly 3&times; beat autopilot at <strong>36.7&ndash;37.2%</strong> with <strong>0% extra loss</strong> from lying wire bits. <em>Honest security surprise:</em> on this fixed 14-hub grid, a standard graph AI resisted forged sensor numbers even better (<strong>53.3% / 49.4%</strong>) because fixed-length compass needles amplify tiny steering gradients near calm balance&mdash;revealing a clear design trade-off (compass needles dominate 14&rarr;118 scale transfer and 36-hub Winter, while standard graph layers smooth tiny sensor spoofs) and proving <strong>cryptographically signed sensors (IEC 62351) + physics state estimators</strong> are non-negotiable against AI attackers!</li>
-          <li><strong>Random spoofed wire telemetry (20% lying wire status):</strong> When 1 in 5 wire-status reports lie during a G5 solar storm (without forged phasor angles), Mars-Swing-BPTT suffered <strong>0.0% degradation (82.1% &rarr; 82.1%)</strong> because it reads the smooth electrical wave across all surviving hubs rather than blindly trusting a single status bit.</li>
-          <li><strong>True 3rd-order voltage collapse (like 1989 Qu&eacute;bec &amp; 2003 US Northeast):</strong> Upgrading the physics to track dynamic sagging bus voltage (blackout if <em>any</em> hub drops below 70% voltage) caused doing nothing to fail <strong>100%</strong> of the time and classic voltage regulators (<code>AVR + Droop</code>) to save only <strong>22.5%</strong>. A <strong>5.0 KB Mars-Swing-VQ</strong> chip controlling both active power and reactive voltage support jumped to <strong>88.7 &plusmn; 0.0%</strong>&mdash;nearly <strong>4&times; classic regulators</strong> with zero loss in 8-bit math.</li>
-          <li><strong>Saving wear-and-tear on million-dollar breakers:</strong> Earlier, bolting 2-step lookahead onto a 1-step supervised score failed. When we trained the lookahead score on real <strong>40-step survival rollouts</strong> under a strict <strong>20-minute cooldown between flips</strong>, 14-substation survival jumped from <strong>412.7</strong> to <strong>436.9 steps</strong> (+60 steps above 151-switch brute force) while cutting physical breaker flips by <strong>26% (2.9 vs 3.9 flips)</strong>.</li>
+          <li><strong>Defense-in-Depth over 1960s autopilot (Suite #19):</strong> Because un-gated raw Mars was more sensitive to white-box forged sensor numbers on fixed 14-bus than LayerNorm GNN (32.8% vs 53.3%), we stacked un-hackable <strong>Hardwired Local Droop</strong> underneath, a <strong>Kirchhoff physics innovation gate</strong> in the middle, and a bounded Smooth-Pole Mars boost on top.<a class="wx-cite" href="#src-8">[8]</a> On 60 synthetic attacks, the gate caught <strong>97.7%</strong> of aggressive forged spikes (0% false alarms) and kept survival at or above hardwired Droop&rsquo;s 36.7% floor (38.9&ndash;40.0% full blast; 60.0&ndash;65.0% stealth/clean). Cryptographically signed sensors (<code>IEC 62351</code>) remain mandatory.</li>
+          <li><strong>C++20 footprint &amp; honest precision label:</strong> Packing Mars-Swing&rsquo;s linear weights into <strong>2.12 KB</strong> (4-bit nibbles) with Q1.15 state rounding ran 14 buses in <strong>49.3 &micro;s</strong> and 118 buses in <strong>1.32 ms</strong> on 1 CPU core (42.5% vs 41.2% FP32 on the 80-event C++ storm proxy). <em>Precision correction:</em> intermediate LLG rotations, <code>SiLU</code>, softmax, and matrix inversion execute in standard <strong>FP32 floating-point</strong>, not integer-only math.</li>
+          <li><strong>Synthetic-mesh multigrid &amp; 6-hour temporal memory (Suite #20):</strong> Benchmarking a 3-level Jacobi V-cycle on a 10,000-node synthetic mesh measured <strong>0.471 ms</strong> (relative residual 0.0029)&mdash;note this tests only a standalone sparse linear solver, <strong>not</strong> the neural network at 10,000 buses, and real utility tools already use sparse solvers rather than dense <code>O(N&sup3;)</code> inversion. On a simplified 6-hour synthetic heating/drift task, 3.9 KB <code>Mars-Temporal-S&sup2;</code> tied a 4.7 KB GRU on AUROC (0.9947 / 0.7905; GRU led 4-bit heat F1 87.5% vs 82.9%) while holding 0.001 norm drift over 1,000 OOD steps vs GRU&rsquo;s 7.4&times; swing.</li>
         </ul>
 
         <!-- SECTION 6 -->
-        <h2 id="s6">Honest reality check: where the math stops and iron begins</h2>
-
-        <p>
-          Staying honest about what <em>didn&rsquo;t</em> work yet is just as important as celebrating what did:
-        </p>
+        <h2 id="s6">Honest limits: where this exploration stops</h2>
 
         <ul>
-          <li><strong>118-substation discrete switch-flipping hits a data wall at 420 examples:</strong> We built a <strong>31 KB Mars-Grid-118</strong> switcher on France&rsquo;s 118-substation, 186-line discrete grid (251 curated switches). On unseen emergency snapshots it ranked the right fix in its top 5 <strong>80.3%</strong> of the time in <strong>17.3 ms</strong> (16&ndash;20&times; faster than brute force). Yet in live 450-step storms, 420 supervised training examples (~1.7 per switch) were not enough for <em>any</em> neural model (97&ndash;126 steps) to beat emergency-guarded brute force (238 steps)&mdash;confirming that live national-scale switch-flipping needs <strong>10,000+ multi-season scenarios or full RL</strong>.</li>
-          <li><strong>Never let an unchecked neural network flip a high-voltage breaker:</strong> Mars-Grid belongs inside a <strong>hybrid safety architecture</strong>&mdash;a microsecond proposer wrapped in an emergency-only guard (<code>&rho; &ge; 98%</code>), a deterministic AC physics verifier, and conventional hardware protection relays.</li>
-          <li><strong>Software is a reflex, not magic:</strong> No algorithm can bridge a physically severed single wire with no backup path, block forged sensor packets without <strong>cryptographically signed PMUs (IEC 62351) + physics state estimation</strong>, or stop a transformer core from melting without physical <strong>GIC neutral-blocking capacitors</strong>, backup batteries, intact local fiber links, and industrial <strong>RTDS / OPAL-RT / PSCAD</strong> hardware-in-the-loop certification.</li>
+          <li><strong>118-substation discrete AC switching hit a clear data wall:</strong> With 420 supervised training examples on France&rsquo;s 118-substation discrete Grid2Op benchmark (251 actions), all neural models failed live multi-step storms (97&ndash;126 steps vs 201.1 DoNothing / 238.2 emergency-guarded BF), confirming 10K&ndash;100K+ scenarios or RL are required.</li>
+          <li><strong>Single February scenario &amp; simplified proxies:</strong> All 36-bus Winter episodes draw from one February scenario with different attack seeds, and our swing/storm/cyber simulators are simplified proxies&mdash;not industrial 3-phase EMT/GIC hardware testbeds (<strong>RTDS / OPAL-RT / PSCAD</strong>).</li>
+          <li><strong>Open design problem:</strong> Making electrical admittance weights genuinely flow through <code>SpinorGridBlock</code> (instead of an ignored additive softmax bias) remains open work.</li>
+          <li><strong>Licensing &amp; credit:</strong> Mars v4 is <a href="https://x.com/cirnosad"><code>@cirnosad</code></a>&rsquo;s work under <strong><code>MITNC-1.0</code> (MIT + No Claude License)</strong>&mdash;standard MIT terms for non-Excluded Parties, with Section 2 excluding Anthropic, PBC and Claude products/services. Software is only a co-pilot layer alongside deterministic AC safety verifiers, signed PMUs, physical GIC blocking capacitors, and hardware relays.</li>
         </ul>
 
-        <!-- DEFENSE-IN-DEPTH RESIDUAL CONTROL ARCHITECTURE (PROVEN IN SUITE #19!) -->
-        <aside class="wx-def" aria-label="Defense-in-Depth Residual Control: Proven in Suite 19">
-          <div class="wx-def__k">Proven in Suite #19 &middot; Combining 1960s Hardware, a Physics Gate &amp; Mars</div>
-          <p><dfn>Think of it like mechanical brakes + a tamper detector + smart traction control.</dfn> Instead of replacing trusted 1960s autopilot, we tested stacking all three together on the exact 60 worst-case AI hacker attacks: (1) <strong>Hardwired Local Droop</strong> stays at the bottom reading the substation&rsquo;s own physical copper wire (zero network port to hack); (2) a <strong>Kirchhoff Physics Gate</strong> checks whether incoming neighbor numbers physically match the real currents flowing through the wires (catching <strong>97.7%</strong> of forged AI sensor attacks with <strong>0.0% false alarms</strong> on clean emergencies); and (3) a math-smoothed <strong>4.6 KB Mars co-pilot</strong> adds a capped smart boost on top&mdash;smoothly fading back to pure mechanical autopilot if tampering is detected. Across 3 seeds, this stack held <strong>65.0%</strong> on clean worst-case cuts, <strong>60.0%</strong> on stealthy small spoofs (+23 points above autopilot), <strong>38.9&ndash;40.0%</strong> under full-blast AI forgery + lying wires (never dropping below hardwired autopilot&rsquo;s 36.7% floor), and reached a <strong>new all-time record of 48.9%</strong> cold on the 118-substation national grid. You can toggle the live <strong>Defense-in-Depth Gate (#19)</strong> right inside the <a href="/">Interactive Lab</a>.</p>
-        </aside>
-
-        <!-- SECTION 7: CONTEXT WINDOWS & FUTURE FRONTIERS (DEMONSTRATED IN SUITE #20!) -->
-        <h2 id="s7">What Mars&rsquo;s &ldquo;context window&rdquo; math unlocks for 10,000-city grids and 6-hour storms</h2>
-
-        <p>
-          Mars v4&rsquo;s creator (<a href="https://x.com/cirnosad"><code>@cirnosad</code></a>) recently hinted at an upcoming paper using these ideas to rethink how AI models handle long &ldquo;context windows.&rdquo; Without guessing anything unpublished, we tested the exact zoom-out and compass-memory math already inside <a href="https://github.com/evaccorp/MarsMV4"><code>evaccorp/MarsMV4</code></a> (<strong>Suite #20</strong>) to see how it helps real power grids across both <strong>continent-wide space</strong> and <strong>hours-long time</strong>:
-        </p>
-
-        <ul>
-          <li><strong>Not needed for millisecond reflexes:</strong> Sub-second turbine stabilization only cares about what is happening right this instant&mdash;not three hours ago.</li>
-          <li><strong>Zooming out across a 10,000-substation continent in half a millisecond:</strong> Computing an exact ripple map scales with the cube of grid size: fine for 118 hubs (<code>0.09 ms</code>), sluggish for 1,000 hubs (<code>64 ms</code>), and unusable for a 10,000-hub continent (<strong>~64 seconds</strong>). Using Mars&rsquo;s 3-level zoom-out pyramid (substations &rarr; city districts &rarr; whole regions, then zooming back in), our C++ engine solved <strong>1,000 hubs in 0.035 ms</strong> and a <strong>10,000-hub continent in 0.471 ms</strong> (<code>0.258 ms</code> cached)&mdash;<strong>135,651&times; faster</strong> than exact math while keeping <code>99.996%</code> accuracy.</li>
-          <li><strong>Remembering 6 hours of slow transformer heating and &ldquo;boiling-the-frog&rdquo; hackers:</strong> Real blackouts like 1989 Qu&eacute;bec build up over hours as transformers slowly bake and clouds roll across solar farms&mdash;and a patient hacker can drift sensors by tiny amounts every 5 minutes without tripping any sudden-jump alarm. Across 200 unseen 6-hour episodes, single-snapshot checks were basically flipping coins on the slow hacker (<code>55&ndash;57%</code> score). A tiny <strong>3.9 KB 3-clock Mars memory</strong> (keeping fast 5-minute, medium 30-minute, and slow 3-hour compass needles) caught overheating transformers 15&ndash;30 minutes early at <strong>99.5% accuracy (AUROC)</strong>, spotted the slow-drift hacker at <strong>79.1%</strong> (slightly edging a larger standard memory network), and stayed mathematically rock-solid over 3.5 continuous days where a standard recurrent network&rsquo;s internal memory drifted <strong>7.4&times;</strong>. <em>(Honest note: on standard 6-hour episodes, a classic GRU matched Mars&rsquo;s detection score and edged Mars on extreme 4-bit heat alerts&mdash;Mars&rsquo;s win is smaller size and guaranteed zero multi-day drift.)</em></li>
-        </ul>
-
-        <!-- END-OF-ARTICLE DARK MAGENTA-GLOW CTA PANEL (exact ntnd.consulting .wx-book) -->
+        <!-- CTA -->
         <aside class="wx-book" aria-label="Explore the lab and technical whitepaper">
-          <div class="wx-book__k">Try It Live &middot; Remote MCP Server</div>
-          <h3>Test the 4.6 KB physics brain yourself&mdash;or connect your AI agent.</h3>
+          <div class="wx-book__k">Replicate or Break It Yourself &middot; Local &amp; MCP</div>
+          <h3>Run the blank-map ablation live&mdash;or inspect every script and log.</h3>
           <p>
-            Every result in this report is 100% reproducible from clean source with zero external dataset downloads. Trigger the live 14-substation storm or <strong>Suite #18 AI Cyberattack + Forged Sensors (FDIA)</strong> inside the interactive lab, read the formal proofs, or wire our deterministic <code>/mcp</code> server directly into your agent.
+            Every script, seed-fixed log, and follow-up control is open for scrutiny. Toggle <strong>Blank Wire Map (ops = 0)</strong> in the interactive lab, read the working draft, or connect a compliant MCP client via <code>/mcp</code>.
           </p>
           <div class="flex flex-wrap gap-3">
             <a href="/" class="btn btn--primary">Launch Interactive Lab &rarr;</a>
-            <a href="/whitepaper" class="btn btn--ghost">Read Technical Whitepaper</a>
+            <a href="/whitepaper" class="btn btn--ghost">Read Working Draft</a>
             <a href="/mcp.html" class="btn btn--ghost">Connect MCP</a>
           </div>
         </aside>
 
       </article>
 
-      <!-- STICKY RIGHT-HAND TOC RAIL (exact ntnd.consulting .post__toc) -->
+      <!-- STICKY RIGHT-HAND TOC RAIL -->
       <aside class="post__toc" aria-label="In this piece">
         <div class="label">In this piece</div>
         <ol class="post__toc-list">
-          <li><a href="#s1">Why chatbots can&rsquo;t stop a blackout</a></li>
-          <li><a href="#s2">Inside the 64 KB spinor brain</a></li>
-          <li><a href="#s3">Unseen faults &amp; 36-hub scaling</a></li>
-          <li><a href="#s4">G5 solar storms &amp; 118-hub transfer</a></li>
-          <li><a href="#s5">AI attackers, voltage &amp; breakers</a></li>
-          <li><a href="#s6">Honest limits &amp; defense-in-depth</a></li>
-          <li><a href="#s7">Context windows &amp; future grids</a></li>
+          <li><a href="#s1">Baselines &amp; why chatbots don&rsquo;t fit</a></li>
+          <li><a href="#s2">Architecture &amp; blank-map check</a></li>
+          <li><a href="#s3">36-hub controls &amp; BF reality</a></li>
+          <li><a href="#s4">Synthetic swing &amp; 200-event 118b</a></li>
+          <li><a href="#s5">Cyber layering, C++20 &amp; scaling</a></li>
+          <li><a href="#s6">Honest limits &amp; open work</a></li>
           <li><a href="#sources">Sources &amp; credits</a></li>
         </ol>
         <a href="/" class="btn btn--primary" style="text-decoration:none;">Launch Interactive Lab</a>
       </aside>
 
-      <!-- NUMBERED SOURCES & CREDITS (exact ntnd.consulting .wx-sources) -->
+      <!-- NUMBERED SOURCES & CREDITS -->
       <section class="wx-sources" id="sources">
         <h2>Sources &amp; credits</h2>
         <ol>
-          <li id="src-1"><a href="https://x.com/cirnosad"><code>@cirnosad</code></a> (Korobochka) / EVAC Corporation (2026). <em>Mars v4 (MarsMV4)</em>, 32,666-parameter S&sup2; spinor Othello engine. GitHub: <a href="https://github.com/evaccorp/MarsMV4">github.com/evaccorp/MarsMV4</a> &middot; X: <a href="https://x.com/cirnosad">x.com/cirnosad</a> (MITNC-1.0 License, explicitly inviting reverse-engineering).</li>
-          <li id="src-2">Donnot, B. / RTE France (2020&ndash;2026). <a href="https://github.com/rte-france/Grid2Op"><em>Grid2Op</em></a> (v1.13.0) &amp; <a href="https://github.com/BDonnot/lightsim2grid"><em>LightSim2Grid</em></a> (v1.4.0) open-source AC power-grid simulators; <a href="https://www.pandapower.org/"><em>pandapower</em></a> (v3.5.6, Univ. of Kassel / Fraunhofer IEE); <a href="https://labs.ece.uw.edu/pstca/">IEEE 14/118 Power Systems Test Cases</a>.</li>
-          <li id="src-3">Marot, A. et al. (2020&ndash;2022). <a href="https://l2rpn.chalearn.org/"><em>Learning to Run a Power Network (L2RPN NeurIPS 2020 / WCCI 2020 / ICAPS 2021 / WCCI 2022)</em></a>, RTE France.</li>
+          <li id="src-1"><a href="https://x.com/cirnosad"><code>@cirnosad</code></a> (Korobochka) / EVAC Corporation (2026). <em>Mars v4 (MarsMV4)</em>, 32,666-parameter S&sup2; spinor Othello engine. GitHub: <a href="https://github.com/evaccorp/MarsMV4">github.com/evaccorp/MarsMV4</a> &middot; X: <a href="https://x.com/cirnosad">x.com/cirnosad</a> (MITNC-1.0: MIT + No Claude License).</li>
+          <li id="src-2">Donnot, B. / RTE France (2020&ndash;2026). <a href="https://github.com/rte-france/Grid2Op"><em>Grid2Op</em></a> (v1.13.0) &amp; <a href="https://github.com/BDonnot/lightsim2grid"><em>LightSim2Grid</em></a> (v1.4.0); <a href="https://www.pandapower.org/"><em>pandapower</em></a> (v3.5.6); <a href="https://labs.ece.uw.edu/pstca/">IEEE 14/118 Test Cases</a>.</li>
+          <li id="src-3">Marot, A. et al. (2020&ndash;2022). <a href="https://l2rpn.chalearn.org/"><em>Learning to Run a Power Network (L2RPN)</em></a>, RTE France.</li>
           <li id="src-4">Kundur, P. (1994). <em>Power System Stability and Control</em>. McGraw-Hill; D&ouml;rfler, F. &amp; Bullo, F. (2012), <em>SIAM J. Control Optim.</em></li>
-          <li id="src-5">Bolduc, L. (2002). <em>GIC Observations and Studies in the Hydro-Qu&eacute;bec Power System (1989 Blackout)</em>, JASTP; Boteler &amp; Pirjola (2014), <em>Ann. Geophys.</em>; <a href="https://www.nerc.com/">NERC TPL-007</a>.</li>
-          <li id="src-6">Landau &amp; Lifshitz (1935); Gilbert (2004); Lewis &amp; Nigam (2003), <em>Geometric Integration on SO(3) via Cayley Maps</em>; L&ouml;wdin (1950); built with <a href="https://pytorch.org/">PyTorch</a>, <a href="https://numpy.org/">NumPy</a>, and <a href="https://scipy.org/">SciPy</a>.</li>
-          <li id="src-7"><a href="https://ibbybenali.ai">Benali, I.</a> (2026). <em>Mars-Grid Reproducible Replication Package &amp; Verified M5 Max Logs</em> (independent audit &amp; experiments with coding and mathematical verification support from Google Gemini Neon / Antigravity). <a href="https://github.com/IbbyBenali/MarsMV4">github.com/IbbyBenali/MarsMV4</a>.</li>
-          <li id="src-8">Liu, Y., Ning, P. &amp; Reiter, M. K. (2011). <em>False Data Injection Attacks against State Estimation in Electric Power Grids</em>, ACM TISSEC; Madry et al. (2018), <em>ICLR</em>; <em>IEC 62351</em> &amp; <em>IEEE C37.118</em> synchrophasor security standards.</li>
+          <li id="src-5">Bolduc, L. (2002). <em>GIC Observations in the Hydro-Qu&eacute;bec Power System (1989 Blackout)</em>, JASTP; Boteler &amp; Pirjola (2014), <em>Ann. Geophys.</em></li>
+          <li id="src-6">Landau &amp; Lifshitz (1935); Gilbert (2004); Lewis &amp; Nigam (2003), <em>Geometric Integration on SO(3) via Cayley Maps</em>; PyTorch, NumPy, SciPy.</li>
+          <li id="src-7"><a href="https://ibbybenali.ai">Benali, I.</a> (2026). <em>Mars-Grid Reproducible Replication Package &amp; Follow-Up Control Logs</em> (with coding and mathematical checking support from Google Gemini / Antigravity). <a href="https://github.com/IbbyBenali/MarsMV4">github.com/IbbyBenali/MarsMV4</a>.</li>
+          <li id="src-8">Liu, Y., Ning, P. &amp; Reiter, M. K. (2011). <em>False Data Injection Attacks against State Estimation</em>, ACM TISSEC; <em>IEC 62351</em> &amp; <em>IEEE C37.118</em>.</li>
         </ol>
       </section>
 
     </div>
   </section>
 
-  <!-- 3. DARK BOTTOM PAGER & INDEX LINK (exact ntnd.consulting .post__pager) -->
+  <!-- 3. DARK BOTTOM PAGER -->
   <section class="post__bottom">
     <nav class="post__pager" aria-label="Adjacent pages">
       <a class="pager__link" href="/">
         <span class="pager__k">&larr; Previous</span>
-        <span class="pager__t">Interactive 14-Substation &amp; G5 Solar-Storm Lab</span>
+        <span class="pager__t">Interactive Lab &amp; Live Blank-Map Check</span>
       </a>
       <a class="pager__link pager__link--next" href="/whitepaper">
         <span class="pager__k">Next &rarr;</span>
-        <span class="pager__t">Technical Whitepaper, Proofs &amp; 20-Suite Tables</span>
+        <span class="pager__t">Working-Draft Whitepaper &amp; Control Tables</span>
       </a>
     </nav>
     <div class="post__index">
@@ -478,7 +424,6 @@
     </div>
   </section>
 
-  <!-- SIGNATURE FOOTER -->
   <footer class="sf">
     <div class="sig-wrap">
       <a class="signature" href="https://ibbybenali.ai">
@@ -486,18 +431,15 @@
       </a>
     </div>
     <div class="foot">
-      <span>&copy; 2026 <a href="https://ibbybenali.ai">Ibby Benali</a> &middot; Built on <a href="https://github.com/evaccorp/MarsMV4">evaccorp/MarsMV4</a> (<a href="https://x.com/cirnosad">@cirnosad</a>, MITNC-1.0), <a href="https://github.com/rte-france/Grid2Op">RTE France Grid2Op</a> &amp; <a href="https://github.com/BDonnot/lightsim2grid">LightSim2Grid</a></span>
+      <span>&copy; 2026 <a href="https://ibbybenali.ai">Ibby Benali</a> &middot; Adapted from <a href="https://github.com/evaccorp/MarsMV4">evaccorp/MarsMV4</a> (<a href="https://x.com/cirnosad">@cirnosad</a>, MITNC-1.0: MIT + No Claude), <a href="https://github.com/rte-france/Grid2Op">RTE France Grid2Op</a> &amp; <a href="https://github.com/BDonnot/lightsim2grid">LightSim2Grid</a></span>
       <span class="flex flex-wrap gap-5 items-center"><a href="https://ibbybenali.ai">ibbybenali.ai</a><a href="https://ntnd.consulting">ntnd.consulting</a><a href="https://github.com/IbbyBenali/MarsMV4">GitHub</a><a href="https://ibbybenali.ai/privacy/#cookies" target="_blank" rel="noopener">Privacy</a><button type="button" class="foot__cookies" data-consent-open hidden>Cookies</button></span>
     </div>
   </footer>
 
-  <!-- Lightweight Scroll-Spy for Sticky TOC -->
   <script>
     const tocLinks = Array.from(document.querySelectorAll(".post__toc-list a"));
     const targets = tocLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    const setActive = (id) => {
-      tocLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + id));
-    };
+    const setActive = (id) => tocLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + id));
     if (targets.length && "IntersectionObserver" in window) {
       const obs = new IntersectionObserver((entries) => {
         const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);

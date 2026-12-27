@@ -10,6 +10,7 @@ Isolates S^2 Spinor LLG dynamics vs. Live Graph-Laplacian Green's Operators clea
 Uses cached scripts/cache_14bus.npz (instant load, ~2 min total!).
 """
 
+import concurrent.futures
 import time
 import warnings
 
@@ -107,54 +108,96 @@ def fmt(arr):
     return f"{np.mean(arr):5.1f} +/- {np.std(arr):4.1f}"
 
 
-def main():
-    t0 = time.perf_counter()
-    torch.set_num_threads(6)
+def _build_14_by_key(key, n_sub, sub_ids, sub_zone):
+    if key == "mars_green":
+        return MarsGrid14EquivNet(n_sub, sub_ids, sub_zone, H=16, K1=3, K2=3)
+    if key == "mars_1hop":
+        return MarsGrid14NoGreenNet(n_sub, sub_ids, sub_zone, H=16, K1=3, K2=3)
+    if key == "gnn_green":
+        return StandardGnn14GreenNet(n_sub, sub_ids, sub_zone, d=32)
+    if key == "gnn_1hop":
+        return StandardGnn14EquivNet(n_sub, sub_ids, sub_zone, d=36)
+    raise ValueError(key)
+
+
+def _run_14_seed(job):
+    key, sd, cache_p = job
+    torch.set_num_threads(1)
     env = grid2op.make("rte_case14_opponent", test=True, backend=LightSimBackend())
-    actions, sub_ids = build_action_bank(env)
+    _, sub_ids = build_action_bank(env)
     ext = GridFeatureExtractor(env)
-    d = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache_14bus.npz"))
+    d = np.load(cache_p)
     tr_nf, tr_ops, tr_ph, tr_rho, tr_disc = d["tr_nf"], d["tr_ops"], d["tr_ph"], d["tr_rho"], d["tr_disc"]
     va_nf, va_ops, va_ph, va_rho, va_disc = d["va_nf"], d["va_ops"], d["va_ph"], d["va_rho"], d["va_disc"]
-
     keep_tr = ~tr_disc[:, 12]
     only_va = va_disc[:, 12]
 
+    torch.manual_seed(sd); np.random.seed(sd)
+    m = train_fast(_build_14_by_key(key, env.n_sub, sub_ids, ext.sub_zone), tr_nf, tr_ops, tr_ph, tr_rho, seed=sd, epochs=75)
+    m4 = clone_quantized(m, 4)
+    v32 = eval_metrics(m, va_nf, va_ops, va_ph, va_rho)[1]
+    v4 = eval_metrics(m4, va_nf, va_ops, va_ph, va_rho)[1]
+
+    torch.manual_seed(sd + 1000); np.random.seed(sd + 1000)
+    mz = train_fast(_build_14_by_key(key, env.n_sub, sub_ids, ext.sub_zone), tr_nf[keep_tr], tr_ops[keep_tr], tr_ph[keep_tr], tr_rho[keep_tr], seed=sd + 1000, epochs=75)
+    mz4 = clone_quantized(mz, 4)
+    r32 = eval_metrics(mz, va_nf[only_va], va_ops[only_va], va_ph[only_va], va_rho[only_va])
+    r4 = eval_metrics(mz4, va_nf[only_va], va_ops[only_va], va_ph[only_va], va_rho[only_va])
+    rb = eval_metrics(mz, va_nf[only_va], np.zeros_like(va_ops[only_va]), va_ph[only_va], va_rho[only_va])
+    return (key, sd, v32, v4, r32[1], r4[1], rb[1], r32[3])
+
+
+def main():
+    t0 = time.perf_counter()
+    env = grid2op.make("rte_case14_opponent", test=True, backend=LightSimBackend())
+    _, sub_ids = build_action_bank(env)
+    ext = GridFeatureExtractor(env)
+    here = os.path.dirname(os.path.abspath(__file__))
+    cache_p = os.path.join(here, "cache_14bus.npz")
+    if not os.path.exists(cache_p):
+        alt_p = os.path.abspath(os.path.join(here, "..", "..", "..", "grid_demo", "cache_14bus.npz"))
+        if os.path.exists(alt_p):
+            cache_p = alt_p
+    d = np.load(cache_p)
+    va_nf, va_disc = d["va_nf"], d["va_disc"]
+    only_va = va_disc[:, 12]
+
     builders = [
-        ("Mars-Grid (S^2 + Live Green's)", lambda: MarsGrid14EquivNet(env.n_sub, sub_ids, ext.sub_zone, H=16, K1=3, K2=3)),
-        ("Mars-Grid (S^2 + 1-Hop Only)",   lambda: MarsGrid14NoGreenNet(env.n_sub, sub_ids, ext.sub_zone, H=16, K1=3, K2=3)),
-        ("Std-GNN   (LN  + Live Green's)", lambda: StandardGnn14GreenNet(env.n_sub, sub_ids, ext.sub_zone, d=32)),
-        ("Std-GNN   (LN  + 1-Hop Only)",   lambda: StandardGnn14EquivNet(env.n_sub, sub_ids, ext.sub_zone, d=36)),
+        ("mars_green", "Mars-Grid (S^2 + Live Green's)"),
+        ("mars_1hop",  "Mars-Grid (S^2 + 1-Hop Only)"),
+        ("gnn_green",  "Std-GNN   (LN  + Live Green's)"),
+        ("gnn_1hop",   "Std-GNN   (LN  + 1-Hop Only)"),
     ]
 
-    print("=" * 108)
-    print(f"CLOSING WEAKNESS #1 (2x2 FACTORIAL ON 14-BUS): Val={len(va_nf)} C1 | Zero-Shot L12={int(only_va.sum())} x 5 seeds")
-    for nm, fn in builders:
-        np_c = sum(p.numel() for p in fn().parameters())
-        print(f"  {nm:<34}: {np_c:6,} params ({np_c/1024:4.1f} KB INT8 / {np_c/2048:4.1f} KB INT4)")
-    print("=" * 108)
+    print("=" * 114, flush=True)
+    print(f"CLOSING WEAKNESS #1 (SEED-FIXED 2x2 FACTORIAL ON 14-BUS): Val={len(va_nf)} C1 | Zero-Shot L12={int(only_va.sum())} x 5 seeds", flush=True)
+    for k, nm in builders:
+        torch.manual_seed(0)
+        np_c = sum(p.numel() for p in _build_14_by_key(k, env.n_sub, sub_ids, ext.sub_zone).parameters())
+        print(f"  {nm:<34}: {np_c:6,} params ({np_c/1024:4.1f} KB INT8 / {np_c/2048:4.1f} KB INT4)", flush=True)
+    print("=" * 114, flush=True)
 
     seeds = [101, 202, 303, 404, 505]
-    for nm, fn in builders:
-        v_t5_32, v_t5_4 = [], []
-        z_t5_32, z_t5_4, z_reg = [], [], []
-        for sd in seeds:
-            m = train_fast(fn(), tr_nf, tr_ops, tr_ph, tr_rho, seed=sd, epochs=75)
-            m4 = clone_quantized(m, 4)
-            v_t5_32.append(eval_metrics(m, va_nf, va_ops, va_ph, va_rho)[1])
-            v_t5_4.append(eval_metrics(m4, va_nf, va_ops, va_ph, va_rho)[1])
+    jobs = [(k, sd, cache_p) for k, _ in builders for sd in seeds]
+    by_k = {k: [] for k, _ in builders}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=5) as ex:
+        for res in ex.map(_run_14_seed, jobs):
+            by_k[res[0]].append(res)
+            print(f"  [seed done] {res[0]:<10} sd={res[1]} | Val={res[2]:4.1f}% | L12={res[4]:4.1f}% BlankOps={res[6]:4.1f}% Reg={res[7]:.4f}", flush=True)
 
-            mz = train_fast(fn(), tr_nf[keep_tr], tr_ops[keep_tr], tr_ph[keep_tr], tr_rho[keep_tr], seed=sd + 1000, epochs=75)
-            mz4 = clone_quantized(mz, 4)
-            r32 = eval_metrics(mz, va_nf[only_va], va_ops[only_va], va_ph[only_va], va_rho[only_va])
-            r4 = eval_metrics(mz4, va_nf[only_va], va_ops[only_va], va_ph[only_va], va_rho[only_va])
-            z_t5_32.append(r32[1]); z_t5_4.append(r4[1]); z_reg.append(r32[3])
+    print("-" * 114, flush=True)
+    for k, nm in builders:
+        rs = by_k[k]
+        v_t5_32 = [r[2] for r in rs]; v_t5_4 = [r[3] for r in rs]
+        z_t5_32 = [r[4] for r in rs]; z_t5_4 = [r[5] for r in rs]
+        z_t5_blank = [r[6] for r in rs]; z_reg = [r[7] for r in rs]
         print(
             f"  {nm:<34} | Val T5: FP32={fmt(v_t5_32)}% INT4={fmt(v_t5_4)}% "
-            f"| Zero-Shot L12 T5: FP32={fmt(z_t5_32)}% INT4={fmt(z_t5_4)}% | Regret={np.mean(z_reg):.4f}+/-{np.std(z_reg):.4f}"
+            f"| Zero-Shot L12 T5: FP32={fmt(z_t5_32)}% INT4={fmt(z_t5_4)}% BlankOps={fmt(z_t5_blank)}% | Regret={np.mean(z_reg):.4f}+/-{np.std(z_reg):.4f}",
+            flush=True,
         )
-    print(f"  Done in {time.perf_counter()-t0:.1f}s")
-    print("=" * 108)
+    print(f"  Done in {time.perf_counter()-t0:.1f}s", flush=True)
+    print("=" * 114, flush=True)
 
 
 if __name__ == "__main__":

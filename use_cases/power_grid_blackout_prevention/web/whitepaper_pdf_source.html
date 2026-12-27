@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>From a 64 KB Spinor Othello Engine to Microsecond Power-Grid Stabilization — Ibby Benali</title>
+  <title>Testing Mars v4's Native-S² Spinor Architecture on Power-Grid Simulators — Ibby Benali</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
@@ -15,18 +15,18 @@
       size: A4 portrait;
       margin: 16mm 17mm 16mm 17mm;
       @top-left {
-        content: "Mars v4 S² LLG & Live Graph-Laplacian Control for Power-Grid Blackout Prevention";
+        content: "Testing Mars v4's Native-S² Spinor Architecture on Power-Grid Simulators";
         font-family: 'Inter', system-ui, sans-serif;
-        font-size: 7.5pt;
+        font-size: 7.4pt;
         color: #6b6368;
         border-bottom: 0.4pt solid #d4cdd1;
         padding-bottom: 4pt;
         margin-bottom: 8pt;
       }
       @top-right {
-        content: "I. Benali (2026) · Working Draft";
+        content: "I. Benali (2026) · Working Draft v0.3";
         font-family: 'Inter', system-ui, sans-serif;
-        font-size: 7.5pt;
+        font-size: 7.4pt;
         color: #6b6368;
         border-bottom: 0.4pt solid #d4cdd1;
         padding-bottom: 4pt;
@@ -50,35 +50,35 @@
       background: #ffffff;
       color: #111111;
       font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif;
-      font-size: 9.8pt;
+      font-size: 9.7pt;
       line-height: 1.40;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Classic arXiv Left-Margin Vertical Stamp (Page 1 only) */
-    .arxiv-stamp {
+    /* Left-Margin Vertical Stamp (Page 1 only) */
+    .margin-stamp {
       position: absolute;
       top: 52mm;
       left: -13mm;
       transform: rotate(-90deg);
       transform-origin: left top;
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 7.5pt;
+      font-size: 7.4pt;
       letter-spacing: 0.12em;
       color: #8c8589;
       white-space: nowrap;
     }
 
-    /* Classic Academic Title Header (NeurIPS / arXiv Style) */
+    /* Classic Academic Title Header */
     .paper-header {
       position: relative;
       text-align: center;
-      padding-bottom: 11pt;
-      margin-bottom: 13pt;
+      padding-bottom: 10pt;
+      margin-bottom: 12pt;
       border-top: 2pt solid #111111;
       border-bottom: 0.75pt solid #111111;
-      padding-top: 11pt;
+      padding-top: 10pt;
     }
     .paper-venue {
       font-family: 'Inter', system-ui, sans-serif;
@@ -87,73 +87,73 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #555054;
-      margin-bottom: 6pt;
+      margin-bottom: 5pt;
     }
     h1.paper-title {
       font-family: 'STIX Two Text', Georgia, serif;
-      font-size: 17pt;
+      font-size: 16.5pt;
       font-weight: 700;
       line-height: 1.18;
       letter-spacing: -0.01em;
       color: #111111;
-      margin: 0 auto 9pt;
+      margin: 0 auto 8pt;
       max-width: 96%;
     }
     .paper-author {
       font-family: 'STIX Two Text', Georgia, serif;
-      font-size: 11.2pt;
+      font-size: 11pt;
       font-weight: 600;
       color: #111111;
       margin-bottom: 3pt;
     }
     .paper-affil {
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 8.2pt;
+      font-size: 8.1pt;
       color: #4d454a;
-      line-height: 1.45;
+      line-height: 1.44;
       margin: 0 auto;
-      max-width: 94%;
+      max-width: 95%;
     }
     .paper-affil a { color: #7a1f50; text-decoration: none; }
 
     /* Abstract Block */
     .abstract {
-      width: 90%;
-      margin: 0 auto 16pt;
-      padding: 8pt 0 10pt;
+      width: 92%;
+      margin: 0 auto 14pt;
+      padding: 7pt 0 9pt;
       border-bottom: 0.5pt solid #cbc4c8;
     }
     .abstract-title {
       text-align: center;
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 8.5pt;
+      font-size: 8.4pt;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #161315;
-      margin: 0 0 6pt;
+      margin: 0 0 5pt;
     }
     .abstract p {
-      font-size: 9pt;
-      line-height: 1.46;
+      font-size: 8.9pt;
+      line-height: 1.45;
       text-align: justify;
       hyphens: auto;
-      margin: 0 0 6pt;
+      margin: 0 0 5.5pt;
       color: #242022;
     }
     .keywords {
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 7.8pt;
+      font-size: 7.7pt;
       color: #524a4f;
-      margin-top: 6pt;
+      margin-top: 5pt;
       line-height: 1.4;
     }
     .keywords strong { color: #161315; font-weight: 600; }
 
-    /* Headings (Classic LaTeX arXiv Serif Headings) */
+    /* Headings */
     h2 {
       font-family: 'STIX Two Text', Georgia, serif;
-      font-size: 12pt;
+      font-size: 11.8pt;
       font-weight: 700;
       color: #111111;
       margin: 11pt 0 4pt;
@@ -164,17 +164,17 @@
     }
     h3 {
       font-family: 'STIX Two Text', Georgia, serif;
-      font-size: 10.3pt;
+      font-size: 10.2pt;
       font-weight: 700;
       color: #222222;
-      margin: 10pt 0 3.5pt;
+      margin: 9pt 0 3.5pt;
       break-after: avoid;
       page-break-after: avoid;
     }
 
     /* Prose */
     p {
-      margin: 0 0 6.5pt;
+      margin: 0 0 6pt;
       text-align: justify;
       hyphens: auto;
       orphans: 3;
@@ -184,30 +184,28 @@
     strong { font-weight: 600; color: #111011; }
     em { font-style: italic; }
 
-    /* Clean LaTeX \texttt style — NO ugly pink pills! */
     code {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 8.2pt;
+      font-size: 8.0pt;
       color: #2c2429;
       background: transparent;
       padding: 0;
     }
 
-    /* Lists */
     ul, ol {
-      margin: 4pt 0 8pt;
+      margin: 3.5pt 0 7.5pt;
       padding-left: 16pt;
     }
     li {
-      margin-bottom: 3.5pt;
+      margin-bottom: 3pt;
       text-align: justify;
       hyphens: auto;
     }
 
-    /* Formal LaTeX Theorem & Proof Environments */
+    /* Formal Theorem & Proof Environments */
     .theorem-env {
-      margin: 9pt 0 10pt;
-      padding: 7pt 10pt 8pt;
+      margin: 8pt 0 9pt;
+      padding: 6.5pt 10pt 7.5pt;
       border-left: 2pt solid #7a1f50;
       background: #faf8f9;
       break-inside: avoid;
@@ -215,63 +213,71 @@
     }
     .theorem-head {
       font-family: 'STIX Two Text', Georgia, serif;
-      font-size: 9.6pt;
-      margin-bottom: 4pt;
+      font-size: 9.5pt;
+      margin-bottom: 3.5pt;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 8pt;
       flex-wrap: wrap;
     }
-    .theorem-head strong {
-      font-weight: 700;
-      color: #111011;
-    }
+    .theorem-head strong { font-weight: 700; color: #111011; }
     .theorem-head .thm-src {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 7.4pt;
+      font-size: 7.3pt;
       color: #6b6368;
       white-space: nowrap;
     }
     .theorem-stmt {
       font-style: italic;
-      margin: 0 0 4pt;
+      margin: 0 0 3.5pt;
       color: #1a1618;
     }
     .eq-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 5pt 0 6pt;
-      padding: 4pt 2pt;
+      margin: 4.5pt 0 5.5pt;
+      padding: 3pt 2pt;
     }
-    .eq-math {
-      flex: 1;
-      text-align: center;
-      overflow: hidden;
-    }
+    .eq-math { flex: 1; text-align: center; overflow: hidden; }
     .eq-num {
       font-family: 'STIX Two Text', Georgia, serif;
-      font-size: 9pt;
+      font-size: 8.9pt;
       color: #3f383c;
       margin-left: 10pt;
       flex: none;
     }
     .proof-p {
-      font-size: 9pt;
-      line-height: 1.44;
+      font-size: 8.9pt;
+      line-height: 1.43;
       color: #2c272a;
       margin: 0;
     }
     .proof-p .proof-lbl { font-style: italic; font-weight: 600; color: #161315; }
     .qed { float: right; font-style: normal; color: #7a1f50; }
 
-    .katex { font-size: 0.96em !important; color: #111011; }
+    .katex { font-size: 0.95em !important; color: #111011; }
     .katex-display { margin: 0 !important; }
 
-    /* LaTeX booktabs Tables (Three-Rule Academic Tables!) */
+    /* Callout note */
+    .caveat-box {
+      margin: 7pt 0 9pt;
+      padding: 6.5pt 10pt;
+      border: 0.6pt solid #c8b6c0;
+      border-left: 2.5pt solid #7a1f50;
+      background: #fbf8fa;
+      font-size: 8.8pt;
+      line-height: 1.43;
+      color: #262024;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .caveat-box strong { color: #161315; }
+
+    /* LaTeX booktabs Tables */
     figure.acad-table {
-      margin: 10pt 0 12pt;
+      margin: 9pt 0 11pt;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -287,19 +293,19 @@
     table.booktabs tr { break-inside: avoid; page-break-inside: avoid; }
     figure.acad-table figcaption {
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 8.3pt;
+      font-size: 8.2pt;
       line-height: 1.38;
       color: #242022;
-      margin-bottom: 5pt;
+      margin-bottom: 4.5pt;
       text-align: left;
     }
-    figure.acad-table figcaption strong { color: #111011; font-weight: 700; }
+    figure.acad-table figcaption strong { color: #111111; font-weight: 700; }
     table.booktabs {
       width: 100%;
       border-collapse: collapse;
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 7.8pt;
-      line-height: 1.35;
+      font-size: 7.7pt;
+      line-height: 1.34;
       border-top: 1.2pt solid #161315;
       border-bottom: 1.2pt solid #161315;
     }
@@ -307,12 +313,12 @@
       font-weight: 600;
       color: #161315;
       text-align: left;
-      padding: 4.5pt 5pt;
+      padding: 4.2pt 4.8pt;
       border-bottom: 0.6pt solid #161315;
       vertical-align: bottom;
     }
     table.booktabs tbody td, table.booktabs tbody th {
-      padding: 4pt 5pt;
+      padding: 3.7pt 4.8pt;
       text-align: left;
       vertical-align: top;
       border-bottom: 0.35pt solid #e5e0e3;
@@ -323,27 +329,25 @@
     }
     table.booktabs tbody th { font-weight: 500; color: #161315; }
     table.booktabs tr.best-row td, table.booktabs tr.best-row th {
-      background: #f5eef2;
-      font-weight: 600;
-      color: #111011;
+      background: #f6eff3;
     }
     table.booktabs .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     table.booktabs .num-wrap { font-variant-numeric: tabular-nums; white-space: normal; }
-    table.booktabs.compact { font-size: 7.45pt; line-height: 1.3; }
-    table.booktabs.compact thead th { padding: 3.8pt 4.5pt; }
-    table.booktabs.compact tbody td, table.booktabs.compact tbody th { padding: 3.3pt 4.5pt; }
+    table.booktabs.compact { font-size: 7.35pt; line-height: 1.29; }
+    table.booktabs.compact thead th { padding: 3.6pt 4.2pt; }
+    table.booktabs.compact tbody td, table.booktabs.compact tbody th { padding: 3.1pt 4.2pt; }
     .table-note {
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 7.4pt;
-      line-height: 1.4;
+      font-size: 7.3pt;
+      line-height: 1.40;
       color: #574f54;
       margin-top: 4pt;
       text-align: left;
     }
 
-    /* Compact Academic Architecture Diagram Box */
+    /* Compact Architecture Figure */
     .arch-figure {
-      margin: 6pt 0 8pt;
+      margin: 7pt 0 9pt;
       padding: 6pt 8pt 5pt;
       border: 0.5pt solid #d4cdd1;
       background: #fcfbfc;
@@ -352,39 +356,39 @@
     }
     .arch-figure figcaption {
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 8pt;
+      font-size: 7.9pt;
       color: #3a3337;
-      margin-top: 6pt;
+      margin-top: 5pt;
       line-height: 1.38;
     }
 
-    /* Acknowledgments footnote box */
+    /* Acknowledgments box */
     .ack-note {
-      margin: 6pt 0 6pt;
+      margin: 7pt 0 7pt;
       padding: 6pt 9pt;
       border: 0.5pt solid #d4cdd1;
       background: #faf9fa;
-      font-size: 8.4pt;
-      line-height: 1.44;
+      font-size: 8.3pt;
+      line-height: 1.43;
       color: #332d30;
       break-inside: avoid;
     }
     .ack-note strong { color: #161315; }
 
-    /* Academic References */
+    /* References */
     ol.refs {
       list-style: none;
       counter-reset: ref;
       padding-left: 0;
       margin: 3pt 0 0;
-      font-size: 7.3pt;
-      line-height: 1.24;
+      font-size: 7.35pt;
+      line-height: 1.28;
     }
     ol.refs li {
       counter-increment: ref;
-      padding-left: 18pt;
-      text-indent: -18pt;
-      margin-bottom: 1.8pt;
+      padding-left: 19pt;
+      text-indent: -19pt;
+      margin-bottom: 2.2pt;
       color: #2b2629;
       text-align: left;
     }
@@ -394,7 +398,7 @@
       font-weight: 600;
       color: #7a1f50;
       display: inline-block;
-      width: 20pt;
+      width: 19pt;
       text-indent: 0;
     }
     sup.cite {
@@ -408,18 +412,16 @@
 </head>
 <body>
 
-  <!-- =================================================================== -->
-  <!-- CLASSIC ACADEMIC TITLE BLOCK -->
-  <!-- =================================================================== -->
+  <!-- TITLE BLOCK -->
   <header class="paper-header">
-    <div class="arxiv-stamp">WORKING DRAFT &middot; MARS-GRID v0.1 &middot; 26 Dec 2026</div>
-    <div class="paper-venue">Working Draft (Work in Progress) &middot; Independent Audit &amp; Reproducible Study &middot; Dec 26, 2026</div>
-    <h1 class="paper-title">From a 64 KB Spinor Othello Engine to Microsecond Power-Grid Stabilization:<br/>Auditing Mars v4 and Benchmarking Native-\(S^2\) LLG + Live Green&rsquo;s Control</h1>
+    <div class="margin-stamp">WORKING DRAFT &middot; MARS-GRID v0.3 &middot; 27 DEC 2026</div>
+    <div class="paper-venue">Working Draft (Work in Progress) &middot; Revision v0.3 &middot; Dec 27, 2026</div>
+    <h1 class="paper-title">Testing Mars v4&rsquo;s Native-\(S^2\) Spinor Architecture on Power-Grid Simulators:<br/>Follow-Up Attention &amp; Blank-Map Controls and Simplified Transient Proxies</h1>
     <div class="paper-author">Ibby Benali</div>
     <div class="paper-affil">
       Independent Researcher &middot; <a href="https://ibbybenali.ai">ibbybenali.ai</a> &middot; <a href="https://marsgrid.ibbybenali.ai">marsgrid.ibbybenali.ai</a> &middot; <a href="https://github.com/IbbyBenali/MarsMV4">github.com/IbbyBenali/MarsMV4</a><br/>
-      <em>With coding, mathematical verification, and experimental automation support from Google Gemini (Neon / Antigravity).</em><br/>
-      Translating <a href="https://github.com/evaccorp/MarsMV4">evaccorp/MarsMV4</a> by <a href="https://x.com/cirnosad">@cirnosad</a> (MITNC-1.0) on RTE France <a href="https://github.com/rte-france/Grid2Op">Grid2Op</a> / <a href="https://github.com/BDonnot/lightsim2grid">LightSim2Grid</a> &middot; Verified on Apple M5 Max
+      <em>With coding, mathematical checking, and experimental automation support from Google Gemini (Neon / Antigravity).</em><br/>
+      PyTorch/C++20 adaptation inspired by <a href="https://github.com/evaccorp/MarsMV4">evaccorp/MarsMV4</a> (<a href="https://x.com/cirnosad">@cirnosad</a>, MITNC-1.0: MIT + No Claude) on RTE France <a href="https://github.com/rte-france/Grid2Op">Grid2Op</a> / <a href="https://github.com/BDonnot/lightsim2grid">LightSim2Grid</a> &middot; Apple M5 Max
     </div>
   </header>
 
@@ -427,70 +429,52 @@
   <section class="abstract">
     <div class="abstract-title">Abstract</div>
     <p>
-      Large Language Models (LLMs) require gigabytes of memory, operate on second-scale latencies, and provide no physical manifold guarantees, making them structurally unsuited for sub-millisecond electrical power-grid stabilization. We independently audit all 26,979 lines of <strong>Mars v4</strong> (<code>evaccorp/MarsMV4</code>, 32,666 parameters = 63.80 KB Q1.15 / 31.90 KB INT8), passing all CPU/NEON and 40-core Apple M5 Max Metal 4 GPU verification gates built fresh from clean source (399/400 Metal-vs-CPU Top-1 parity, 297.7 K boards/s forward, 232.8 K MCTS sims/s). We formalize its core mathematical primitives&mdash;exact Cayley&ndash;M&ouml;bius \(S^2\) Landau&ndash;Lifshitz&ndash;Gilbert (LLG) updates, analytical Graph-Laplacian Green&rsquo;s operators, regional \(SO(3)\) Kadanoff V-cycles, and per-node equivariant readouts&mdash;and translate them onto real-time power-grid blackout, geomagnetic storm, cyber-physical defense, and hierarchical context-window benchmarks across <strong>20 multi-seed experimental suites</strong> (14- to 10,000-substation topologies).
+      Large Language Models require gigabytes of memory and respond on second timescales, making them unsuitable for tight electrical control loops. We build a PyTorch and C++20 adaptation inspired by the 32,666-parameter native-\(S^2\) Cayley&ndash;M&ouml;bius Landau&ndash;Lifshitz&ndash;Gilbert (LLG) spinor and bilinear attention blocks of <strong>Mars v4</strong> (<code>evaccorp/MarsMV4</code>, trained fresh from scratch&mdash;zero Othello weights reused) and evaluate it on two distinct simulator classes: (i) <strong>real steady-state AC load flow</strong> (RTE France&rsquo;s <code>Grid2Op</code> / <code>LightSim2Grid</code>, 5-minute steps, 14&ndash;118 substations) and (ii) <strong>simplified custom synthetic ODE proxies</strong> (5 ms swing, correlated line-trip storm proxy, 3rd-order voltage-collapse proxy, white-box PGD cyber-spoofing, and 6-hour thermal/drift checks).
     </p>
     <p>
-      Across 60&ndash;400 runs per model, 22.3 KB INT8 <code>Mars-Grid-14-Equiv</code> achieves <strong>91.8 &plusmn; 6.7%</strong> zero-shot Top-5 recall on unseen Line-12 failures (+35.9 pp over MLP) and beats 151-sim AC brute force live (426.3 vs. 377.3 steps); 24.2 KB INT8 <code>Mars-Grid-36</code> triggers a <strong>&gt;4.5&sigma;</strong> zero-shot Winter breakout (227.2 steps in 11.3 ms) over a GNN handed the <em>exact same</em> live Green&rsquo;s matrices (151.9). On sub-second swing dynamics, 40-step BPTT lifts 4.6 KB INT8 <code>Mars-Swing</code> to <strong>82.1%</strong> on G5 storms (0.0% drop under 20% lying wires) and <strong>88.7%</strong> on 3rd-order voltage collapse (3.94&times; AVR); a 40-step RL survival head lifts 14-bus 2-ply search to 436.9 steps (&minus;26% breaker wear); and a <strong>2.12 KB Packed-INT4</strong> C++20 kernel runs 118 buses in <strong>1.19&ndash;1.32 ms</strong>. Against a malicious AI combining worst-case Fiedler N-2 cuts with white-box PGD FDIA + 20% wire spoofing (Suites #18&ndash;#19), layering <strong>Hardwired Local Droop + Kirchhoff Physics Innovation Gate + Bounded Residual Smooth-Pole \(S^2\) Mars</strong> catches <strong>97.7%</strong> of forged packets (0.0% false alarms), holds 65.0% clean / 60.0% stealth / 40.0% combined (&ge; hardwired Droop 36.7%), and achieves a <strong>record 48.9 &plusmn; 0.8% zero-shot on 118 buses</strong> (vs. 41.7% Droop; LayerNorm GNN 33.3 &plusmn; 17.8%). Finally, Suite #20 proves Mars&rsquo;s hierarchical &ldquo;context window&rdquo; math: a 3-level C++20 <strong>Kadanoff \(O(N)\) V-Cycle</strong> solves <strong>10,000 continental substations in 0.471 ms</strong> (135,651&times; faster than ~63.9 s exact inversion), and a 3.9 KB 3-scale \(S^2\) temporal memory reaches <strong>0.9947 AUROC</strong> on 6-hr pre-trip GIC heating and <strong>0.7905 AUROC</strong> on low-and-slow FDIA drift.
+      Our strongest replicated finding is on RTE&rsquo;s 36-substation zero-shot Winter switching benchmark (trained on 525 Spring+Summer states, zero February data): <strong>24.2 KB INT8 <code>Mars-Grid-36</code></strong> survives <strong>232.8 &plusmn; 11.8</strong> steps (Orig 12) and <strong>256.8 &plusmn; 12.7</strong> (Fresh 12), well ahead of a <strong>51.0 KB matched-VC <code>Std-GNN-36</code></strong> (<code>151.6 / 186.0</code>) and a <strong>42.0 KB standard QKV Transformer</strong> (<code>159.0 / 213.8</code>). Critically, replacing ONLY \(S^2\) LLG with ordinary LayerNorm inside Mars&rsquo;s exact bilinear attention block (<strong><code>Attn-LN-36</code>, 24.7 KB</strong>) already reaches <strong>220.6 &plusmn; 18.8 / 224.4 &plusmn; 19.7</strong> (though dropping to <code>154.2</code> at 4-bit vs Mars&rsquo;s <code>193.8</code>), showing most of the jump over graph-convolution baselines comes from Mars&rsquo;s compact bilinear attention block with \(S^2\) LLG adding a smaller margin. Plain 147-action curated AC brute force (<strong>0.106&ndash;0.145 s</strong>) still wins overall at <strong>334.2 / 425.8</strong>. Blank-map ablations (<code>ops = 0</code>) show Mars barely reads the unweighted Graph-Laplacian bias (<code>232.8 &rarr; 232.9</code> on 36b; <code>76.7% &rarr; 77.3%</code> on 14b; <code>49.3% &rarr; 49.5%</code> on 118b), explaining why 20% wire-status corruption had zero effect. On 200 synthetic 118-bus shocks, 4.6 KB <code>Mars-Swing-BPTT</code> (<strong>49.3 &plusmn; 0.8%</strong>) <strong>ties</strong> Local Droop (<strong>50.0%</strong>), while <code>Std-GNN-BPTT</code> (<code>42.0 &plusmn; 12.7%</code>) spans <code>47.5%</code>, <code>54.0%</code>, and <code>24.5%</code> across 3 seeds. On fixed-14b synthetic proxies and uncompressed 14b live switching, <code>Std-GNN</code> ties or leads.
     </p>
     <div class="keywords">
-      <strong>Keywords:</strong> Geometric Deep Learning, \(S^2\) Spinor LLG Integrators, Graph-Laplacian Green&rsquo;s Operators, Power-Grid Blackout Prevention, Geomagnetic Storms (GIC), Sub-Millisecond Edge Control, Differentiable Physics (BPTT), INT4 Quantization.
+      <strong>Keywords:</strong> \(S^2\) Spinor LLG Integrators, Cayley&ndash;M&ouml;bius Unitarity, Substation Topology Control, Grid2Op, Blank-Map Ablations, Quantized Edge Controllers, Power-Grid Simulators.
     </div>
   </section>
 
-  <!-- =================================================================== -->
   <!-- SECTION 1 -->
-  <!-- =================================================================== -->
-  <h2>1. Introduction &amp; Motivation</h2>
+  <h2>1. Introduction, Scope &amp; Revision Transparency</h2>
   <p>
-    Cascading electrical blackouts unfold across two unforgiving physical timescales: sub-second electromechanical rotor swings and voltage collapses (10&ndash;500 ms), followed by second-to-minute thermal line overloads and protective relay cascades.<sup class="cite">[4]</sup> Conventional Large Language Models are fundamentally mismatched to both regimes due to multi-gigabyte memory footprints, second-scale latencies, and unconstrained Euclidean representations that fail under aggressive quantization or out-of-distribution topology breaks. Conversely, exhaustive AC optimal power flow or brute-force topology search scales combinatorially&mdash;evaluating 66,810 unitary busbar splits on a 36-substation regional grid requires ~44 seconds, far too slow for real-time emergencies.
+    Power-grid emergencies span two physical timescales: sub-second electromechanical rotor swings and voltage collapses (10&ndash;500 ms), followed by minute-scale thermal overloads and protective relay cascades.<sup class="cite">[4]</sup> Standard Large Language Models require gigabytes of memory and second-scale latencies, while exhaustive AC topology search grows combinatorially (evaluating all 66,810 unitary busbar splits on a 36-substation grid takes ~44 s). <strong>Mars v4</strong> (<code>MarsV4_H4_MasterV4_L26</code>, authored by <code>@cirnosad</code> / EVAC Corporation under <code>MITNC-1.0</code>)<sup class="cite">[1]</sup> packs an Othello evaluator into 32,666 parameters (63.80 KB Q1.15 / 31.90 KB INT8) by constraining hidden states to unit 3D spheres \(\mathbf{s}_{i,h} \in S^2\) updated via weight-tied Cayley&ndash;M&ouml;bius Landau&ndash;Lifshitz&ndash;Gilbert (LLG) integrators with zero LayerNorm.
   </p>
   <p>
-    <strong>Mars v4</strong> (<code>MarsV4_H4_MasterV4_L26</code>, authored by <code>@cirnosad</code> / EVAC Corporation and released under <code>MITNC-1.0</code> inviting reverse-engineering)<sup class="cite">[1]</sup> offers an alternative systems-and-geometry blueprint. By constraining every hidden channel to a unit 3D sphere \(\mathbf{s}_{i,h} \in S^2\), evolving states via weight-tied Landau&ndash;Lifshitz&ndash;Gilbert (LLG) updates coupled by analytical discrete Green&rsquo;s operators, and pairing a 32,666-parameter neural evaluator with exact search, it fits entirely inside on-chip SRAM (63.80 KB Q1.15 / 31.90 KB INT8). In this study, we (i) independently audit and benchmark Mars v4 on Apple Silicon CPU and Metal 4 GPU hardware, (ii) establish an exact mathematical isomorphism between Mars v4&rsquo;s equations and AC / quasi-DC power-network physics, and (iii) evaluate clean-room translations (<strong>Mars-Grid</strong> and <strong>Mars-Swing</strong>) across 20 reproducible multi-seed, cyber-defense, and context-window suites using zero external dataset downloads.
+    In this working draft (<strong>v0.3, updated Dec 27, 2026</strong>), we evaluate a PyTorch/C++20 adaptation of Mars v4&rsquo;s \(S^2\) spinor and bilinear attention blocks across two explicitly separated simulator tiers:
+  </p>
+  <ol>
+    <li><strong>Real steady-state AC load flow (5-minute steps):</strong> RTE France&rsquo;s open-source <code>Grid2Op</code> v1.13.0 and <code>LightSim2Grid</code> v1.4.0 benchmarks on 14-, 36-, and 118-substation grids.<sup class="cite">[2,3]</sup></li>
+    <li><strong>Simplified custom synthetic ODE proxies (5 ms steps):</strong> Custom Python 2nd-order swing, correlated line-trip storm proxy, 3rd-order voltage-collapse proxy, white-box PGD cyber-spoofing, and 6-hour heating/drift scripts built on IEEE/Grid2Op wiring diagrams with invented line weights, inertia, damping, shocks, and full-bus batteries (except the 5-bus sparse check). These are exploratory sanity checks, not 3-phase EMT or GIC transformer simulators.</li>
+  </ol>
+
+  <div class="caveat-box">
+    <strong>Revision Notes &amp; Seeding Reproducibility (v0.3, Dec 27, 2026):</strong> This draft incorporates follow-up controls and corrections: (1) 36-bus Attention+LayerNorm (<code>Attn-LN-36</code>), QKV Transformer, 51 KB matched-VC <code>Std-GNN-36</code>, and blank-map (<code>ops = 0</code>) ablations; (2) prominent reporting of curated 0.11&ndash;0.14 s AC brute force winning 36-bus overall and negative 36-bus 2-ply results (202.6 vs 232.3); (3) both FP32 (Std-GNN 423.9 &gt; Mars 414.7) and INT8 14-bus live scores plus mixed 4-bit outcomes; (4) a single 200-event 118-bus synthetic draw (Mars 49.3% ties Droop 50.0%; Std-GNN 3 seeds: 47.5%, 54.0%, 24.5%); (5) renaming our PD teacher from &ldquo;Oracle&rdquo; to <em>PD Heuristic</em> and reporting distinct event counts; (6) dropping extrapolated 10K-bus speedups and clarifying C++20 FP32 intermediate math; and (7) preserving earlier scripts verbatim matching <code>results/verified_m5_max_logs.txt</code> (noting 7 earlier scripts called <code>manual_seed</code> inside <code>train_*</code> after model init, while all 4 follow-up scripts in <code>results/followup_ablations_m5_max.txt</code> set seeds strictly before model init).
+  </div>
+
+  <h3>1.1 Related Work &amp; Specific Empirical Contribution</h3>
+  <p>
+    Substation topology switching with GNNs, RL, and Top-\(K\) AC verification is a well-established domain led by RTE France&rsquo;s L2RPN competitions (2020&ndash;2022),<sup class="cite">[3]</sup> alongside academic work on Cayley-orthogonal neural controllers and Graph-Laplacian GIC modeling.<sup class="cite">[5]</sup> Our narrow empirical finding is that a <strong>24.2 KB network adapted from Mars v4&rsquo;s compact bilinear attention and \(S^2\) spinor blocks outperforms matched and 2.1&times; larger graph-convolution baselines and a standard QKV Transformer on RTE&rsquo;s 36-substation zero-shot Winter benchmark</strong>, with follow-up controls showing Mars&rsquo;s bilinear attention block accounts for most of the gain over graph nets and \(S^2\) LLG adds a smaller margin.
   </p>
 
-  <h3>1.1 Related Work &amp; Novelty</h3>
-  <p>
-    Applying Graph Neural Networks, reinforcement learning, and Top-\(K\) AC power-flow verification to substation topology control is an active field pioneered by RTE France&rsquo;s L2RPN competitions (2020&ndash;2022),<sup class="cite">[2,3]</sup> alongside academic research on physics-informed and Cayley-orthogonal neural controllers for sub-second transient stability and Graph-Laplacian DC modeling of geomagnetically induced currents.<sup class="cite">[5]</sup> Existing grid-AI controllers, however, predominantly rely on megabyte-scale unconstrained Euclidean activations with LayerNorm/BatchNorm executing in Python on centralized servers. Our specific novel contribution is translating Mars v4&rsquo;s <strong>native-\(S^2\) Cayley&ndash;M&ouml;bius LLG spinor dynamics</strong> + <strong>dynamically re-inverted live Graph-Laplacian Green&rsquo;s resolvents</strong> into a <strong>2.12&ndash;24.2 KB bit-accurate INT4/INT8 edge architecture</strong>&mdash;and empirically isolating where \(S^2\) unitarity strictly outperforms matched LayerNorm GNNs handed the exact same live Green&rsquo;s matrices (&gt;4.5&sigma; low-data 36-bus Winter generalization, zero-shot 14&rarr;118 scale transfer without LayerNorm blowup, and 1.19 ms national-grid execution in 2,170 bytes of Packed-INT4 C++20 suitable for EMP-shielded local substation DSPs).
-  </p>
-
-  <!-- =================================================================== -->
   <!-- SECTION 2 -->
-  <!-- =================================================================== -->
-  <h2>2. Independent Audit &amp; Reverse-Engineering of Mars v4</h2>
-
-  <h3>2.1 Origin &amp; Codebase Security Audit</h3>
+  <h2>2. Upstream Build Check &amp; Exact \(S^2\) Unitarity Foundations</h2>
   <p>
-    Public lab notes by <code>@cirnosad</code> (Dec 2025&ndash;Dec 2026) trace Mars v4 from <em>Relativistic Soliton Mechanics</em> and spinor field theory through a 32K-parameter self-play Othello prototype (&ldquo;80s console prank&rdquo;): looping a single layer 4&times; lifted winrate from ~15% to 40%, recognizing the loop as a discretized differential equation and lifting it onto an \(S^2\)/Lie-algebra integrator pushed performance past 50 MB engines, and inline PTX SRAM-resident co-design eliminated L2/VRAM traffic.<sup class="cite">[1]</sup>
-  </p>
-  <p>
-    Auditing all 26,979 lines across <code>src/</code> and <code>mac/</code> confirmed zero network calls (<code>socket</code>, <code>curl</code>, <code>NSURL</code>), zero process spawns (<code>system</code>, <code>popen</code>, <code>exec*</code>), zero obfuscation, byte-exact <code>marsv4_metal_src.inc</code> embedding, valid SHA-256 dataset checksums, and a clean <code>LOMG</code> v11 checkpoint (32,666 FP32 weights). Deleting all prebuilt binaries and compiling fresh from audited source on an <strong>Apple M5 Max</strong> (18 CPU cores, 40-core Metal 4 GPU, 128 GB Unified Memory) passed every verification gate:
-  </p>
-  <ul>
-    <li><strong>CPU/NEON Verification (6/6 PASS):</strong> Exact <code>Perft(1..5)</code> = 4, 12, 56, 244, 1396; NEON 4-lane Kogge&ndash;Stone 0 bit errors across 2,000 boards; Exact &amp; WDL endgame solver 0/0/0 errors vs. brute-force minimax (96 boards); exact 12-FLOP \(S^2\) dyadic step-halving error \(1.67\times 10^{-16}\) and 128-loop unitarity \(2.22\times 10^{-16}\); exact \(D_4\) value equivariance \(\max|\Delta V| = 0.00\); Probe-400 CPU accuracy <code>Leg=100.0%</code>, <code>ValS=93.9%</code>, <code>MAE=0.350/0.350/0.349</code> (FP32/Q1.15/INT8) at 0.842 ms/board on 1 CPU core.</li>
-    <li><strong>Apple M5 Max 40-Core Metal 4 GPU (ALL PASS):</strong> Running <code>test --full --solver-threads 18</code> achieved <strong>399/400 (99.75%) Metal-vs-CPU Top-1 parity</strong> (64/64 on bench probe; mean \(|\Delta V| = 4.69\times 10^{-4}\), max \(5.23\times 10^{-3}\)). Running <code>bench --movetime 50 --solver-threads 18</code> measured <strong>0.860 ms/batch (B=256) = 297.7 K boards/sec</strong> Metal MMA forward and <strong>232.8 K MCTS simulations/sec</strong> (11,657 cold simulations in 50.07 ms, batch fill 201.6/256).</li>
-  </ul>
-
-  <h3>2.2 Demystifying &ldquo;SVD + Spinor ODE + MLP&rdquo;</h3>
-  <p>
-    Code inspection of <code>src/marsv4_cpu_ref.h</code> and <code>src/mp2s_optimizer.h</code> clarifies three commonly conflated mechanisms: (1) <strong>Spinor ODE/PDE</strong>: each of 64 squares holds \(H=24\) unit vectors \(\mathbf{s}_{i,h}\in S^2\) (\(D=72\)) evolved across weight-tied ticks (\(K_1=3 \to\) 2-level Kadanoff V-cycle \(64\to 17\to 64 \to K_2=6 \to\) 15-region Macro PDE \(K_m=4\)) with zero LayerNorm; (2) <strong>SVD (Zero LAPACK SVD at Inference)</strong>: startup basis whitening (<code>marsv4_cpu_ref.h:340-530</code>) runs 60 sweeps of cyclic Jacobi eigendecomposition + L&ouml;wdin \(S^{-1/2}\) orthonormalization on 11 fixed \(64\times 64\) discrete stencils, while the training-only <code>MP-2S</code> optimizer (<code>mp2s_optimizer.h:179-250</code>) computes polar factors \(UV^\top\) via 5-step quintic Newton&ndash;Schulz under Kronecker \(C_L^{-1/4}, C_R^{-1/4}\) preconditioning;<sup class="cite">[6]</sup> and (3) <strong>Axial MLP</strong>: a compact per-node bottleneck (<code>144 &rarr; 16 &rarr; 48 (SiLU) &rarr; 16 &rarr; 72</code>) mixing cross-head spinors between attention ticks.
-  </p>
-
-  <!-- =================================================================== -->
-  <!-- SECTION 3 -->
-  <!-- =================================================================== -->
-  <h2>3. Mathematical Foundations &amp; Electrical Grid Isomorphism</h2>
-  <p>
-    Each substation \(i \in \{1,\dots,N\}\) carries \(H \in \{12, 16\}\) unit spinors \(\mathbf{s}_{i,h} \in S^2 \subset \mathbb{R}^3\). Given effective driving field \(\mathbf{B} \in \mathbb{R}^3\), precession rate \(c_\omega = \tfrac{1}{2}\operatorname{softplus}(\omega)\), and Gilbert damping \(\gamma = 0.8\,\sigma(\tilde{\gamma})\), each tick executes two exact \(S^2\)-preserving rational maps with zero transcendental calls:
+    Compiling upstream <code>evaccorp/MarsMV4</code> fresh from source on an <strong>Apple M5 Max</strong> (18 CPU cores, 40-core Metal 4 GPU) passed its built-in CPU/NEON verification suite (exact <code>Perft(1..5)</code>, <code>0/0/0</code> endgame solver, <code>1.67e-16</code> dyadic step-halving, <code>2.22e-16</code> 128-loop \(S^2\) unitarity, <code>0.00</code> \(D_4\) value equivariance, Probe-400 <code>Leg=100%</code> / <code>ValS=93.9%</code>) and Metal 4 GPU check (<strong>399/400</strong> Metal-vs-CPU parity, <strong>297.7K boards/s</strong> forward, <strong>232.8K MCTS sims/s</strong>). Live Othello tournament Elo vs. external Egaroucid L20 remains author-reported.
   </p>
 
   <div class="theorem-env">
-    <div class="theorem-head"><strong>Theorem 1 (Bounded Cayley \(SO(3)\) Precession).</strong><span class="thm-src">marsv4_cpu_ref.h:1049&ndash;1063</span></div>
+    <div class="theorem-head"><strong>Theorem 1 (Bounded Cayley \(SO(3)\) Precession).</strong><span class="thm-src">Exact Norm Preservation</span></div>
     <p class="theorem-stmt">With rotation cap \(u_{\max} = 1.25\), the rational precession update maps any unit vector \(\mathbf{s} \in S^2\) onto \(S^2\) identically:</p>
     <div class="eq-row">
       <div class="eq-math">$$\mathbf{r} = \frac{c_\omega}{\sqrt{1 + c_\omega^2 \|\mathbf{B}\|^2 / u_{\max}^2}}\,\mathbf{B}, \qquad \mathbf{s}_{\text{rot}} = \mathbf{s} + \frac{2}{1 + \|\mathbf{r}\|^2}\Big(\mathbf{r} \times \mathbf{s} + \mathbf{r} \times (\mathbf{r} \times \mathbf{s})\Big).$$</div>
       <div class="eq-num">(1)</div>
     </div>
-    <p class="proof-p"><span class="proof-lbl">Proof.</span> Writing \([\mathbf{r}]_\times \mathbf{s} = \mathbf{r} \times \mathbf{s}\), Equation (1) equals the Cayley transform \(R(\mathbf{r}) = (I - [\mathbf{r}]_\times)^{-1}(I + [\mathbf{r}]_\times) \in SO(3)\). Since \(R(\mathbf{r})^\top R(\mathbf{r}) = I\) and \(\det R(\mathbf{r}) = +1\), \(\|\mathbf{s}_{\text{rot}}\|_2 = \|\mathbf{s}\|_2 = 1\) identically.<sup class="cite">[6]</sup> <span class="qed">&#9633;</span></p>
+    <p class="proof-p"><span class="proof-lbl">Proof.</span> Writing \([\mathbf{r}]_\times \mathbf{s} = \mathbf{r} \times \mathbf{s}\), Eq. (1) equals the Cayley transform \(R(\mathbf{r}) = (I - [\mathbf{r}]_\times)^{-1}(I + [\mathbf{r}]_\times) \in SO(3)\). Since \(R(\mathbf{r})^\top R(\mathbf{r}) = I\) and \(\det R(\mathbf{r}) = +1\), \(\|\mathbf{s}_{\text{rot}}\|_2 = \|\mathbf{s}\|_2 = 1\) identically.<sup class="cite">[6]</sup> <span class="qed">&#9633;</span></p>
   </div>
 
   <div class="theorem-env">
@@ -500,596 +484,421 @@
       <div class="eq-math">$$\mathbf{p} = \frac{\gamma}{2\sqrt{1 + \|\mathbf{B}\|^2}}\,\mathbf{B}, \quad p_0 = 1 + \frac{\|\mathbf{p}\|^2}{4}, \qquad \mathbf{s}' = \frac{(p_0^2 - \|\mathbf{p}\|^2)\,\mathbf{s}_{\text{rot}} + 2(\mathbf{p}\cdot\mathbf{s}_{\text{rot}} + p_0)\,\mathbf{p}}{(p_0^2 + \|\mathbf{p}\|^2) + 2p_0(\mathbf{p}\cdot\mathbf{s}_{\text{rot}})}.$$</div>
       <div class="eq-num">(2)</div>
     </div>
-    <p class="proof-p"><span class="proof-lbl">Proof.</span> Let \(a = \mathbf{p}\cdot\mathbf{s}_{\text{rot}}\) and \(q = \|\mathbf{p}\|^2\). Expanding \(\|\mathbf{s}'\|_2^2\) using \(\|\mathbf{s}_{\text{rot}}\|_2^2 = 1\) gives numerator \((p_0^2 - q)^2 + 4(a + p_0)^2 q + 4(p_0^2 - q)(a + p_0)a = (p_0^2 + q + 2p_0 a)^2\), canceling the squared denominator identically so \(\|\mathbf{s}'\|_2 = 1\). Exact dyadic step-halving achieves \(1.67\times 10^{-16}\) error in 12 FLOPs. <span class="qed">&#9633;</span></p>
+    <p class="proof-p"><span class="proof-lbl">Proof.</span> Let \(a = \mathbf{p}\cdot\mathbf{s}_{\text{rot}}\) and \(q = \|\mathbf{p}\|^2\). Expanding \(\|\mathbf{s}'\|_2^2\) with \(\|\mathbf{s}_{\text{rot}}\|_2^2 = 1\) gives numerator \((p_0^2 - q)^2 + 4(a + p_0)^2 q + 4(p_0^2 - q)(a + p_0)a = (p_0^2 + q + 2p_0 a)^2\), canceling the squared denominator identically so \(\|\mathbf{s}'\|_2 = 1\). <span class="qed">&#9633;</span></p>
   </div>
 
   <div class="theorem-env">
-    <div class="theorem-head"><strong>Proposition 3 (Electrical Resolvent Isomorphism).</strong><span class="thm-src">0.45 &micro;s (14b) &middot; 16.7 &micro;s (36b) &middot; 466 &micro;s (118b)</span></div>
-    <p class="theorem-stmt">Linearized AC Line Outage Distribution Factors (LODFs) and quasi-DC Geomagnetically Induced Current (GIC) neutral-voltage distributions both obey regularized Graph-Laplacian resolvents of the live energized grid \(\mathcal{E}_{\text{live}}\):</p>
-    <div class="eq-row">
-      <div class="eq-math">$$L_w \boldsymbol{\theta} = \mathbf{P}, \qquad \big(\operatorname{diag}(R_g^{-1}) + L_{\text{DC}}\big)\mathbf{v}_g = \mathbf{J}_{\text{geo}}, \qquad G_{\text{live}} = \big(0.5\,I + L_{\text{norm}}(\mathcal{E}_{\text{live}})\big)^{-1}.$$</div>
-      <div class="eq-num">(3)</div>
-    </div>
-    <p class="proof-p">Recomputing \(G_{\text{live}}\) dynamically upon any line trip provides every substation immediate global sensitivity to unseen topologies.<sup class="cite">[4,5]</sup></p>
+    <div class="theorem-head"><strong>Remark 3 (Graph-Laplacian Structural Analogy &amp; Empirical Blank-Map Finding).</strong><span class="thm-src">Not Electrical Y<sub>bus</sub> Yet</span></div>
+    <p class="proof-p">Linearized AC power flow (\(L_w\boldsymbol{\theta} = \mathbf{P}\)) and quasi-DC GIC networks (\((\operatorname{diag}(R_g^{-1}) + L_{\text{DC}})\mathbf{v}_g = \mathbf{J}_{\text{geo}}\)) share a Graph-Laplacian resolvent structure.<sup class="cite">[4,5]</sup> However, our current neural code builds \(G_{\text{live}} = (0.5I + L_{\text{norm}}(\mathcal{E}_{\text{live}}))^{-1}\) from <strong>unweighted binary adjacency</strong> (no line susceptances \(B_{ij}\) or grounding resistances \(R_g\)) and passes it only as an additive scalar bias <code>ebias = U_e @ ops</code> inside attention softmax. Because learned weights <code>|U_e| &approx; 0.13&ndash;0.18</code> are small relative to Q&middot;K logits, blank-map tests (<code>ops = 0</code>, Sections 3.1&ndash;3.3) confirm trained Mars networks barely read <code>ops</code>. Direct electrical-admittance aggregation remains open future work.</p>
   </div>
 
   <div class="theorem-env">
-    <div class="theorem-head"><strong>Proposition 4 (Singularity-Free North-Pole \(S^2\) Lift &amp; Bounded Residual Control).</strong><span class="thm-src">Suite #19 &middot; 0 extra params</span></div>
-    <p class="theorem-stmt">Replacing raw \(\mathbf{e}/\|\mathbf{e}\|\) with a North-Pole Cayley lift bounds the input Jacobian globally (\(\le 2\)), and residual gating preserves a hardwired local-droop safety floor:</p>
+    <div class="theorem-head"><strong>Proposition 4 (Smooth-Pole North-Pole \(S^2\) Lift &amp; Bounded Residual Control).</strong><span class="thm-src">Suite #19 &middot; 0 extra params</span></div>
+    <p class="theorem-stmt">Replacing \(\mathbf{e}/\|\mathbf{e}\|\) with a North-Pole Cayley lift bounds the input Jacobian globally (\(\le 2\)), and residual gating keeps hardwired local droop as a fail-safe floor:</p>
     <div class="eq-row">
       <div class="eq-math">$$\mathbf{s}_0(\mathbf{e}) = \operatorname{Cayley}\!\left(\frac{\mathbf{e}}{\sqrt{1 + \|\mathbf{e}\|^2}}\right)\hat{\mathbf{z}} \in S^2, \qquad u_i = u_i^{\text{droop}} + (1 - \alpha_{\text{tamper}})\operatorname{clip}\!\big(u_i^{\text{Mars}}, -\Delta u_{\max}, +\Delta u_{\max}\big).$$</div>
-      <div class="eq-num">(4)</div>
+      <div class="eq-num">(3)</div>
     </div>
-    <p class="proof-p">Eliminates the \(1/\|\mathbf{e}\|\) zero-equilibrium gradient blow-up exploited by white-box PGD in Suite #18 while keeping \(\|\mathbf{s}_0\|_2 = 1\) identically and degrading smoothly to un-hackable local droop when \(\alpha_{\text{tamper}} \to 1\).</p>
-  </div>
-
-  <div class="theorem-env">
-    <div class="theorem-head"><strong>Proposition 5 (Kadanoff \(O(N)\) Spatial V-Cycle &amp; Multi-Scale \(S^2\) Temporal Memory).</strong><span class="thm-src">Suite #20 &middot; 10K buses in 0.471 ms</span></div>
-    <p class="theorem-stmt">Coarsening sparse diagonally dominant \(M = 0.5I + L_{\text{norm}}\) across 3 levels (\(N \to N/16 \to N/256\)) solves \(G_{\text{live}}\mathbf{b}\) in \(O(N)\) work, while timescale-separated \(S^2\) spinors preserve exact unitarity over arbitrary multi-hour horizons:</p>
-    <div class="eq-row">
-      <div class="eq-math">$$M^{(\ell+1)} = R_\ell M^{(\ell)} P_\ell \;\; (\nu=4\text{ Jacobi}), \qquad \mathbf{s}^{(k)}_{t+1} = \operatorname{S2LLG}\!\big(\mathbf{s}^{(k)}_t, \mathbf{B}_t; \tau_k\big) \in S^2 \;\; (k \in \{\text{5m, 30m, 3h}\}).$$</div>
-      <div class="eq-num">(5)</div>
-    </div>
-    <p class="proof-p">Eliminates the \(O(N^3)\) continental inversion bottleneck (135,651&times; speedup at \(N=10{,}000\)) and prevents Euclidean recurrent norm blow-up across 1,000+ OOD steps.</p>
+    <p class="proof-p">Eliminates the \(1/\|\mathbf{e}\|\) zero-equilibrium gradient spike exploited by white-box PGD in Suite #18 while keeping \(\|\mathbf{s}_0\|_2 = 1\) identically and falling back cleanly to local droop when \(\alpha_{\text{tamper}} \to 1\).</p>
   </div>
 
   <figure class="acad-table">
-    <figcaption><strong>Table 1:</strong> Structural isomorphism between Mars v4 (Othello) and Mars-Grid / Mars-Swing (AC Power Grids).</figcaption>
-    <table class="booktabs">
-      <thead>
-        <tr>
-          <th style="width:28%;">Mars v4 Primitive (Othello)</th>
-          <th style="width:33%;">AC Power-Grid &amp; GIC Physics</th>
-          <th style="width:39%;">Mars-Grid / Mars-Swing Implementation</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>64 squares with \(S^2\) unit spinors</th>
-          <td>\(N\) substations with phase oscillators \((\theta_i, \omega_i, V_i)\)</td>
-          <td>\(H = 12\text{--}16\) unit spinors \(\mathbf{s}_{i,h} \in S^2\) per substation</td>
-        </tr>
-        <tr>
-          <th>Fixed \(8\times 8\) Green&rsquo;s \((0.5I + L)^{-1}\)</th>
-          <td>Admittance \(Y_{\text{bus}}\) &amp; quasi-DC GIC Laplacian</td>
-          <td><strong>Dynamic</strong> \(G_{\text{live}} = (0.5I + L_{\text{live}})^{-1}\) inverted in 0.45&ndash;466 &micro;s</td>
-        </tr>
-        <tr>
-          <th>3 matter-screened ray-gauge links</th>
-          <td>Thermal loading regimes (\(\rho = I / I_{\max}\))</td>
-          <td>3 live edge-gauge masks (normal, hot \(\rho \ge 0.80\), overload \(\rho \ge 0.98\))</td>
-        </tr>
-        <tr>
-          <th>2-Level Kadanoff V-Cycle (\(64 \to 17 \to 64\))</th>
-          <td>Local substations \(\leftrightarrow\) regional balancing zones</td>
-          <td>Regional \(SO(3)\) V-Cycle (\(N \to\) zones + hot-pool + global \(\to N\))</td>
-        </tr>
-        <tr>
-          <th>Per-square equivariant head + solver</th>
-          <td>Busbar switching / inverter control + verifier</td>
-          <td>Per-substation equivariant head + Top-\(K\) LightSim2Grid AC / N-1 check</td>
-        </tr>
-      </tbody>
-    </table>
-  </figure>
-
-  <!-- =================================================================== -->
-  <!-- SECTION 4 -->
-  <!-- =================================================================== -->
-  <h2>4. Multi-Seed Experimental Evaluation (20 Suites)</h2>
-
-  <h3>4.1 14-Substation Equivariant Switching &amp; Zero-Shot Unseen Line-12 (765 Evals/Model)</h3>
-  <p>
-    We back-ported Mars v4&rsquo;s per-substation equivariant policy head to RTE France&rsquo;s <code>rte_case14_opponent</code><sup class="cite">[2]</sup> (14 substations, 20 lines, 151 discrete topology actions) and gave <code>Std-GNN-14-Equiv</code> the identical head across 5 seeds (939 Chronic-0 train states &rarr; 60 unseen Chronic-1 live rollouts/model). We then removed 100% of Line-12 failures from training (743 states) and evaluated across <strong>153 unseen Chronic-1 Line-12 outages &times; 5 seeds = 765 zero-shot evaluations/model</strong> (Table 2).
-  </p>
-
-  <figure class="acad-table">
-    <figcaption><strong>Table 2:</strong> 14-substation equivariant switching (60 live Chronic-1 rollouts) and zero-shot unseen Line-12 outage generalization (n = 153 &times; 5 = 765 evals/model). Baselines: DoNothing = 252.5 steps; 151-sim AC Brute Force = 377.3 steps (87.7 ms).</figcaption>
-    <table class="booktabs">
-      <thead>
-        <tr>
-          <th>Model</th>
-          <th class="num">INT8 Size</th>
-          <th class="num">Offline C1 T5</th>
-          <th class="num">Live Top-5 Safe (INT8)</th>
-          <th class="num">Zero-Shot L12 T5</th>
-          <th class="num">Zero-Shot Regret</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="best-row">
-          <th>Mars-Grid-14-Equiv (\(S^2\) + Live Green&rsquo;s)</th>
-          <td class="num">22.3 KB</td>
-          <td class="num">90.1 &plusmn; 0.4%</td>
-          <td class="num">426.3 &plusmn; 23.4 (+49 vs BF)</td>
-          <td class="num">91.8 &plusmn; 6.7%</td>
-          <td class="num">0.122 &plusmn; 0.015</td>
-        </tr>
-        <tr>
-          <th>Std-GNN-14-Equiv (LN + 1-Hop)</th>
-          <td class="num">24.6 KB</td>
-          <td class="num">78.0 &plusmn; 14.6%</td>
-          <td class="num">407.1 &plusmn; 45.3</td>
-          <td class="num">76.7 &plusmn; 14.6%</td>
-          <td class="num">0.413 &plusmn; 0.314</td>
-        </tr>
-        <tr>
-          <th>Plain-MLP-14 (LN, No Graph)</th>
-          <td class="num">25.9 KB</td>
-          <td class="num">87.1 &plusmn; 4.8%</td>
-          <td class="num">403.3 &plusmn; 19.1</td>
-          <td class="num">55.9 &plusmn; 23.9%</td>
-          <td class="num">0.269 &plusmn; 0.340</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="table-note">A 2&times;2 factorial ablation (<code>exp_close_w1_2x2_14bus.py</code>) confirmed both components are necessary: dropping Live Green&rsquo;s from Mars-Grid cut unseen L12 recall to 77.3%, while giving Std-GNN identical Green&rsquo;s doubled regret (0.328 vs. 0.159). Preventive N-1 lookahead (<code>exp_preventive_14bus.py</code>) ran 14.1&times; faster than Preventive BF (12.1 ms vs. 171.3 ms).</div>
-  </figure>
-
-  <h3>4.2 36-Substation Regional Scaling: Multi-Season &gt;4.5&sigma; Breakout</h3>
-  <p>
-    On RTE&rsquo;s 36-substation, 59-line grid (66,810 unitary bus splits &rarr; ~44 s exhaustive brute force),<sup class="cite">[3]</sup> Phase A training on only 234 August states (<code>exp_close_gap1_36bus.py</code>) failed for <em>all</em> models in Winter (~144&ndash;159 vs. 144.8 DoNothing, correcting an earlier single-seed 249.0 spike). Expanding 2.24&times; to <strong>525 Spring (April) + Summer (August) states</strong> across three built-in RTE environments (<code>track1</code>, <code>icaps_2021</code>, <code>wcci_2020</code>; still zero February data) produced a <strong>&gt;4.5&sigma; breakout exclusively for <code>Mars-Grid-36</code></strong> (Table 3), even when <code>Std-GNN-36</code> received the exact same 8 live Green&rsquo;s operators.
-  </p>
-
-  <figure class="acad-table">
-    <figcaption><strong>Table 3:</strong> 36-substation zero-shot Winter generalization (525 Spring+Summer states &rarr; 60 live Winter rollouts/model, 5 seeds). Baselines: DoNothing = 144.8/864; Curated AC BF (147 sims, 104.9 ms) = 334.2/864.</figcaption>
-    <table class="booktabs">
-      <thead>
-        <tr>
-          <th>Model (Top-8 Safe)</th>
-          <th class="num">INT8</th>
-          <th class="num">Latency</th>
-          <th class="num">Winter T5 / Regret</th>
-          <th class="num">Live FP32</th>
-          <th class="num">Live INT8</th>
-          <th class="num">Live INT4</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="best-row">
-          <th>Mars-Grid-36 (\(S^2\) + Green&rsquo;s + V-Cycle)</th>
-          <td class="num">24.2 KB</td>
-          <td class="num">11.3 ms</td>
-          <td class="num">83.3 &plusmn; 4.1% / 0.153</td>
-          <td class="num">227.6 &plusmn; 17.1</td>
-          <td class="num">227.2 &plusmn; 17.7</td>
-          <td class="num">193.8 &plusmn; 32.1</td>
-        </tr>
-        <tr>
-          <th>Std-GNN-36 (LN + <em>Exact Same Green&rsquo;s</em>)</th>
-          <td class="num">24.9 KB</td>
-          <td class="num">7.7 ms</td>
-          <td class="num">72.6 &plusmn; 12.0% / 0.355</td>
-          <td class="num">150.7 &plusmn; 11.2</td>
-          <td class="num">151.9 &plusmn; 10.6</td>
-          <td class="num">155.3 &plusmn; 17.9</td>
-        </tr>
-        <tr>
-          <th>Std-GNN-36 (LN + 1-Hop)</th>
-          <td class="num">22.3 KB</td>
-          <td class="num">7.4 ms</td>
-          <td class="num">67.0 &plusmn; 12.0% / 0.376</td>
-          <td class="num">152.7 &plusmn; 6.2</td>
-          <td class="num">151.7 &plusmn; 6.5</td>
-          <td class="num">158.3 &plusmn; 10.3</td>
-        </tr>
-        <tr>
-          <th>Plain-MLP-36 (LN, No Graph)</th>
-          <td class="num">30.6 KB</td>
-          <td class="num">6.3 ms</td>
-          <td class="num">77.8 &plusmn; 3.2% / 0.249</td>
-          <td class="num">146.8 &plusmn; 2.2</td>
-          <td class="num">146.1 &plusmn; 2.4</td>
-          <td class="num">151.1 &plusmn; 10.7</td>
-        </tr>
-      </tbody>
-    </table>
-  </figure>
-
-  <h3>4.3 Sub-Second Transients, G5 Solar Storms &amp; Realistic Hardware Constraints</h3>
-  <p>
-    To evaluate sub-second electromechanical synchronization beyond 5-minute load flow, we built a vectorized 2nd-order IEEE-14 swing-equation RK4 simulator (\(\Delta t = 5\text{ ms}\), \(1.8\text{ s}\) post-fault, \(M_i \ddot{\theta}_i + D_i \dot{\theta}_i = P_i - \sum_j B_{ij}\sin(\theta_i - \theta_j) + u_i\)) excluding 4 critical HV lines from training. Models were stress-tested zero-shot under <strong>1989 Hydro-Qu&eacute;bec&ndash;class G5 Solar / Geomagnetic Storms</strong> (correlated N-2/N-3 HV corridor trips + 15&ndash;25% transformer-saturation susceptance sag),<sup class="cite">[5]</sup> <strong>80% renewable low-inertia grids</strong> (\(0.30\times M_i\)), <strong>realistic sparse/delayed hardware</strong> (5/14 battery buses, 25 ms PMU lag, Gaussian noise, ramp limits), and <strong>zero-shot cross-grid transfer (\(14\to 36\to 118\) buses)</strong> (Table 4). <em>Baseline context:</em> <strong>Classical Local Droop (+ AVR)</strong> is the universal deployed backbone of real power grids since the 1950s&ndash;60s (0 ms local frequency reflex, zero comms/cyber surface, but map-blind and fragile under 80% renewables), whereas centralized <strong>Riccati LQR</strong> represents an idealized full-state optimal-control ceiling rarely feasible online at 5 ms (13.74 ms solve on 36 buses; &gt;150 ms on 118 buses).
-  </p>
-
-  <figure class="acad-table">
-    <figcaption><strong>Table 4:</strong> Sub-second 2nd-order swing benchmarks under 1-step supervised heuristic cloning (5 seeds, 300&ndash;400 runs/model).</figcaption>
-    <table class="booktabs">
-      <thead>
-        <tr>
-          <th>Benchmark</th>
-          <th>NoCtrl / Droop / Ref</th>
-          <th class="num">Mars-Swing (4.6 KB)</th>
-          <th class="num">Std-GNN + Green&rsquo;s</th>
-          <th class="num">Plain-MLP (10.5 KB)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>14-Bus HV Faults (INT8 / INT4)</th>
-          <td>10.0% / 56.2% / 77.5% Oracle</td>
-          <td class="num">74.2 &plusmn; 0.6% / 68.5%</td>
-          <td class="num">&mdash;</td>
-          <td class="num">73.2% / 59.8 &plusmn; 8.9%</td>
-        </tr>
-        <tr>
-          <th>Ideal G5 Solar Storm (INT8)</th>
-          <td>3.8% / 33.8% / 53.8% Oracle</td>
-          <td class="num">43.8 &plusmn; 1.1%</td>
-          <td class="num">44.5 &plusmn; 1.3%</td>
-          <td class="num">31.8 &plusmn; 1.9% (&lt; Droop)</td>
-        </tr>
-        <tr class="best-row">
-          <th>Realistic G5 Storm (5/14 Buses + 25 ms)</th>
-          <td>3.8% / 7.5% / 22.5% Oracle</td>
-          <td class="num">20.0 &plusmn; 0.0% (89% Orc)</td>
-          <td class="num">18.8 &plusmn; 0.8%</td>
-          <td class="num">14.8 &plusmn; 1.8%</td>
-        </tr>
-        <tr>
-          <th>Low-Inertia 80% Renewables (5-Bus + 25 ms)</th>
-          <td>0.0% / 2.5% / 11.2&ndash;12.5% LQR</td>
-          <td class="num">13.5&ndash;14.2% (&gt; LQR)</td>
-          <td class="num">15.8 &plusmn; 0.6% (&gt; LQR)</td>
-          <td class="num">11.0&ndash;11.8%</td>
-        </tr>
-        <tr>
-          <th>Zero-Shot 14 &rarr; 36 Buses (1-Step Teacher)</th>
-          <td>16.7% / 43.3% Droop</td>
-          <td class="num">49.3 &plusmn; 2.5% (&gt; Droop)</td>
-          <td class="num">35.7 &plusmn; 15.0%</td>
-          <td class="num">Cannot execute</td>
-        </tr>
-        <tr>
-          <th>Zero-Shot 14 &rarr; 118 Buses (1-Step Teacher)</th>
-          <td>13.3% / 60.0% Droop</td>
-          <td class="num">34.7 &plusmn; 5.7% (+25 pp)</td>
-          <td class="num">9.7 &plusmn; 9.9% (&lt; NoCtrl)</td>
-          <td class="num">Cannot execute</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="table-note">Causal attribution: on ideal full-bus G5 storms, live graph coupling drives the +12 pp jump over MLP across all graph models (~44%), while \(S^2\) unitarity separates Mars-Swing under sparse/noisy hardware and 14&rarr;118 scale transfer. Under 1-step teacher cloning, classical Riccati LQR still won ideal linear grids (77.5&ndash;85%) and local droop led 118-bus&mdash;resolved via BPTT in Section 4.5.</div>
-  </figure>
-
-  <h3>4.4 Native C++20/NEON, Packed-INT4 (2.12 KB) &amp; M5 Max Metal 4 Verification</h3>
-  <p>
-    We implemented three standalone C++20/ARM64 NEON kernels compiled with <code>clang++ -O3 -std=c++20 -mcpu=apple-m5 -flto=thin</code>: FP32 NEON (<code>mars_grid_neon.cpp</code>), bit-accurate <code>ARMv8.2 SDOT</code> INT8-weight + Q1.15-state integer inference (<code>mars_grid_e2e_int8.cpp</code>), and true <strong>Packed-INT4 (2,170 bytes = 2.12 KB, two signed nibbles/byte)</strong> <code>Mars-Swing</code> (<code>mars_swing_int4.cpp</code>) across 14-, 36-, and 118-bus grids (Table 5).
-  </p>
-
-  <figure class="acad-table">
-    <figcaption><strong>Table 5:</strong> Measured hardware latency (1 Apple M5 Max CPU core) and 40-core Metal 4 GPU verification.</figcaption>
-    <table class="booktabs">
-      <thead>
-        <tr>
-          <th>Kernel / Operation</th>
-          <th class="num">14-Bus</th>
-          <th class="num">36-Bus</th>
-          <th class="num">118-Bus (186 Lines)</th>
-          <th>Verified Parity / Closed-Loop</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>Live Green&rsquo;s Inv \((0.5I + L_{\text{live}})^{-1}\)</th>
-          <td class="num">0.45 &micro;s</td>
-          <td class="num">16.73 &micro;s</td>
-          <td class="num">466.16 &micro;s (0.47 ms)</td>
-          <td>0 &micro;s cached between outages</td>
-        </tr>
-        <tr class="best-row">
-          <th>Mars-Swing FP32 / Packed-INT4 (2.12 KB)</th>
-          <td class="num">37.2 / 49.3 &micro;s</td>
-          <td class="num">142 / 196 &micro;s</td>
-          <td class="num">1.19 / 1.32 ms</td>
-          <td>True C++ G5: 42.5% INT4 vs 41.2% FP32; \(S^2\) err \(3.04\times 10^{-5}\)</td>
-        </tr>
-        <tr>
-          <th>Mars-Grid-14 E2E True INT8+Q1.15 (<code>SDOT</code>)</th>
-          <td class="num">92.8&ndash;111 &micro;s</td>
-          <td class="num">&mdash;</td>
-          <td class="num">&mdash;</td>
-          <td>32/32 RefTop1-in-Top5; \(S^2\) err \(2.37\times 10^{-5}\)</td>
-        </tr>
-        <tr>
-          <th>Online Riccati LQR Solve (SciPy Ref)</th>
-          <td class="num">1,879 &micro;s</td>
-          <td class="num">13,740 &micro;s</td>
-          <td class="num">&gt;150 ms</td>
-          <td>~820&ndash;4,180&times; slower than live Green&rsquo;s inv</td>
-        </tr>
-        <tr class="best-row">
-          <th>Mars v4 Metal 4 GPU (Apple M5 Max, 40c)</th>
-          <td colspan="3">0.860 ms/batch (B=256) = <strong>297.7K bd/s</strong> &middot; Cold MCTS <strong>232.8K sims/s</strong> (11,657 in 50.1 ms)</td>
-          <td>ALL PASS &middot; 399/400 Top-1 parity</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="table-note">One 60 Hz AC cycle spans 16,667 &micro;s; 2.12 KB Packed-INT4 Mars-Swing completes a 118-substation national pass in &lt;1/10th of a single cycle on 1 CPU core.</div>
-  </figure>
-
-  <h3>4.5 End-to-End Physics BPTT, Red-Team Stress Suite, RL 2-Ply, 118-Bus Discrete Switching &amp; Adversarial AI Defense</h3>
-  <p>
-    Our final suites directly addressed every remaining ML, operational, and security blind spot: (i) removing the weak 1-step teacher via <strong>40-step differentiable RK4 physics backpropagation (BPTT)</strong>; (ii) corrupting <strong>20% of wire-status telemetry</strong> fed into \(G_{\text{live}}\); (iii) upgrading to a <strong>3rd-order coupled dynamic voltage-collapse DAE</strong> (\(\tau_V \dot{V}_i = E_f - V_i - 0.18(Q_{\text{elec}} + Q_{\text{GIC}}) + 0.35 u_Q\), blackout if any \(V_i &lt; 0.70\text{ pu}\)); (iv) replacing our 1-step value head (which failed under 2-ply search: 202.6 vs. 232.3 on 36-bus) with a <strong>40-step Monte Carlo RL survival value head</strong> under a strict <strong>20-minute breaker-wear cooldown</strong>; (v) benchmarking <strong>118-substation discrete AC switching</strong> (<code>l2rpn_wcci_2022</code>, 186 lines, 251 actions); and (vi) <strong>Suite #18 (Adversarial AI Cyber-Physical Attack)</strong>&mdash;evaluating 60 worst-case Fiedler \(\lambda_2\) non-islanding N-2 choke-point cuts under 15&ndash;22% sag combined with stealthy white-box PGD False Data Injection Attacks (\(|\Delta\theta|\le 0.35\), \(|\Delta\omega|\le 0.65\)) and 20% wire-status corruption, alongside minimax adversarial hardening (<code>Mars-Swing-Adv</code>)<sup class="cite">[8]</sup> (Table 6).
-  </p>
-
-  <figure class="acad-table allow-break">
-    <figcaption><strong>Table 6:</strong> End-to-end physics BPTT, red-team resilience, RL 2-ply, 118-bus switching, and Suite #18 adversarial AI suite (3 seeds, INT8).</figcaption>
+    <figcaption><strong>Table 1:</strong> Structural mapping from Mars v4 (Othello) to Mars-Grid / Mars-Swing, noting what is empirically load-bearing vs. unweighted analogy.</figcaption>
     <table class="booktabs compact">
       <thead>
         <tr>
-          <th style="width:27%;">Final Red-Team / Closing Suite</th>
-          <th style="width:20%;">Baseline / Ref</th>
-          <th style="width:29%;">Mars Architecture</th>
-          <th style="width:24%;">Std-GNN / Matched Ref</th>
+          <th style="width:27%;">Mars v4 Primitive</th>
+          <th style="width:33%;">Grid Implementation</th>
+          <th style="width:40%;">Follow-Up Empirical Verdict</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th>BPTT 14-Bus G5 Storm / 20% Spoofed Wires</th>
-          <td>LQR = 83.8%</td>
-          <td class="num-wrap">82.1 &plusmn; 0.6% (0.0% drop!)</td>
-          <td class="num-wrap">83.8 &plusmn; 0.0% (0.0% drop)</td>
+          <th>64 squares with \(S^2\) spinors &amp; bilinear attn</th>
+          <td>\(H = 12\text{--}16\) spinors + low-rank <code>Mqk</code>/<code>Vmat</code> attn</td>
+          <td><strong>Bilinear attn</strong> lifts 36b GNN (152&rarr;221); \(S^2\) adds edge (233/257)</td>
         </tr>
         <tr>
-          <th>BPTT Low-Inertia 5-Bus + 25 ms + Noise</th>
-          <td>LQR = 11.2%</td>
-          <td class="num-wrap">13.8 &plusmn; 1.8% (Beats LQR)</td>
-          <td class="num-wrap">13.8 &plusmn; 0.0% (Beats LQR)</td>
-        </tr>
-        <tr class="best-row">
-          <th>BPTT Zero-Shot 14 &rarr; 36 / 14 &rarr; 118 Buses</th>
-          <td>Droop 43.3% / 41.7%</td>
-          <td class="num-wrap">69.4% / 46.1 &plusmn; 0.8% (&gt;118b)</td>
-          <td class="num-wrap">71.1% / 33.3 &plusmn; 17.8% (22&times; std)</td>
-        </tr>
-        <tr class="best-row">
-          <th>3rd-Order Voltage Collapse (\(V_i &lt; 0.70\text{ pu}\))</th>
-          <td>NoCtrl 0% / AVR 22.5%</td>
-          <td class="num-wrap">88.7 &plusmn; 0.0% (5.0 KB, 3.94&times;)</td>
-          <td class="num-wrap">91.7 &plusmn; 0.6% (4.5 KB)</td>
-        </tr>
-        <tr class="best-row">
-          <th>RL 40-Step Survival 2-Ply + Cooldown=4 (14b)</th>
-          <td>1-Ply CD=4: 412.7 (3.9)</td>
-          <td class="num-wrap">436.9 &plusmn; 19.7 (2.9 flips, &minus;26%)</td>
-          <td class="num-wrap">151-Sim AC BF = 377.3</td>
+          <th>\(8\times 8\) Green&rsquo;s \((0.5I + L)^{-1}\)</th>
+          <td>Unweighted binary \(G_{\text{live}} = (0.5I + L_{\text{live}})^{-1}\)</td>
+          <td><strong>Barely read</strong> by Mars as additive softmax bias (<code>ops=0</code> invariant)</td>
         </tr>
         <tr>
-          <th>118-Bus Discrete AC (251 Actions, 420 States)</th>
-          <td>DoNothing 201 / BF 238</td>
+          <th>Kadanoff V-Cycle (\(64\to 17\to 64\))</th>
+          <td>4-zone + hot-node + global pooling (\(N \to Z \to N\))</td>
+          <td>Same 2-of-3 seed pattern as <code>ops=0</code>; insufficient for <code>Std-GNN</code></td>
+        </tr>
+        <tr>
+          <th>Per-square equivariant head</th>
+          <td>Per-bus action scoring + Top-\(K\) AC check</td>
+          <td>Lowers 14b L12 regret; still trails 0.11 s BF on 36b</td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <!-- SECTION 3 -->
+  <h2>3. Experimental Evaluation &amp; Follow-Up Controls</h2>
+
+  <h3>3.1 36-Substation Zero-Shot Winter Controls: Attention+LayerNorm vs. \(S^2\) LLG (Real Grid2Op AC)</h3>
+  <p>
+    On RTE&rsquo;s 36-substation, 59-line grid (66,810 unitary splits; ~44 s exhaustive search),<sup class="cite">[3]</sup> training on 234 August states failed for <em>all</em> models in Winter (~144&ndash;159 vs. 144.8 DoNothing). Expanding to <strong>525 Spring + Summer states</strong> across three built-in environments (zero February data) yielded a reproducible Winter gain for <code>Mars-Grid-36</code>. Because <code>Std-GNN-36</code> exchanges node information only via <code>ops @ x</code> while <code>Mars-Grid-36</code> uses all-to-all bilinear attention, we ran controlled ablations (<code>exp_36bus_followup_ablation.py</code> &amp; <code>exp_36bus_attn_vs_s2.py</code>, 3 seeds seeded strictly before init, INT8 Top-8) comparing <code>Mars-Grid-36</code> against <strong><code>Attn-LN-36</code> (24.7 KB)</strong>&mdash;replacing ONLY \(S^2\) LLG with ordinary <code>LayerNorm</code> inside Mars&rsquo;s exact bilinear attention + axial MLP + V-cycle block&mdash;plus a standard QKV Transformer (<code>42.0 KB</code>) and a <code>51.0 KB</code> matched-V-cycle <code>Std-GNN-36</code> (Table 2).
+  </p>
+
+  <figure class="acad-table">
+    <figcaption><strong>Table 2:</strong> 36-substation zero-shot Winter follow-up controls (real Grid2Op AC, 5-min steps, 3 seeds, INT8 Top-8). Baselines: <strong>Orig 12</strong> (42..53): DoNothing = 144.8, <strong>Curated 147-sim AC BF (106.1 ms) = 334.2</strong>; <strong>Fresh 12</strong> (1042..1053): DoNothing = 154.8, <strong>Curated 147-sim AC BF (144.5 ms) = 425.8</strong>.</figcaption>
+    <table class="booktabs compact">
+      <thead>
+        <tr>
+          <th style="width:37%;">Neural Model (~11 ms + 8 AC checks)</th>
+          <th class="num" style="width:8%;">INT8</th>
+          <th class="num" style="width:17%;">Winter T5 / Reg</th>
+          <th class="num" style="width:14%;">Orig 12 Winter</th>
+          <th class="num" style="width:14%;">Fresh 12 Winter</th>
+          <th class="num" style="width:10%;">INT4 Orig</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="best-row">
+          <th>Mars-Grid-36 (Full: \(S^2\) + Bilinear Attn + VC)</th>
+          <td class="num">24.2 KB</td>
+          <td class="num">81.7 &plusmn; 3.6% / 0.135</td>
+          <td class="num"><strong>232.8 &plusmn; 11.8</strong></td>
+          <td class="num"><strong>256.8 &plusmn; 12.7</strong></td>
+          <td class="num"><strong>193.8</strong>*</td>
+        </tr>
+        <tr>
+          <th>&rarr; <em>Same weights w/ BLANK <code>ops = 0</code></em></th>
+          <td class="num">24.2 KB</td>
+          <td class="num">80.6 &plusmn; 4.6%</td>
+          <td class="num"><strong>232.9 &plusmn; 12.0</strong></td>
+          <td class="num">250.5 &plusmn; 3.7</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr>
+          <th>Mars-Grid-36 (Trained with <code>ops = 0</code>)</th>
+          <td class="num">24.2 KB</td>
+          <td class="num">83.7 &plusmn; 6.5% / 0.121</td>
+          <td class="num">219.5 &plusmn; 28.1</td>
+          <td class="num">234.5 &plusmn; 21.6</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr>
+          <th>Mars-Grid-36 (No V-Cycle / No Hot-Pool)</th>
+          <td class="num">24.2 KB</td>
+          <td class="num">80.3 &plusmn; 4.8% / 0.197</td>
+          <td class="num">212.3 &plusmn; 38.2</td>
+          <td class="num">231.7 &plusmn; 26.8</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr>
+          <th><strong>Attn-LN-36</strong> (Same Bilinear Attn+MLP+VC, <code>LN</code>)</th>
+          <td class="num">24.7 KB</td>
+          <td class="num">83.3 &plusmn; 4.3% / <strong>0.113</strong></td>
+          <td class="num">220.6 &plusmn; 18.8</td>
+          <td class="num">224.4 &plusmn; 19.7</td>
+          <td class="num">154.2</td>
+        </tr>
+        <tr>
+          <th>&rarr; <em>Same Attn-LN-36 w/ BLANK <code>ops = 0</code></em></th>
+          <td class="num">24.7 KB</td>
+          <td class="num">83.7 &plusmn; 5.1%</td>
+          <td class="num">188.6 &plusmn; 38.8</td>
+          <td class="num">200.5 &plusmn; 34.3</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr>
+          <th>Transformer-LN-36 (Std QKV + MLP + VC, <code>LN</code>)</th>
+          <td class="num">42.0 KB</td>
+          <td class="num"><strong>85.0 &plusmn; 1.4%</strong> / 0.139</td>
+          <td class="num">159.0 &plusmn; 8.4</td>
+          <td class="num">213.8 &plusmn; 16.1</td>
+          <td class="num">172.8</td>
+        </tr>
+        <tr>
+          <th>Std-GNN-36 (Matched d=48 + V-Cycle + Hot-Pool)</th>
+          <td class="num">51.0 KB</td>
+          <td class="num">73.6 &plusmn; 5.7% / 0.260</td>
+          <td class="num">151.6 &plusmn; 3.1</td>
+          <td class="num">186.0 &plusmn; 11.6</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr>
+          <th>Std-GNN-36 (Original d=32, No V-Cycle)</th>
+          <td class="num">24.9 KB</td>
+          <td class="num">69.4 &plusmn; 14.2% / 0.322</td>
+          <td class="num">160.5 &plusmn; 8.4</td>
+          <td class="num">194.0 &plusmn; 22.7</td>
+          <td class="num">&mdash;</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-note"><strong>What the controls isolate &amp; caveats:</strong> Replacing \(S^2\) LLG with ordinary LayerNorm inside Mars&rsquo;s exact bilinear attention block (<code>Attn-LN-36</code>) already jumped from <code>Std-GNN-36</code>&rsquo;s 151.6 to <strong>220.6 &plusmn; 18.8</strong> (seeds: 196.4, 242.2, 223.0) / 224.4 Fresh12, while standard QKV <code>Transformer-LN-36</code> stalled on Orig12 (159.0). Thus Mars&rsquo;s compact bilinear attention block accounts for most of the lift over graph-convolution baselines, with \(S^2\) LLG adding a smaller edge (+12 Orig12 within 1&sigma;, +32 Fresh12, and 36b INT4 retention 193.8 vs 154.2). *5-seed ref (<code>exp_close_w2_36bus_multiseason.py</code>): Mars 227.6 FP32 / 227.2 INT8 / 193.8 &plusmn; 32.1 INT4 vs Std-GNN 151.9 / MLP 146.1. Both <code>Trained ops=0</code> (~239, ~239, 180) and <code>No V-Cycle</code> (~239, ~239, 158) showed the same 2-high / 1-low seed pattern. On 36-bus 2-ply lookahead (<code>exp_mcts_2ply_grid2op.py</code>), 2-ply hurt (202.6 vs 232.3). Plain 0.11&ndash;0.14 s curated 147-sim AC BF wins overall (334.2 / 425.8), and all Winter episodes draw from one base scenario (<code>Scenario_february_dummy</code>).</div>
+  </figure>
+
+  <h3>3.2 14-Substation Equivariant Switching &amp; Seed-Fixed 2&times;2 Ablation (Real RTE Grid2Op AC)</h3>
+  <p>
+    Our earlier 14-bus scripts set the random seed <em>after</em> instantiating the model, causing baseline variance across runs (e.g. <code>76.7%</code> vs <code>88.4%</code>). Fixing seed-before-init and re-running the 5-seed 2&times;2 ablation on <code>rte_case14_opponent</code> (<code>Val = 212</code> Chronic-1 states; <code>Zero-Shot L12 = 153</code> unseen Line-12 events, <code>exp_close_w1_2x2_14bus.py</code>) plus blank-map checks yields Table 3.
+  </p>
+
+  <figure class="acad-table">
+    <figcaption><strong>Table 3:</strong> Seed-fixed 14-substation 2&times;2 ablation (5 seeds, 212 Val / 153 unseen Line-12 events). Live 12-ep Chronic-1 rollouts (<code>exp_close_gaps_14bus.py</code>, 5 seeds; DoNothing = 252.5, 151-sim AC BF = 377.3): <strong>FP32 Std-GNN = 423.9 &plusmn; 35.7 &gt; Mars = 414.7 &plusmn; 15.8</strong>; INT8 Mars = 426.3 &plusmn; 23.4 &gt; Std-GNN = 407.1 &plusmn; 45.3 (MLP 403.3).</figcaption>
+    <table class="booktabs compact">
+      <thead>
+        <tr>
+          <th style="width:31%;">Model (~22&ndash;25 KB INT8)</th>
+          <th class="num" style="width:20%;">Val T5 (FP32 / INT4)</th>
+          <th class="num" style="width:21%;">L12 T5 (FP32 / INT4)</th>
+          <th class="num" style="width:13%;">Blank <code>ops=0</code></th>
+          <th class="num" style="width:15%;">L12 Regret</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="best-row">
+          <th>Mars-Grid-14 (\(S^2\) + 1-Hop, 22.2 KB)</th>
+          <td class="num"><strong>90.2 &plusmn; 1.1%</strong> / 86.8%</td>
+          <td class="num"><strong>93.7 &plusmn; 1.2%</strong> / 67.8%</td>
+          <td class="num">88.0 &plusmn; 8.8%</td>
+          <td class="num"><strong>0.123 &plusmn; 0.019</strong></td>
+        </tr>
+        <tr>
+          <th>Mars-Grid-14 (\(S^2\) + Live Green&rsquo;s, 22.3 KB)</th>
+          <td class="num">89.7 &plusmn; 1.5% / <strong>87.9%</strong></td>
+          <td class="num">86.4 &plusmn; 7.7% / 87.7%</td>
+          <td class="num">84.1 &plusmn; 9.6%</td>
+          <td class="num">0.142 &plusmn; 0.036</td>
+        </tr>
+        <tr>
+          <th>Std-GNN-14 (LN + Live Green&rsquo;s, 23.7 KB)</th>
+          <td class="num">86.3 &plusmn; 4.6% / 80.3%</td>
+          <td class="num">75.4 &plusmn; 25.9% / 72.9%</td>
+          <td class="num"><strong>91.6 &plusmn; 6.3%</strong></td>
+          <td class="num">0.261 &plusmn; 0.117</td>
+        </tr>
+        <tr>
+          <th>Std-GNN-14 (LN + 1-Hop, 24.6 KB)</th>
+          <td class="num">80.0 &plusmn; 4.4% / 81.1%</td>
+          <td class="num">84.2 &plusmn; 12.4% / <strong>90.5%</strong></td>
+          <td class="num">52.3 &plusmn; 33.7%</td>
+          <td class="num">0.284 &plusmn; 0.261</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-note">Both \(S^2\) Mars variants achieved ~2&times; lower unseen-line regret than LayerNorm GNNs (0.123&ndash;0.142 vs 0.261&ndash;0.284), while 4-bit L12 retention was mixed (<code>Mars S&sup2;+1Hop</code> dropped to 67.8% &plusmn; 31.4% while <code>Std-GNN 1-Hop</code> scored 90.5%). Separately, 40-step RL survival 2-ply with 20-min cooldown (<code>exp_rl_value_2ply.py</code>, 3 seeds) cut breaker flips (2.9 vs 3.9 = &minus;26%) while its survival gain (436.9 vs 412.7) was comparable to the &plusmn;19.7 3-seed spread; on 36 buses, 2-ply hurt (202.6 vs 232.3).</div>
+  </figure>
+
+  <h3>3.3 Simplified Synthetic Swing Proxies &amp; 200-Event 118-Bus Check</h3>
+  <p>
+    Every sub-second electromechanical suite below runs on a <strong>simplified custom Python ODE proxy</strong> (\(\Delta t = 5\text{ ms}\), \(1.8\text{ s}\) post-fault): only the wiring graph and normalized injection profile come from IEEE/Grid2Op; line weights, inertia, damping, fault shocks, and full-bus \(\pm 1.80\text{ pu}\) batteries are synthetic (except the 5-bus sparse check), and the storm proxy models 2&ndash;3 random line trips plus 15&ndash;25% susceptance sag with zero quasi-DC GIC or EMT transformer-core physics. Earlier 60-event 118-bus evaluations suffered heavy draw noise (Droop scored 60.0% on Draw A vs 41.7% on Draw B). Running a single <strong>200-event</strong> evaluation (<code>exp_118bus_200events_check.py</code>, 3 seeds, seed-fixed before init, INT8) resolves both the 118-bus comparison and the 20% wire-spoofing mechanism cleanly (Table 4).
+  </p>
+
+  <figure class="acad-table">
+    <figcaption><strong>Table 4:</strong> Single 200-event 118-bus synthetic transfer &amp; 200-event 14-bus wire-spoofing check (3 seeds, seed-fixed, INT8). Baselines (200 events): 14b NoCtrl = 2.0%, Droop = 44.0% | 118b NoCtrl = 16.0%, <strong>Droop = 50.0%</strong>.</figcaption>
+    <table class="booktabs compact">
+      <thead>
+        <tr>
+          <th style="width:27%;">Model (Trained Strictly on 14b)</th>
+          <th class="num" style="width:13%;">14b Clean</th>
+          <th class="num" style="width:14%;">14b <code>ops=0</code></th>
+          <th class="num" style="width:18%;">14b FULL 20% Spoof</th>
+          <th class="num" style="width:15%;">118b Real <code>ops</code></th>
+          <th class="num" style="width:13%;">118b <code>ops=0</code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Mars-Swing-BPTT (4.6 KB, \(S^2\))</th>
+          <td class="num">76.7 &plusmn; 0.5%</td>
+          <td class="num"><strong>77.3 &plusmn; 0.2%</strong></td>
+          <td class="num">77.2 &plusmn; 0.2%</td>
+          <td class="num"><strong>49.3 &plusmn; 0.8%</strong></td>
+          <td class="num"><strong>49.5 &plusmn; 0.7%</strong></td>
+        </tr>
+        <tr>
+          <th>Std-GNN-BPTT (4.1 KB, LN)</th>
+          <td class="num"><strong>79.2 &plusmn; 0.2%</strong></td>
+          <td class="num">69.7 &plusmn; 3.9%</td>
+          <td class="num"><strong>78.8 &plusmn; 0.6%</strong></td>
+          <td class="num">42.0 &plusmn; 12.7%</td>
+          <td class="num">32.0 &plusmn; 2.9%</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-note"><strong>Three sharp findings:</strong> (1) On 200 unseen 118-bus events, <code>Mars-Swing-BPTT</code> (49.3 &plusmn; 0.8%) <strong>ties</strong> Local Droop (50.0%)&mdash;it does not beat it&mdash;while <code>Std-GNN-BPTT</code> spanned 47.5%, <strong>54.0%</strong> (above both Mars and Droop), and 24.5% across 3 seeds. (2) On fixed 14-bus storms, <code>Std-GNN-BPTT</code> beats Mars (79.2% vs 76.7%). (3) Blanking <code>ops=0</code> dropped <code>Std-GNN</code> sharply (79.2%&rarr;69.7%; 42.0%&rarr;32.0%) because it multiplies <code>ops @ x</code> directly, whereas Mars barely moved (76.7%&rarr;77.3%; 49.3%&rarr;49.5%) because it barely reads <code>ops</code> or wire-degree features (<code>dg/dc</code>)&mdash;explaining why 20% wire spoofing caused no drop.</div>
+  </figure>
+
+  <h3>3.4 Earlier 80- &amp; 60-Event Synthetic Proxies, 118-Bus Discrete Limit &amp; Cyber-Defense</h3>
+  <p>
+    Table 5 summarizes our remaining suites with explicit <strong>distinct event counts</strong> (noting that \(1/80 = 1.25\%\), so 1&ndash;2 event differences are statistical noise) and fair bolding of the true winner per row. <em>Baseline context:</em> <strong>Local Droop (+ AVR)</strong> is the universal deployed backbone on real grids (0 ms local reflex, map-blind); <strong>Riccati LQR</strong> is an idealized centralized ceiling (13.74 ms re-solve on 36b, &gt;150 ms on 118b). Our earlier 1-step teacher (&ldquo;Oracle&rdquo;) was a hand-written PD heuristic beaten by LQR (83.8% vs 75.0%), renamed <strong>PD Heuristic</strong> below.
+  </p>
+
+  <figure class="acad-table allow-break">
+    <figcaption><strong>Table 5:</strong> Earlier 80- and 60-event synthetic proxies, 118-bus real Grid2Op switching limit, and Suites #18&ndash;#19 cyber-physical defense (best model bolded per row).</figcaption>
+    <table class="booktabs compact">
+      <thead>
+        <tr>
+          <th style="width:31%;">Suite (Distinct Events &times; Seeds)</th>
+          <th style="width:22%;">Baselines / Ref</th>
+          <th style="width:25%;">Mars Architecture</th>
+          <th style="width:22%;">Std-GNN / Matched Ref</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>14b HV Faults Proxy (80 ev &times; 5, 1-step PD)</th>
+          <td>Droop 56.2% / PD 77.5%</td>
+          <td class="num-wrap"><strong>74.2% INT8 / 68.5% INT4</strong> (4.6/2.3 KB)</td>
+          <td class="num-wrap">MLP (10.5 KB): 73.2% / 59.8% INT4</td>
+        </tr>
+        <tr>
+          <th>5-Bus + 25 ms Storm Proxy (80 ev &times; 5)</th>
+          <td>Droop 7.5% / PD 22.5%</td>
+          <td class="num-wrap"><strong>20.0 &plusmn; 0.0%</strong> (1-ev tie w/ GNN)</td>
+          <td class="num-wrap">18.8 &plusmn; 0.8% (MLP 14.8%)</td>
+        </tr>
+        <tr>
+          <th>80% Renew + 5-Bus + 25 ms (80 ev &times; 5)</th>
+          <td>Droop 2.5% / LQR 11.2&ndash;12.5%</td>
+          <td class="num-wrap">13.5&ndash;14.2% (2-ev vs LQR = noise)</td>
+          <td class="num-wrap"><strong>15.8 &plusmn; 0.6%</strong> (Std-GNN leads)</td>
+        </tr>
+        <tr>
+          <th>3rd-Order Voltage Collapse Proxy (80 ev &times; 3)</th>
+          <td>NoCtrl 0% / AVR+Droop 22.5%</td>
+          <td class="num-wrap">88.7 &plusmn; 0.0% (5.0 KB INT8)</td>
+          <td class="num-wrap"><strong>91.7 &plusmn; 0.6%</strong> (4.5 KB INT8)</td>
+        </tr>
+        <tr>
+          <th>118b Discrete AC (<strong>Real Grid2Op</strong>, 420 train)</th>
+          <td>DoNothing 201 / <strong>Guarded BF 238</strong></td>
           <td class="num-wrap">80.3% Offline T5 (17.3 ms); Live 97&ndash;126</td>
           <td class="num-wrap">78.9% T5; Live 114 (data wall)</td>
         </tr>
         <tr>
-          <th>Suite #18: Coord. Worst-Case N-2 (60 Attacks)</th>
-          <td>NoCtrl 3.3% / Droop 36.7% / LQR 68.3%</td>
-          <td class="num-wrap">65.0 &plusmn; 0.0% (Adv) / 63.9% (Clean)</td>
-          <td class="num-wrap">67.2 &plusmn; 0.8%</td>
-        </tr>
-        <tr>
-          <th>Suite #18: + White-Box PGD FDIA (+ 20% Wires)</th>
+          <th>Suite #18: Un-Gated PGD FDIA (60 ev &times; 3)</th>
           <td>Droop 13.3% / LQR 30.0%</td>
-          <td class="num-wrap">36.7 / 37.2% (Adv, &gt;LQR, 0% wire)</td>
-          <td class="num-wrap">53.3 / 49.4% (wins fixed-14b FDIA)</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="table-note">Suite #18 revealed a crisp geometric trade-off: 4.6 KB minimax-hardened <code>Mars-Swing-Adv</code> beat LQR and 2.8&times; beat spoofed Droop, yet LayerNorm <code>Std-GNN</code> resisted un-gated fixed-14b PGD better (53.3% vs 36.7%) due to raw \(S^2\)&rsquo;s \(1/\|\mathbf{e}\|\) gradient near zero&mdash;motivating Suite #19 below.</div>
-  </figure>
-
-  <h3>4.6 Suite #19: Defense-in-Depth Residual Control, Kirchhoff Physics Gate &amp; Smooth-Pole \(S^2\)</h3>
-  <p>
-    Testing Proposition 4 across Suite #18&rsquo;s exact 60 worst-case Fiedler N-2 + white-box PGD FDIA attacks (full \(0.35/0.65\) and stealth sub-alarm \(0.12/0.24\)) plus 14&rarr;118 zero-shot transfer (<code>exp_defense_in_depth_hybrid.py</code>, 3 seeds, 4.6 KB INT8), Smooth-Pole \(S^2\) alone added +5.0 pp un-gated FDIA at zero parameter cost, while the full 3-layer stack caught <strong>97.7%</strong> of forged packets (<strong>0.0% false alarms</strong>), never dropped below hardwired Droop&rsquo;s 36.7% floor, and achieved a <strong>new all-time high 48.9 &plusmn; 0.8%</strong> on 118 buses (Table 7).
-  </p>
-
-  <figure class="acad-table">
-    <figcaption><strong>Table 7:</strong> Suite #19 full Defense-in-Depth Residual Stack &amp; Smooth-Pole \(S^2\) ablation (3 seeds, 4.6 KB INT8).</figcaption>
-    <table class="booktabs compact">
-      <thead>
-        <tr>
-          <th style="width:30%;">Controller Variant</th>
-          <th style="width:14%;">Clean N-2</th>
-          <th style="width:15%;">Full PGD</th>
-          <th style="width:13%;">Stealth PGD</th>
-          <th style="width:14%;">PGD+20%W</th>
-          <th style="width:14%;">118b Cold</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>Hardwired Local Droop (un-hackable floor)</th>
-          <td class="num-wrap">36.7%</td>
-          <td class="num-wrap">36.7%</td>
-          <td class="num-wrap">36.7%</td>
-          <td class="num-wrap">36.7%</td>
-          <td class="num-wrap">41.7%</td>
-        </tr>
-        <tr>
-          <th>[A] SmoothPole-\(S^2\) Clean (No Gate)</th>
-          <td class="num-wrap">64.4 &plusmn; 0.8%</td>
-          <td class="num-wrap">37.8 &plusmn; 3.4%</td>
-          <td class="num-wrap">57.8 &plusmn; 0.8%</td>
-          <td class="num-wrap">37.2 &plusmn; 4.8%</td>
-          <td class="num-wrap">46.7 &plusmn; 0.0%</td>
-        </tr>
-        <tr>
-          <th>[B] SmoothPole-\(S^2\) Adv (No Gate)</th>
-          <td class="num-wrap">65.6 &plusmn; 0.8%</td>
-          <td class="num-wrap">37.2 &plusmn; 2.1%</td>
-          <td class="num-wrap">62.8 &plusmn; 2.1%</td>
-          <td class="num-wrap">37.2 &plusmn; 2.8%</td>
-          <td class="num-wrap">48.3 &plusmn; 0.0%</td>
+          <td class="num-wrap">32.8% (BPTT) / 36.7% (Adv) / 37.8% (SP)</td>
+          <td class="num-wrap"><strong>53.3 &plusmn; 1.4%</strong> (Std-GNN leads)</td>
         </tr>
         <tr class="best-row">
-          <th>[C] Full 3-Layer Defense-in-Depth Stack</th>
-          <td class="num-wrap">65.0% (0% FA)</td>
-          <td class="num-wrap">38.9% (97.7% catch)</td>
-          <td class="num-wrap">60.0% (+23 pp)</td>
-          <td class="num-wrap">40.0 &plusmn; 1.4%</td>
-          <td class="num-wrap">48.9 &plusmn; 0.8%</td>
+          <th>Suite #19: 3-Layer Residual Stack (60 ev &times; 3)</th>
+          <td>Hardwired Droop Floor: 36.7%</td>
+          <td class="num-wrap"><strong>65.0%</strong> clean (0% FA) &middot; <strong>60.0%</strong> stealth &middot; <strong>38.9&ndash;40.0%</strong> full (97.7% catch)</td>
+          <td class="num-wrap">118b 60-ev Draw B: 48.9% (see 200-ev Table 4)</td>
         </tr>
       </tbody>
     </table>
+    <div class="table-note">Suite #18 showed un-gated raw \(S^2\) is more sensitive to white-box PGD FDIA than LayerNorm GNN (36.7% vs 53.3%) due to its \(1/\|\mathbf{e}\|\) gradient near zero. Suite #19 fixed that via Proposition 4&rsquo;s Smooth-Pole lift + Kirchhoff innovation gate (catching 97.7% of aggressive spikes at 0% FA, while sub-alarm stealth attacks still require hardware cryptographic signing under <code>IEC 62351</code>) + hardwired Droop safety floor (never dropping below 36.7%).</div>
   </figure>
 
-  <h3>4.7 Suite #20: Continental Kadanoff \(O(N)\) Spatial Context (10K Buses) &amp; 6-Hr \(S^2\) Temporal Memory</h3>
+  <h3>3.5 C++20 Quantized-Weight Kernels, Synthetic-Mesh Multigrid &amp; 6-Hr Temporal Proxy</h3>
   <p>
-    Testing Proposition 5 in native C++20 on 1 Apple M5 Max core (<code>kadanoff_spatial_bench.cpp</code>) and across 200 unseen 6-hour (72-step) multi-hazard episodes mixing cumulative GIC transformer heating, cloud fronts, and +0.007 rad/step low-and-slow FDIA drift (<code>exp_context_window_kadanoff.py</code>, 3 seeds) removes the \(O(N^3)\) continental barrier and proves drift-free multi-hour memory (Table 8).
+    Our C++20/NEON benchmarks (1 Apple M5 Max CPU core, <code>clang++ -O3 -std=c++20 -mcpu=apple-m5 -flto=thin</code>) store quantized INT8 or <strong>Packed-INT4 (2,170 B = 2.12 KB)</strong> linear weights and round spinor states to Q1.15, while executing LLG rotations, <code>SiLU</code>, softmax, and matrix inversion in standard <strong>FP32 <code>float</code></strong> (not purely integer-only hardware arithmetic). Table 6 reports measured kernel timings alongside our standalone synthetic-mesh multigrid solver (<code>kadanoff_spatial_bench.cpp</code>) and 6-hour synthetic heating/drift detector (<code>exp_context_window_kadanoff.py</code>, 200 episodes &times; 3 seeds).
   </p>
 
   <figure class="acad-table allow-break">
-    <figcaption><strong>Table 8:</strong> Suite #20 Part A (14&rarr;10,000-bus C++20 Kadanoff \(O(N)\) V-Cycle) and Part B (6-hr GIC thermal + low-and-slow FDIA detection &amp; 1,000-step OOD drift, 3 seeds).</figcaption>
+    <figcaption><strong>Table 6:</strong> Measured single-core C++20/NEON kernel timings (FP32 intermediate arithmetic), standalone synthetic-mesh multigrid timings, and 6-hour synthetic temporal proxy (200 episodes &times; 3 seeds).</figcaption>
     <table class="booktabs compact">
       <thead>
         <tr>
-          <th style="width:24%;">Part A: Grid Size \(N\)</th>
-          <th style="width:16%;">Exact \(O(N^3)\)</th>
-          <th style="width:15%;">Kadanoff Apply</th>
-          <th style="width:16%;">Rebuild + VC</th>
-          <th style="width:13%;">Speedup</th>
-          <th style="width:16%;">Cosine / Res</th>
+          <th style="width:33%;">Kernel / Benchmark</th>
+          <th class="num" style="width:15%;">14 / 36 / 118b</th>
+          <th class="num" style="width:16%;">1K / 10K Mesh</th>
+          <th style="width:36%;">Measured Parity / Caveat</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th>14 / 36 / 118 Buses</th>
-          <td class="num-wrap">0.45 / 3.4 / 89.3 &micro;s</td>
-          <td class="num-wrap">0.03 / 0.16 / 2.14 &micro;s</td>
-          <td class="num-wrap">0.80 / 3.95 / 6.28 &micro;s</td>
-          <td class="num-wrap">up to 14.2&times;</td>
-          <td class="num-wrap">1.000 / 0.99964</td>
+          <th>Dense Green&rsquo;s Inv \((0.5I + L_{\text{live}})^{-1}\)</th>
+          <td class="num">0.45 / 16.7 / 466 &micro;s</td>
+          <td class="num">63.9 ms / N/M</td>
+          <td>Not measured densely at 10K; utilities use sparse LU/AMG</td>
         </tr>
-        <tr class="best-row">
-          <th>500 / 1,000 Buses (2&ndash;3 lv)</th>
-          <td class="num-wrap">8.56 / 63.89 ms</td>
-          <td class="num-wrap">8.99 / 19.66 &micro;s</td>
-          <td class="num-wrap">19.84 / 35.41 &micro;s</td>
-          <td class="num-wrap">431&times; / 1,804&times;</td>
-          <td class="num-wrap">0.99985 / 0.99996</td>
+        <tr>
+          <th>Mars-Swing FP32 / Packed-INT4 (2.12 KB)</th>
+          <td class="num">37 / 142 / 1,190 &micro;s<br/>49 / 196 / 1,320 &micro;s</td>
+          <td class="num">Not run at 10K</td>
+          <td>80-ev C++ storm proxy: 42.5% INT4 vs 41.2% FP32; \(S^2\) err \(3.04\times 10^{-5}\)</td>
         </tr>
-        <tr class="best-row">
-          <th>5,000 / 10,000 Buses (3 lv)</th>
-          <td class="num-wrap">~8.0 / ~63.9 s</td>
-          <td class="num-wrap">0.117 / 0.258 ms</td>
-          <td class="num-wrap">0.205 / 0.471 ms</td>
-          <td class="num-wrap">39K&times; / 135,651&times;</td>
-          <td class="num-wrap">res 0.032 / 0.0029</td>
+        <tr>
+          <th>Mars-Grid-14 E2E INT8+Q1.15 (<code>SDOT</code>)</th>
+          <td class="num">92.8&ndash;111.0 &micro;s (14b)</td>
+          <td class="num">&mdash;</td>
+          <td>32/32 RefTop1-in-Top5; FP32 intermediate LLG/softmax</td>
+        </tr>
+        <tr>
+          <th>Standalone 3-Lv Kadanoff Multigrid (C++20)</th>
+          <td class="num">0.80 / 3.95 / 6.28 &micro;s</td>
+          <td class="num">35.4 &micro;s / 0.471 ms</td>
+          <td>Synthetic mesh linear solve only (0.258 ms apply; res 0.0029); neural model NOT run at 10K</td>
+        </tr>
+        <tr>
+          <th>6-Hr Temporal Proxy: 3.9 KB Mars-\(S^2\) vs 4.7 KB GRU</th>
+          <td colspan="2">GIC AUROC: <strong>0.9947</strong> vs <strong>0.9947</strong> (INT4 F1: 82.9% vs <strong>87.5% GRU</strong>)<br/>Slow-FDIA AUROC: 0.7905 vs <strong>0.7906</strong> (INT4 F1: <strong>59.5%</strong> vs 58.6%)</td>
+          <td>GRU ties AUROC &amp; wins INT4 thermal F1; Mars keeps \(1.05\times 10^{-3}\) sphere err over 1,000 OOD steps vs GRU 7.4&times; norm swing</td>
         </tr>
       </tbody>
     </table>
-    <table class="booktabs compact" style="margin-top:6pt;">
-      <thead>
-        <tr>
-          <th style="width:27%;">Part B: 6-Hr Temporal Model</th>
-          <th style="width:10%;">Size</th>
-          <th style="width:21%;">GIC AUROC (INT8/4 F1)</th>
-          <th style="width:22%;">Slow-FDIA AUROC (INT8/4 F1)</th>
-          <th style="width:20%;">1,000-Step OOD Drift</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>1-Step Jump / Snapshot (0 Mem)</th>
-          <td class="num-wrap">&mdash; / 2.7 KB</td>
-          <td class="num-wrap">0.8820 (67.1%)</td>
-          <td class="num-wrap">0.5470 / 0.5687 (42.9%)</td>
-          <td class="num-wrap">Memoryless</td>
-        </tr>
-        <tr>
-          <th>Standard GRU (Euclidean)</th>
-          <td class="num-wrap">4.7 KB</td>
-          <td class="num-wrap">0.9947 (94.1% / 87.5%)</td>
-          <td class="num-wrap">0.7906 (58.7% / 58.6%)</td>
-          <td class="num-wrap">7.4&times; swing [0.72, 5.31]</td>
-        </tr>
-        <tr class="best-row">
-          <th>Mars-Temporal-\(S^2\) (3-Scale)</th>
-          <td class="num-wrap">3.9 KB</td>
-          <td class="num-wrap">0.9947 (93.6% / 82.9%)</td>
-          <td class="num-wrap">0.7905 (59.1% / 59.5%)</td>
-          <td class="num-wrap">1.05&times;10<sup>&minus;3</sup> (exact \(S^2\))</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="table-note">Repeat C++20 verification run measured 0.495 ms (131,218&times;) at 10K buses. Honest trade-off: GRU matched 6-hr AUROC and edged 72-step INT4 GIC F1 (87.5% vs 82.9%), while <code>Mars-Temporal-S&sup2;</code> is 18% smaller, edged slow-FDIA F1 (59.5% INT4), and guarantees zero norm blow-up over 1,000 continuous OOD steps.</div>
   </figure>
 
-  <!-- =================================================================== -->
-  <!-- SECTION 5 -->
-  <!-- =================================================================== -->
-  <h2>5. Three-Tier Defense-in-Depth &amp; Residual Control Architecture</h2>
-  <p>
-    Suite #19 empirically validates a 3-layer <strong>Defense-in-Depth Residual Control</strong> stack in Tier 1: (i) <strong>hardwired local droop</strong> off local copper frequency (0 ms lag, un-hackable); (ii) an <strong><code>IEC 62351</code> + Kirchhoff physics innovation gate</strong> catching <strong>97.7%</strong> of full white-box FDIA packets with <strong>0.0% false alarms</strong>; and (iii) a <strong>bounded singularity-free Smooth-Pole <code>Mars-Swing</code> boost</strong> \(u_i = u_i^{\text{droop}} + (1 - \alpha_{\text{tamper}})\operatorname{clip}(u_i^{\text{Mars}}, -\Delta u_{\max}, +\Delta u_{\max})\). Across 3 seeds, this stack holds <strong>65.0%</strong> clean N-2, <strong>60.0%</strong> stealth sub-alarm PGD, <strong>38.9&ndash;40.0%</strong> under full PGD + 20% wire spoofing (strictly above hardwired Droop&rsquo;s 36.7% floor), and reaches a <strong>record 48.9 &plusmn; 0.8%</strong> zero-shot on 118 buses.
-  </p>
+  <!-- SECTION 4 -->
+  <h2>4. Defense-in-Depth Concept &amp; Open Engineering Requirements</h2>
 
   <figure class="arch-figure">
     <svg viewBox="0 0 680 96" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="4" y="6" width="206" height="84" rx="5" fill="#faf5f8" stroke="#7a1f50" stroke-width="1.1"/>
-      <text x="14" y="23" fill="#7a1f50" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.6">TIER 1 · RESIDUAL REFLEX</text>
-      <text x="14" y="38" fill="#161315" font-family="Inter, sans-serif" font-size="9" font-weight="600">Droop + IEC 62351 + Mars-Swing</text>
-      <text x="14" y="53" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">u = u_droop + clip(u_Mars) · 2.1–5 KB</text>
-      <text x="14" y="66" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">118b Zero-Shot 48.9% (&gt; Droop 41.7%)</text>
-      <text x="14" y="79" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">Voltage 88.7% · fail-safe to Droop</text>
+      <text x="14" y="22" fill="#7a1f50" font-family="Inter, sans-serif" font-size="8" font-weight="700" letter-spacing="0.6">TIER 1 · RESIDUAL REFLEX (PROXY)</text>
+      <text x="14" y="37" fill="#161315" font-family="Inter, sans-serif" font-size="8.8" font-weight="600">Droop + IEC 62351 + Mars-Swing</text>
+      <text x="14" y="52" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">u = u_droop + (1-&alpha;)clip(u_Mars) · 4.6 KB</text>
+      <text x="14" y="65" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">200-ev 118b: 49.3% (&approx; Droop 50.0%)</text>
+      <text x="14" y="78" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">Fail-safe fallback to un-hackable Droop</text>
 
       <path d="M214 48 L232 48" stroke="#7a1f50" stroke-width="1.4"/>
       <path d="M227 44 L233 48 L227 52" stroke="#7a1f50" stroke-width="1.4" fill="none"/>
 
       <rect x="236" y="6" width="208" height="84" rx="5" fill="#faf5f8" stroke="#7a1f50" stroke-width="1.1"/>
-      <text x="246" y="23" fill="#7a1f50" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.6">TIER 2 · VERIFIED REROUTING</text>
-      <text x="246" y="38" fill="#161315" font-family="Inter, sans-serif" font-size="9" font-weight="600">Mars-Grid + RL 2-Ply + AC Check</text>
-      <text x="246" y="53" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">Emergency guard (ρ ≥ 0.98 + cooldown)</text>
-      <text x="246" y="66" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">91.8% unseen L12 · 36b Winter &gt;4.5σ</text>
-      <text x="246" y="79" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">−26% breaker wear · 5–18 ms verified</text>
+      <text x="246" y="22" fill="#7a1f50" font-family="Inter, sans-serif" font-size="8" font-weight="700" letter-spacing="0.6">TIER 2 · VERIFIED REROUTING (GRID2OP)</text>
+      <text x="246" y="37" fill="#161315" font-family="Inter, sans-serif" font-size="8.8" font-weight="600">Mars-Grid + Top-K AC Safety Check</text>
+      <text x="246" y="52" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">36b: Mars 233/257 &middot; Attn-LN 221/224 &middot; GNN 152</text>
+      <text x="246" y="65" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">14b FP32: GNN 424 &gt; Mars 415 (INT8: 426)</text>
+      <text x="246" y="78" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">Note: 0.11s BF (334/426) still wins 36b</text>
 
       <path d="M448 48 L466 48" stroke="#7a1f50" stroke-width="1.4"/>
       <path d="M461 44 L467 48 L461 52" stroke="#7a1f50" stroke-width="1.4" fill="none"/>
 
       <rect x="470" y="6" width="206" height="84" rx="5" fill="#f7f6f7" stroke="#524a4f" stroke-width="1.1"/>
-      <text x="480" y="23" fill="#3a3337" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.6">TIER 3 · HARD SAFETY &amp; IRON</text>
-      <text x="480" y="38" fill="#161315" font-family="Inter, sans-serif" font-size="9" font-weight="600">Relays, GIC Caps &amp; RTDS HIL</text>
-      <text x="480" y="53" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">Zero unchecked breaker commands</text>
-      <text x="480" y="66" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">IEC 62351 signed PMUs &amp; GIC caps</text>
-      <text x="480" y="79" fill="#443c41" font-family="Inter, sans-serif" font-size="7.8">Batteries, redundant lines, fiber SCADA</text>
+      <text x="480" y="22" fill="#3a3337" font-family="Inter, sans-serif" font-size="8" font-weight="700" letter-spacing="0.6">TIER 3 · MANDATORY HARDWARE</text>
+      <text x="480" y="37" fill="#161315" font-family="Inter, sans-serif" font-size="8.8" font-weight="600">Relays, GIC Caps &amp; RTDS HIL</text>
+      <text x="480" y="52" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">Zero unchecked breaker actions</text>
+      <text x="480" y="65" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">Signed PMUs (IEC 62351) + GIC caps</text>
+      <text x="480" y="78" fill="#443c41" font-family="Inter, sans-serif" font-size="7.6">3-phase EMT / HIL validation required</text>
     </svg>
-    <figcaption><strong>Figure 1:</strong> Safety-first 3-tier blackout-prevention architecture combining sub-millisecond \(S^2\) edge reflexes, deterministic Top-\(K\) AC/N-1 topology verification, cryptographic telemetry authentication, and mandatory physical grid protection.</figcaption>
+    <figcaption><strong>Figure 1:</strong> Conceptual safety-first 3-tier control stack separating verified AC topology ranking (Tier 2), exploratory residual swing stabilization (Tier 1), and mandatory physical grid protection &amp; HIL validation (Tier 3).</figcaption>
   </figure>
 
-  <!-- =================================================================== -->
-  <!-- SECTION 6 -->
-  <!-- =================================================================== -->
-  <h2>6. Audit Ledger: 13 Closed / Verified Gaps &amp; 3 Open Requirements</h2>
-  <p>
-    This study closed or empirically verified <strong>13 methodological, hardware, cyber-defense, and context-window gaps</strong>: (1) 5-seed rigor across 60&ndash;400 runs/model; (2) live C++20 matrix inversion (0.45&ndash;466 &micro;s); (3) 2nd-order swing + 3rd-order voltage collapse; (4) unseen Line-12 transfer (n=765); (5) 14-bus equivariant head; (6) bit-accurate INT8/Q1.15 &amp; 2.12 KB Packed-INT4 kernels; (7) 40-step BPTT physics; (8) RL survival 2-ply (&minus;26% breaker wear); (9) 20% wire-spoofing resilience; (10) Apple M5 Max Metal 4 GPU verification; (11) Suite #18 white-box AI FDIA red-teaming; (12) Suite #19 Defense-in-Depth Residual + Smooth-Pole \(S^2\) (97.7% catch, 0% FA, record 48.9% 118b); and (13) Suite #20 continental 10K-bus Kadanoff \(O(N)\) (0.471 ms) + 6-hr \(S^2\) temporal context window (0.9947 GIC / 0.7905 slow-FDIA AUROC).
-  </p>
-  <p><strong>Three genuine engineering requirements remain open before live utility deployment:</strong></p>
+  <p><strong>Four major open requirements separate this early working draft from real utility deployment:</strong></p>
   <ol>
-    <li><strong>National-Scale (118&ndash;1,000+ Bus) Discrete Switching Data &amp; RL Scale:</strong> While <code>Mars-Grid-36</code> broke out &gt;4.5&sigma; at 525 states and <code>Mars-Grid-118</code> achieved 80.3% offline Top-5 in 17.3 ms, 420 supervised 118-bus states (~1.7 examples/action) were insufficient for live cascades (97&ndash;126 vs. 238 guarded BF), quantifying the 10K&ndash;100K+ state / RL requirement.</li>
-    <li><strong>Industrial 3-Phase EMT, HIL Certification &amp; Signed PMUs (<code>IEC 62351</code>):</strong> Sub-millisecond 3-phase EMT and GIC core-saturation certification on <strong>RTDS / OPAL-RT / PSCAD / PowerWorld GIC</strong>, cryptographic PMU signing + physics bad-data state estimators against AI-crafted FDIA, and physical GIC blocking capacitors, redundant lines, batteries, and local fiber SCADA links remain mandatory.</li>
-    <li><strong>External Othello Match Elo:</strong> Both CPU/NEON and 40-core M5 Max Metal 4 GPU verification of Mars v4 are independently verified; only tournament Elo vs. the external Egaroucid L20 binary remains author-reported.</li>
+    <li><strong>Making Electrical Topology Load-Bearing Inside <code>SpinorGridBlock</code>:</strong> Because unweighted additive softmax bias <code>U_e @ ops</code> was barely read (<code>ops = 0</code> invariant), wiring electrical admittance \(Y_{\text{bus}}\) directly into spinor aggregation&mdash;and proving blank-map sensitivity&mdash;remains open work.</li>
+    <li><strong>Multi-Scenario Winter Breadth &amp; 118+-Bus Discrete Switching Scale:</strong> All 36-bus Winter tests draw from a single February base scenario, curated 0.11 s AC BF still beats <code>Mars-Grid-36</code> on 5-minute steps, and 420 supervised states failed live on 118-bus discrete switching (97&ndash;126 vs. 238 guarded BF), showing tens of thousands of multi-season states or RL are needed at national scale.</li>
+    <li><strong>Industrial 3-Phase EMT, GIC &amp; HIL Testing:</strong> None of our sub-second proxies model microsecond electromagnetic transients, real relay protection curves, or quasi-DC GIC transformer core saturation. Validation on <strong>RTDS / OPAL-RT / PSCAD / PowerWorld GIC</strong>, cryptographic PMU signing (<code>IEC 62351</code>), and physical GIC blocking capacitors are mandatory before any live pilot.</li>
+    <li><strong>License Terms (<code>MITNC-1.0</code>) &amp; Reproducibility Runtime:</strong> Full reproduction via <code>./reproduce_all.sh --full</code> takes <strong>~3+ hours</strong> on Apple Silicon (<code>--fast</code> ~3 min) with zero external downloads. Mars v4 and derivatives are released under <strong><code>MITNC-1.0</code> (MIT + No Claude License)</strong>&mdash;standard MIT terms for non-Excluded Parties, with Section 2 excluding Anthropic, PBC and Claude products/services.</li>
   </ol>
 
-  <h3>6.1 Context-Window Implications</h3>
-  <p>
-    Building on <code>@cirnosad</code>&rsquo;s note on context-window handling, Suite #20 (Section 4.7, Table 8) separates fast Markovian sub-second reflexes (&lt;1 s, minimal temporal need) from continental spatial scaling (<strong>0.471 ms</strong> for 10,000 buses via Kadanoff \(O(N)\)) and multi-hour horizons (<strong>0.9947</strong> GIC / <strong>0.7905</strong> slow-FDIA AUROC with <code>1.05e-03</code> 1,000-step drift).
-  </p>
-
   <div class="ack-note">
-    <strong>Acknowledgments &amp; Licensing.</strong> Independent audit, experimental design, and analysis by <strong>Ibby Benali</strong>, with coding, mathematical verification, and experimental automation support from <strong>Google Gemini (Neon / Antigravity)</strong>. Original Mars v4 engine authored by <a href="https://x.com/cirnosad">@cirnosad</a> (Korobochka) / EVAC Corporation (<a href="https://github.com/evaccorp/MarsMV4">github.com/evaccorp/MarsMV4</a>, <code>MITNC-1.0</code>). Full replication scripts, C++20 kernels, and verbatim Apple M5 Max logs are archived at <a href="https://github.com/IbbyBenali/MarsMV4">github.com/IbbyBenali/MarsMV4</a>.
+    <strong>Acknowledgments &amp; Disclosure.</strong> Independent exploration, experimental design, and analysis by <strong>Ibby Benali</strong>, with coding, mathematical checking, and experimental automation support from <strong>Google Gemini (Neon / Antigravity)</strong>. Original Mars v4 engine authored by <a href="https://x.com/cirnosad">@cirnosad</a> (Korobochka) / EVAC Corporation (<a href="https://github.com/evaccorp/MarsMV4">github.com/evaccorp/MarsMV4</a>, <code>MITNC-1.0</code>: MIT + No Claude License). Replication scripts, C++20 code, and Apple M5 Max logs (including <code>results/followup_ablations_m5_max.txt</code>) are archived at <a href="https://github.com/IbbyBenali/MarsMV4">github.com/IbbyBenali/MarsMV4</a>.
   </div>
 
-  <!-- =================================================================== -->
-  <!-- SECTION 7 -->
-  <!-- =================================================================== -->
+  <!-- REFERENCES -->
   <h2>References</h2>
   <ol class="refs">
-    <li><code>@cirnosad</code> (Korobochka) / EVAC Corporation (2026). <em>Mars v4 (MarsMV4): 32,666-Parameter Native-\(S^2\) Spinor Othello Engine</em>. <a href="https://github.com/evaccorp/MarsMV4">github.com/evaccorp/MarsMV4</a> &middot; <a href="https://x.com/cirnosad">x.com/cirnosad</a> (MITNC-1.0 License).</li>
-    <li>Donnot, B. / RTE France (2020&ndash;2026). <em>Grid2Op</em> (v1.13.0) and <em>LightSim2Grid</em> (v1.4.0); <a href="https://github.com/rte-france/Grid2Op">github.com/rte-france/Grid2Op</a>, <a href="https://github.com/BDonnot/lightsim2grid">github.com/BDonnot/lightsim2grid</a>; <em>pandapower</em> (v3.5.6), <a href="https://www.pandapower.org/">pandapower.org</a>; IEEE 14/118 Test Cases, <a href="https://labs.ece.uw.edu/pstca/">labs.ece.uw.edu/pstca</a>.</li>
-    <li>Marot, A., Donnot, B., Romero, C., et al. (2020&ndash;2022). <em>Learning to Run a Power Network (L2RPN NeurIPS 2020 / WCCI 2020 / ICAPS 2021 / WCCI 2022)</em>, RTE France. <a href="https://l2rpn.chalearn.org/">l2rpn.chalearn.org</a>.</li>
-    <li>Kundur, P. (1994). <em>Power System Stability and Control</em>. McGraw-Hill; D&ouml;rfler, F. &amp; Bullo, F. (2012). Synchronization and transient stability in power networks and nonuniform Kuramoto oscillators. <em>SIAM J. Control Optim.</em>, 50(3):1616&ndash;1642.</li>
-    <li>Bolduc, L. (2002). GIC observations and studies in the Hydro-Qu&eacute;bec power system. <em>J. Atmos. Sol.-Terr. Phys.</em>, 64(16):1793&ndash;1802; Boteler, D. H. &amp; Pirjola, R. J. (2014), <em>Ann. Geophys.</em>; <a href="https://www.nerc.com/">NERC TPL-007</a>.</li>
-    <li>Landau, L. &amp; Lifshitz, E. (1935); Gilbert, T. L. (2004); Lewis, D. &amp; Nigam, N. (2003). Geometric integration on spheres and some interesting applications. <em>J. Comput. Appl. Math.</em>, 151(1):141&ndash;170; L&ouml;wdin, P.-O. (1950); Gupta et al. (2018) / Jordan et al. (2024); PyTorch, NumPy, and SciPy.</li>
-    <li>Benali, I. (2026). <em>Mars-Grid Reproducible Replication Package, Interactive Lab &amp; Verified M5 Max Logs</em>. <a href="https://marsgrid.ibbybenali.ai">marsgrid.ibbybenali.ai</a> &middot; <a href="https://github.com/IbbyBenali/MarsMV4">github.com/IbbyBenali/MarsMV4</a>.</li>
-    <li>Liu, Y., Ning, P., &amp; Reiter, M. K. (2011). False data injection attacks against state estimation in electric power grids. <em>ACM TISSEC</em>, 14(1):1&ndash;33; Madry, A. et al. (2018), <em>ICLR</em>; <em>IEC 62351</em> &amp; <em>IEEE C37.118</em> synchrophasor security standards.</li>
+    <li><code>@cirnosad</code> (Korobochka) / EVAC Corporation (2026). <em>Mars v4 (MarsMV4): 32,666-Parameter Native-\(S^2\) Spinor Othello Engine</em>. <a href="https://github.com/evaccorp/MarsMV4">github.com/evaccorp/MarsMV4</a> &middot; <a href="https://x.com/cirnosad">x.com/cirnosad</a> (MITNC-1.0: MIT + No Claude License).</li>
+    <li>Donnot, B. / RTE France (2020&ndash;2026). <em>Grid2Op</em> (v1.13.0) and <em>LightSim2Grid</em> (v1.4.0); <a href="https://github.com/rte-france/Grid2Op">github.com/rte-france/Grid2Op</a>, <a href="https://github.com/BDonnot/lightsim2grid">github.com/BDonnot/lightsim2grid</a>; <em>pandapower</em> (v3.5.6); IEEE 14/118 Test Cases.</li>
+    <li>Marot, A., Donnot, B., Romero, C., et al. (2020&ndash;2022). <em>Learning to Run a Power Network (L2RPN)</em>, RTE France. <a href="https://l2rpn.chalearn.org/">l2rpn.chalearn.org</a>.</li>
+    <li>Kundur, P. (1994). <em>Power System Stability and Control</em>. McGraw-Hill; D&ouml;rfler, F. &amp; Bullo, F. (2012), <em>SIAM J. Control Optim.</em>, 50(3):1616&ndash;1642.</li>
+    <li>Bolduc, L. (2002). GIC observations in the Hydro-Qu&eacute;bec power system. <em>JASTP</em>, 64(16):1793&ndash;1802; Boteler &amp; Pirjola (2014), <em>Ann. Geophys.</em>; NERC TPL-007.</li>
+    <li>Landau, L. &amp; Lifshitz, E. (1935); Gilbert, T. L. (2004); Lewis, D. &amp; Nigam, N. (2003), <em>J. Comput. Appl. Math.</em>, 151(1):141&ndash;170; PyTorch, NumPy, SciPy.</li>
+    <li>Benali, I. (2026). <em>Mars-Grid Reproducible Replication Package, Interactive Lab &amp; Follow-Up Controls</em>. <a href="https://marsgrid.ibbybenali.ai">marsgrid.ibbybenali.ai</a> &middot; <a href="https://github.com/IbbyBenali/MarsMV4">github.com/IbbyBenali/MarsMV4</a>.</li>
+    <li>Liu, Y., Ning, P., &amp; Reiter, M. K. (2011), <em>ACM TISSEC</em>, 14(1):1&ndash;33; Madry, A. et al. (2018), <em>ICLR</em>; <em>IEC 62351</em> &amp; <em>IEEE C37.118</em>.</li>
   </ol>
 
 </body>

@@ -1,0 +1,88 @@
+# Audit Ablation & Seed-Fixed Replication Logs (Apple M5 Max, Dec 27, 2026)
+# Triggered by an independent audit of use_cases/power_grid_blackout_prevention/.
+# Every model below was seeded strictly BEFORE model initialization.
+
+====================================================================================================================
+1. 36-BUS WINTER CAUSAL ISOLATION (scripts/exp_audit_36bus_ablation.py)
+   3 seeds (101, 202, 303), seeded BEFORE init, Top-8 Safe, INT8
+   Orig  12 Winter Eps (42..53)    : DoNothing = 144.8 | Curated AC BF (147 sims, 106.1 ms) = 334.2
+   Fresh 12 Winter Eps (1042..1053): DoNothing = 154.8 | Curated AC BF (147 sims, 144.5 ms) = 425.8
+====================================================================================================================
+  [done 213.6s] mars_full        sd=101 | T5=77.3% | Orig=239.8 Fresh=274.7 | blankOrig=239.8 blankFresh=255.8
+  [done 211.1s] mars_full        sd=202 | T5=86.2% | Orig=242.4 Fresh=248.0 | blankOrig=243.0 blankFresh=248.0
+  [done 210.3s] mars_full        sd=303 | T5=81.5% | Orig=216.1 Fresh=247.7 | blankOrig=216.1 blankFresh=247.7
+  [done 210.7s] mars_train_zero  sd=101 | T5=74.6% | Orig=239.0 Fresh=247.1
+  [done 213.1s] mars_train_zero  sd=202 | T5=87.3% | Orig=239.8 Fresh=252.3
+  [done 219.5s] mars_train_zero  sd=303 | T5=89.2% | Orig=179.8 Fresh=204.2
+  [done 208.0s] mars_no_vc       sd=101 | T5=75.0% | Orig=239.2 Fresh=254.1
+  [done 206.5s] mars_no_vc       sd=202 | T5=79.2% | Orig=239.5 Fresh=247.1
+  [done 203.9s] mars_no_vc       sd=303 | T5=86.5% | Orig=158.2 Fresh=194.0
+  [done  59.4s] gnn_matched_vc   sd=101 | T5=81.2% | Orig=147.2 Fresh=178.8 | blankOrig=141.0 blankFresh=164.8
+  [done  58.9s] gnn_matched_vc   sd=202 | T5=72.3% | Orig=154.5 Fresh=176.8 | blankOrig=137.3 blankFresh=169.3
+  [done  58.4s] gnn_matched_vc   sd=303 | T5=67.3% | Orig=152.9 Fresh=202.4 | blankOrig=147.9 blankFresh=170.1
+  [done  35.6s] gnn_orig         sd=101 | T5=70.4% | Orig=158.4 Fresh=179.2
+  [done  37.6s] gnn_orig         sd=202 | T5=86.2% | Orig=171.8 Fresh=226.0
+  [done  32.2s] gnn_orig         sd=303 | T5=51.5% | Orig=151.4 Fresh=176.7
+--------------------------------------------------------------------------------------------------------------------
+  Mars-Grid-36 (Full: S^2+VC+ops)           (24.2 KB) | Off T5= 81.7 +/-  3.6% Reg=0.135 | Orig12=232.8 +/- 11.8 | Fresh12=256.8 +/- 12.7
+    -> SAME trained weights w/ BLANK ops=0              | Off T5= 80.6 +/-  4.6%           | Orig12=232.9 +/- 12.0 | Fresh12=250.5 +/-  3.7
+  Mars-Grid-36 (Trained with ops=0)         (24.2 KB) | Off T5= 83.7 +/-  6.5% Reg=0.121 | Orig12=219.5 +/- 28.1 | Fresh12=234.5 +/- 21.6
+  Mars-Grid-36 (No V-Cycle / No Hot-Pool)   (24.2 KB) | Off T5= 80.3 +/-  4.8% Reg=0.197 | Orig12=212.3 +/- 38.2 | Fresh12=231.7 +/- 26.8
+  Std-GNN-36 (Matched d=48 + VC + HotPool)  (51.0 KB) | Off T5= 73.6 +/-  5.7% Reg=0.260 | Orig12=151.6 +/-  3.1 | Fresh12=186.0 +/- 11.6
+    -> SAME trained weights w/ BLANK ops=0              | Off T5= 79.5 +/-  3.4%           | Orig12=142.1 +/-  4.4 | Fresh12=168.1 +/-  2.3
+  Std-GNN-36 (Orig d=32, No VC)             (24.9 KB) | Off T5= 69.4 +/- 14.2% Reg=0.322 | Orig12=160.5 +/-  8.4 | Fresh12=194.0 +/- 22.7
+  Done in 568.0s
+
+==================================================================================================================
+2. SEED-FIXED 14-BUS 2x2 FACTORIAL & BLANK-OPS ABLATION (scripts/exp_close_w1_2x2_14bus.py)
+   Val=212 C1 | Zero-Shot L12=153 events x 5 seeds (101, 202, 303, 404, 505), seeded BEFORE init
+==================================================================================================================
+  Mars-Grid (S^2 + Live Green's)     | Val T5: FP32= 89.7 +/-  1.5% INT4= 87.9 +/-  3.9% | Zero-Shot L12 T5: FP32= 86.4 +/-  7.7% INT4= 87.7 +/-  8.8% BlankOps= 84.1 +/-  9.6% | Regret=0.1416+/-0.0360
+  Mars-Grid (S^2 + 1-Hop Only)       | Val T5: FP32= 90.2 +/-  1.1% INT4= 86.8 +/-  2.0% | Zero-Shot L12 T5: FP32= 93.7 +/-  1.2% INT4= 67.8 +/- 31.4% BlankOps= 88.0 +/-  8.8% | Regret=0.1227+/-0.0189
+  Std-GNN   (LN  + Live Green's)     | Val T5: FP32= 86.3 +/-  4.6% INT4= 80.3 +/- 18.2% | Zero-Shot L12 T5: FP32= 75.4 +/- 25.9% INT4= 72.9 +/- 30.8% BlankOps= 91.6 +/-  6.3% | Regret=0.2606+/-0.1174
+  Std-GNN   (LN  + 1-Hop Only)       | Val T5: FP32= 80.0 +/-  4.4% INT4= 81.1 +/-  4.4% | Zero-Shot L12 T5: FP32= 84.2 +/- 12.4% INT4= 90.5 +/-  8.3% BlankOps= 52.3 +/- 33.7% | Regret=0.2837+/-0.2606
+  Done in 450.4s
+
+====================================================================================================================
+3. 200-EVENT 118-BUS SYNTHETIC SWING TRANSFER & HONEST 200-EVENT 14-BUS SPOOFING (scripts/exp_audit_118bus_200events.py)
+   3 seeds (101, 202, 303), seeded BEFORE init, INT8 (simplified synthetic electromechanical proxy)
+   [Baselines 200 events] 14b: NoCtrl= 2.0% | Droop=44.0%  ||  118b: NoCtrl=16.0% | Droop=50.0%
+====================================================================================================================
+  [done 518.7s] mars  sd=101 | 14b Clean=77.0% Blank=77.5% OpsSp=77.5% FullSp=77.5% | 118b Real=48.5% Blank=49.0%
+  [done 518.9s] mars  sd=202 | 14b Clean=76.0% Blank=77.0% OpsSp=76.0% FullSp=77.0% | 118b Real=49.0% Blank=49.0%
+  [done 518.0s] mars  sd=303 | 14b Clean=77.0% Blank=77.5% OpsSp=77.0% FullSp=77.5% | 118b Real=50.5% Blank=50.5%
+  [done  67.7s] gnn   sd=101 | 14b Clean=79.0% Blank=74.0% OpsSp=79.5% FullSp=79.0% | 118b Real=47.5% Blank=34.5%
+  [done  67.5s] gnn   sd=202 | 14b Clean=79.0% Blank=70.5% OpsSp=77.5% FullSp=78.0% | 118b Real=54.0% Blank=33.5%
+  [done  67.5s] gnn   sd=303 | 14b Clean=79.5% Blank=64.5% OpsSp=79.0% FullSp=79.5% | 118b Real=24.5% Blank=28.0%
+--------------------------------------------------------------------------------------------------------------------
+  Mars-Swing-BPTT (4.6 KB INT8, S^2+ops):
+    14b  (200 events): Clean= 76.7 +/-  0.5% | Blank ops=0= 77.3 +/-  0.2% | ops-only 20% spoof= 76.8 +/-  0.6% | FULL (ops+dg/dc) 20% spoof= 77.2 +/-  0.2%
+    118b (200 events): Real ops= 49.3 +/-  0.8% | Blank ops=0= 49.5 +/-  0.7%
+  Std-GNN-BPTT    (4.1 KB INT8, LN+ops):
+    14b  (200 events): Clean= 79.2 +/-  0.2% | Blank ops=0= 69.7 +/-  3.9% | ops-only 20% spoof= 78.7 +/-  0.8% | FULL (ops+dg/dc) 20% spoof= 78.8 +/-  0.6%
+    118b (200 events): Real ops= 42.0 +/- 12.7% | Blank ops=0= 32.0 +/-  2.9%
+  Done in 523.9s
+
+
+--- [FOLLOW-UP #4: exp_36bus_attn_vs_s2.py (Attention + LayerNorm vs S^2 LLG Control, 3 seeds)] ---
+====================================================================================================================
+FOLLOW-UP ABLATION: 36-BUS ATTENTION + LAYERNORM vs. S^2 LLG (3 seeds, seeded BEFORE init, INT8 Top-8)
+  Reference (exp_audit_36bus_ablation.py, same 525 states & seeds 101/202/303):
+    Mars-Grid-36 (S^2+VC+ops, 24.2 KB)  : Off T5=81.7+/-3.6% Reg=0.135 | Orig12=232.8+/-11.8 | Fresh12=256.8+/-12.7
+    Std-GNN-36 (Matched VC,   51.0 KB)  : Off T5=73.6+/-5.7% Reg=0.260 | Orig12=151.6+/- 3.1 | Fresh12=186.0+/-11.6
+    Curated 147-sim AC BF (0.11-0.14 s) : Orig12 = 334.2 | Fresh12 = 425.8  (DoNothing = 144.8 / 154.8)
+====================================================================================================================
+  [done 107.0s] matched      sd=101 | T5=85.4% Reg=0.094 | Orig=196.4 Fresh=200.6 | blankOrig=171.8 blankFresh=177.2 | INT4=156.0
+  [done 111.6s] matched      sd=202 | T5=77.3% Reg=0.104 | Orig=242.2 Fresh=248.9 | blankOrig=242.2 blankFresh=248.9 | INT4=148.7
+  [done 106.5s] matched      sd=303 | T5=87.3% Reg=0.143 | Orig=223.0 Fresh=223.6 | blankOrig=151.7 blankFresh=175.2 | INT4=157.8
+  [done  51.8s] transformer  sd=101 | T5=85.8% Reg=0.123 | Orig=148.9 Fresh=204.8 | blankOrig=149.0 blankFresh=177.2 | INT4=154.0
+  [done  58.7s] transformer  sd=202 | T5=86.2% Reg=0.192 | Orig=158.6 Fresh=236.4 | blankOrig=149.8 blankFresh=246.4 | INT4=163.7
+  [done  60.2s] transformer  sd=303 | T5=83.1% Reg=0.101 | Orig=169.6 Fresh=200.1 | blankOrig=140.4 blankFresh=166.4 | INT4=200.8
+--------------------------------------------------------------------------------------------------------------------
+  Attn-LN-36 (Same Attn+MLP+VC, LayerNorm)  (24.7 KB) | Off T5= 83.3 +/-  4.3% Reg=0.113 | Orig12=220.6 +/- 18.8 | Fresh12=224.4 +/- 19.7 | INT4=154.2 +/-  4.0
+    -> SAME trained weights w/ BLANK ops=0              | Off T5= 83.7 +/-  5.1%           | Orig12=188.6 +/- 38.8 | Fresh12=200.5 +/- 34.3
+  Transformer-LN-36 (Std QKV+MLP+VC, LN)    (42.0 KB) | Off T5= 85.0 +/-  1.4% Reg=0.139 | Orig12=159.0 +/-  8.4 | Fresh12=213.8 +/- 16.1 | INT4=172.8 +/- 20.2
+    -> SAME trained weights w/ BLANK ops=0              | Off T5= 83.7 +/-  3.1%           | Orig12=146.4 +/-  4.3 | Fresh12=196.7 +/- 35.5
+
+  Done in 113.8s
+====================================================================================================================

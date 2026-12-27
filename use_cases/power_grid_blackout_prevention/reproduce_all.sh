@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-command reproducible runner for the Mars v4 -> Power Grid 20-suite benchmark package.
+# One-command reproducible runner for the Mars v4 -> Power Grid benchmark package.
 # Usage:
 #   ./reproduce_all.sh --fast   # ~3 min: 14-bus prototype + all 4 C++20/NEON FP32/INT8/Packed-INT4/Kadanoff kernels
-#   ./reproduce_all.sh --full   # ~115 min: ALL 20 multi-seed, adversarial, defense-in-depth & context-window suites (zero external downloads!)
+#   ./reproduce_all.sh --full   # ~3+ hours (~200 min on Apple M5 Max): ALL multi-seed, follow-up ablation, cyber-defense & context suites (zero external downloads!)
 
 MODE="${1:---fast}"
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -64,6 +64,9 @@ if [[ "${MODE}" == "--full" ]]; then
   "${PY}" -u "${ROOT_DIR}/scripts/exp_adversarial_grid_defense.py"
   "${PY}" -u "${ROOT_DIR}/scripts/exp_defense_in_depth_hybrid.py"
   "${PY}" -u "${ROOT_DIR}/scripts/exp_context_window_kadanoff.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_36bus_followup_ablation.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_36bus_attn_vs_s2.py"
+  "${PY}" -u "${ROOT_DIR}/scripts/exp_118bus_200events_check.py"
 else
-  echo "[Done --fast] Run './reproduce_all.sh --full' to replicate all 20 suites."
+  echo "[Done --fast] Run './reproduce_all.sh --full' to replicate all suites (~3+ hours)."
 fi
